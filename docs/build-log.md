@@ -29,3 +29,8 @@ Findings are recorded as they happen, including the ones that are inconvenient.
 - FINDING F13: storage class `standard` is rancher.io/local-path with allowVolumeExpansion unset, so online volume expansion is not possible (GD5 documented limit). Reclaim policy is Delete.
 - Chart cnpg/cloudnative-pg 0.29.2 has appVersion 1.30.2, matching kubectl-cnpg 1.30.2.
 - Backup path: in-tree Barman Cloud is deprecated since 1.26 and planned for removal in 1.32.0; the Barman Cloud Plugin is the path for this lab.
+- FINDING F14: `kubectl explain` separates field name and type with a TAB; my first grep assumed spaces and returned nothing. Fixed after reading the raw output.
+- FINDING F15: `spec.monitoring.enablePodMonitor` is deprecated in this operator version. The PodMonitor is created by hand in Phase 4.
+- FINDING F16: `spec.backup.barmanObjectStore` still exists but is deprecated; the Cluster uses `plugins` instead (Phase 3).
+- FINDING F17: per the CRD text, `enablePDB` protects the PRIMARY. The GD2 prediction about eviction is a hypothesis until the real PDBs are read.
+- DESIGN: the ledger runs on the host, so it needs an endpoint that follows the primary without a per-pod forward (a port-forward dies with its pod and would distort the GD1 gap). kind maps NodePorts 30910/30911/30912 to host 25010/25011/25012 at cluster creation, so the cluster was rebuilt. This also gave `down.sh` its real proof run.

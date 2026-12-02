@@ -13,7 +13,7 @@ if awk -v a="$avail_gb" -v m="$min_gb" 'BEGIN{exit !(a<m)}'; then
   exit 1
 fi
 listening="$(ss -ltn)"
-for p in 25000 25001; do
+for p in 25000 25001 25010 25011 25012; do
   if grep -qE ":${p}\b" <<<"$listening"; then echo "REFUSING: host port $p already in use" >&2; exit 1; fi
 done
 
@@ -47,6 +47,9 @@ done
 # shellcheck disable=SC2016
 kd -n dbl-objstore exec deploy/dbl-objstore -- sh -c \
   'mcli alias set l http://127.0.0.1:9000 "$MINIO_ROOT_USER" "$MINIO_ROOT_PASSWORD" >/dev/null && { mcli ls "l/$1" >/dev/null 2>&1 || mcli mb "l/$1"; }' _ "$DBL_BUCKET"
+
+# ---- operator ----
+"$DBL_ROOT/scripts/install-cnpg.sh"
 
 # ---- evidence (no secrets in here) ----
 mkdir -p evidence/phase-1

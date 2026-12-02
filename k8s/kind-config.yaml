@@ -4,13 +4,10 @@ name: dbl-cluster
 nodes:
   - role: control-plane
     extraPortMappings:
-      - containerPort: 30900
-        hostPort: 25000
-        listenAddress: "127.0.0.1"
-        protocol: TCP
-      - containerPort: 30901
-        hostPort: 25001
-        listenAddress: "127.0.0.1"
-        protocol: TCP
+      - {containerPort: 30900, hostPort: 25000, listenAddress: "127.0.0.1", protocol: TCP}  # object store console
+      - {containerPort: 30901, hostPort: 25001, listenAddress: "127.0.0.1", protocol: TCP}  # object store S3
+      - {containerPort: 30910, hostPort: 25010, listenAddress: "127.0.0.1", protocol: TCP}  # postgres rw
+      - {containerPort: 30911, hostPort: 25011, listenAddress: "127.0.0.1", protocol: TCP}  # postgres ro
+      - {containerPort: 30912, hostPort: 25012, listenAddress: "127.0.0.1", protocol: TCP}  # pooler
   - role: worker
   - role: worker

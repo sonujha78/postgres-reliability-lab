@@ -1,0 +1,4 @@
+Deleting cluster "dbl-cluster" ...
+Deleted nodes: ["dbl-cluster-worker" "dbl-cluster-control-plane" "dbl-cluster-worker2"]
+No kind clusters found.
+OK: dbl- removed, everything else unchanged (clusters + containers diff is empty)
