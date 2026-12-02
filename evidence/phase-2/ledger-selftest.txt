@@ -1,0 +1,60 @@
+== ledger self-test, 2026-12-02T05:45:15Z ==
+Unable to find image 'postgres:17-alpine' locally
+17-alpine: Pulling from library/postgres
+b88a5d98edb6: Pulling fs layer
+881fc932939e: Pulling fs layer
+517559d123bd: Pulling fs layer
+5bc1f3ef349d: Pulling fs layer
+3bfefdb8e856: Pulling fs layer
+347a7fa9ed72: Pulling fs layer
+c795bf66a383: Pulling fs layer
+3834788888c5: Pulling fs layer
+329a9259bb19: Pulling fs layer
+b88a5d98edb6: Download complete
+5bc1f3ef349d: Download complete
+3bfefdb8e856: Download complete
+347a7fa9ed72: Download complete
+517559d123bd: Download complete
+3834788888c5: Download complete
+329a9259bb19: Download complete
+881fc932939e: Download complete
+5bc1f3ef349d: Pull complete
+329a9259bb19: Pull complete
+881fc932939e: Pull complete
+3bfefdb8e856: Pull complete
+fc266ea8b801: Download complete
+d6bd5d959dd4: Download complete
+c795bf66a383: Download complete
+517559d123bd: Pull complete
+3834788888c5: Pull complete
+c795bf66a383: Pull complete
+b88a5d98edb6: Pull complete
+347a7fa9ed72: Pull complete
+Digest: sha256:f9cf3e1f0066f0eb0c48707d864f0ac5941e9ff454a072077d97a4d278d07d73
+Status: Downloaded newer image for postgres:17-alpine
+server_version=17.12  image=postgres:17-alpine
+ledger table ready
+
+== Test A: crash the database (docker kill, then start) while the ledger writes ==
+05:45:44Z killing dbl-ledger-test
+acked=128 table_rows=128 LOST_ACKED=0 gaps>1.0s=1 max_gap=3.773s errors={'insert': 1, 'connect': 17}
+PASS: A: compare exits 0 (no acknowledged write lost)
+PASS: A: 0 lost, at least one write gap seen, more than 40 acks
+
+== Test B: delete rows on purpose, compare MUST fail ==
+deleted 5 rows
+acked=128 table_rows=123 LOST_ACKED=5 gaps>1.0s=1 max_gap=3.773s errors={'insert': 1, 'connect': 17}
+LOST acknowledged seq ranges (first 20): [[25, 25], [50, 50], [75, 75], [100, 100], [125, 125]]
+PASS: B: compare exits 1 when acknowledged rows are missing
+PASS: B: lost count equals the 5 deleted rows
+
+== Test C: rows rejected at COMMIT must never be acknowledged ==
+stopped: acked=72 errors=8 next_seq=81
+acked seq divisible by 10: 0 | errors at commit stage: 8
+PASS: C: no rejected seq was acknowledged
+PASS: C: rejections were seen at the commit stage
+acked=72 table_rows=72 LOST_ACKED=0 gaps>1.0s=0 max_gap=0.201s errors={'commit': 8}
+PASS: C: compare exits 0
+PASS: C: 0 lost and some acks exist
+
+SELFTEST RESULT: ALL PASS
