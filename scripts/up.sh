@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # One command to build the lab (Phase 1 so far: kind + object store).
 set -euo pipefail
+# shellcheck source=lib.sh
 . "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
 cd "$DBL_ROOT"
 
@@ -43,6 +44,7 @@ for _ in $(seq 1 30); do
   sleep 2
 done
 
+# shellcheck disable=SC2016
 kd -n dbl-objstore exec deploy/dbl-objstore -- sh -c \
   'mcli alias set l http://127.0.0.1:9000 "$MINIO_ROOT_USER" "$MINIO_ROOT_PASSWORD" >/dev/null && { mcli ls "l/$1" >/dev/null 2>&1 || mcli mb "l/$1"; }' _ "$DBL_BUCKET"
 

@@ -9,3 +9,4 @@ secrets/
 *kubeconfig*
 *.swp
 __pycache__/
+.venv/

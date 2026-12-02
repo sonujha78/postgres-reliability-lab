@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Removes ONLY the dbl- kind cluster and local state. Shows a before/after diff of everything else.
 set -euo pipefail
+# shellcheck source=lib.sh
 . "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
 cd "$DBL_ROOT"
 
