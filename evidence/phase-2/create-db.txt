@@ -1,0 +1,40 @@
+namespace/dbl-data created
+secret/dbl-app-creds created
+cluster.postgresql.cnpg.io/dblcluster created
+dblcluster   1s    1           Setting up primary   
+dblcluster   11s   1           Setting up primary   
+dblcluster   22s   1           Setting up primary   
+dblcluster   33s   1           Setting up primary   
+dblcluster   44s   1           Setting up primary   
+dblcluster   55s   1           Setting up primary   
+dblcluster   65s   1           Setting up primary   
+dblcluster   76s   1           Setting up primary   
+dblcluster   86s   1           Waiting for the instances to become active   dblcluster-1
+dblcluster   97s   2     1     Creating a new replica   dblcluster-1
+dblcluster   107s   2     1     Creating a new replica   dblcluster-1
+dblcluster   118s   2     1     Creating a new replica   dblcluster-1
+dblcluster   2m8s   2     1     Creating a new replica   dblcluster-1
+dblcluster   2m19s   2     1     Creating a new replica   dblcluster-1
+dblcluster   2m29s   2     1     Creating a new replica   dblcluster-1
+dblcluster   2m40s   2     1     Creating a new replica   dblcluster-1
+dblcluster   2m50s   2     1     Creating a new replica   dblcluster-1
+dblcluster   3m1s   2     1     Creating a new replica   dblcluster-1
+dblcluster   3m12s   2     1     Creating a new replica   dblcluster-1
+dblcluster   3m22s   2     1     Creating a new replica   dblcluster-1
+dblcluster   3m33s   2     1     Creating a new replica   dblcluster-1
+dblcluster   3m44s   2     1     Creating a new replica   dblcluster-1
+dblcluster   3m55s   2     1     Creating a new replica   dblcluster-1
+dblcluster   4m5s   2     1     Waiting for the instances to become active   dblcluster-1
+dblcluster   4m16s   3     2     Creating a new replica   dblcluster-1
+dblcluster   4m26s   3     2     Creating a new replica   dblcluster-1
+dblcluster   4m37s   3     2     Creating a new replica   dblcluster-1
+dblcluster   4m47s   3     2     Creating a new replica   dblcluster-1
+dblcluster   4m58s   3     2     Creating a new replica   dblcluster-1
+dblcluster   5m9s   3     2     Creating a new replica   dblcluster-1
+dblcluster   5m19s   3     2     Creating a new replica   dblcluster-1
+dblcluster   5m30s   3     2     Creating a new replica   dblcluster-1
+dblcluster   5m40s   3     2     Creating a new replica   dblcluster-1
+dblcluster   5m51s   3     2     Creating a new replica   dblcluster-1
+dblcluster   6m2s   3     2     Creating a new replica   dblcluster-1
+dblcluster   6m12s   3     2     Waiting for the instances to become active   dblcluster-1
+dblcluster   6m23s   3     3     Cluster in healthy state   dblcluster-1

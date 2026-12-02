@@ -34,3 +34,7 @@ Findings are recorded as they happen, including the ones that are inconvenient.
 - FINDING F16: `spec.backup.barmanObjectStore` still exists but is deprecated; the Cluster uses `plugins` instead (Phase 3).
 - FINDING F17: per the CRD text, `enablePDB` protects the PRIMARY. The GD2 prediction about eviction is a hypothesis until the real PDBs are read.
 - DESIGN: the ledger runs on the host, so it needs an endpoint that follows the primary without a per-pod forward (a port-forward dies with its pod and would distort the GD1 gap). kind maps NodePorts 30910/30911/30912 to host 25010/25011/25012 at cluster creation, so the cluster was rebuilt. This also gave `down.sh` its real proof run.
+- FINDING F18: after the last kind cluster is deleted kubectl has no current-context (the old slo-guard context was already gone). Scripts always pass the context explicitly, so no impact.
+- FINDING F19: the control-plane node is tainted and only 2 untainted workers exist, so 3 instances with REQUIRED anti-affinity need a toleration for the control-plane taint. Instances therefore share nodes with the control plane (decision record 7).
+- HYPOTHESIS F20 (to verify in Phase 4): local-path PVC size is not enforced; the volume is a host directory, so a "percent full" disk metric may describe the host disk, not the 2Gi claim.
+- Phase 2: cluster dblcluster created with 3 instances, no superuser access, app user dbl_app, async replication, max_connections 100, memory limit 512Mi per instance. Evidence in evidence/phase-2/.

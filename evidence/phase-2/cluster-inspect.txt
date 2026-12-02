@@ -1,0 +1,89 @@
+# phase-2 cluster inspect, 2026-12-02T09:32:09Z
+--- pods and node placement ---
+NAME           READY   STATUS    RESTARTS   AGE     IP           NODE                        NOMINATED NODE   READINESS GATES
+dblcluster-1   1/1     Running   0          5m6s    10.244.1.5   dbl-cluster-worker2         <none>           <none>
+dblcluster-2   1/1     Running   0          2m21s   10.244.2.6   dbl-cluster-worker          <none>           <none>
+dblcluster-3   1/1     Running   0          14s     10.244.0.7   dbl-cluster-control-plane   <none>           <none>
+--- pod labels ---
+NAME           READY   STATUS    RESTARTS   AGE     LABELS
+dblcluster-1   1/1     Running   0          5m6s    app.kubernetes.io/component=database,app.kubernetes.io/instance=dblcluster,app.kubernetes.io/managed-by=cloudnative-pg,app.kubernetes.io/name=postgresql,app.kubernetes.io/version=18,cnpg.io/cluster=dblcluster
+dblcluster-2   1/1     Running   0          2m21s   app.kubernetes.io/component=database,app.kubernetes.io/instance=dblcluster,app.kubernetes.io/managed-by=cloudnative-pg,app.kubernetes.io/name=postgresql,app.kubernetes.io/version=18,cnpg.io/cluster=dblcluster
+dblcluster-3   1/1     Running   0          14s     app.kubernetes.io/component=database,app.kubernetes.io/instance=dblcluster,app.kubernetes.io/managed-by=cloudnative-pg,app.kubernetes.io/name=postgresql,app.kubernetes.io/version=18,cnpg.io/cluster=dblcluster
+--- services / endpoints / pdb / pvc ---
+Warning: v1 Endpoints is deprecated in v1.33+; use discovery.k8s.io/v1 EndpointSlice
+NAME                    TYPE        CLUSTER-IP     EXTERNAL-IP   PORT(S)    AGE
+service/dblcluster-r    ClusterIP   10.96.84.171   <none>        5432/TCP   6m24s
+service/dblcluster-ro   ClusterIP   10.96.37.108   <none>        5432/TCP   6m24s
+service/dblcluster-rw   ClusterIP   10.96.84.148   <none>        5432/TCP   6m24s
+
+NAME                      ENDPOINTS                                         AGE
+endpoints/dblcluster-r    10.244.0.7:5432,10.244.1.5:5432,10.244.2.6:5432   6m24s
+endpoints/dblcluster-ro   10.244.0.7:5432,10.244.2.6:5432                   6m24s
+endpoints/dblcluster-rw   10.244.1.5:5432                                   6m24s
+
+NAME                                            MIN AVAILABLE   MAX UNAVAILABLE   ALLOWED DISRUPTIONS   AGE
+poddisruptionbudget.policy/dblcluster           1               N/A               1                     6m24s
+poddisruptionbudget.policy/dblcluster-primary   1               N/A               0                     6m24s
+
+NAME                                 STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+persistentvolumeclaim/dblcluster-1   Bound    pvc-bcc7f6cd-7177-463f-bf21-f78b34e8431a   2Gi        RWO            standard       <unset>                 6m23s
+persistentvolumeclaim/dblcluster-2   Bound    pvc-fdefafbf-8dd5-441c-a232-db2821054d5f   2Gi        RWO            standard       <unset>                 4m56s
+persistentvolumeclaim/dblcluster-3   Bound    pvc-0b39f239-8006-4d31-8d35-c0aebb090406   2Gi        RWO            standard       <unset>                 2m11s
+--- status keys + a few values (field names verified here, not guessed) ---
+availableArchitectures certificates cloudNativePGCommitHash cloudNativePGOperatorHash conditions configMapResourceVersion currentPrimary currentPrimaryTimestamp healthyPVC image instanceNames instances instancesReportedState instancesStatus managedRolesStatus operatorCertificateFingerprint pgDataImageInfo phase poolerIntegrations pvcCount readService readyInstances secretsResourceVersion selector switchReplicaClusterStatus systemID targetPrimary targetPrimaryTimestamp timelineID topology writeService
+{"phase":"Cluster in healthy state","currentPrimary":"dblcluster-1","readyInstances":3,"instances":3}
+--- kubectl cnpg status ---
+Cluster Summary
+Name                     dbl-data/dblcluster
+System ID:               7714635800128659482
+PostgreSQL Image:        ghcr.io/cloudnative-pg/postgresql:18.7-system-trixie
+Primary instance:        dblcluster-1
+Primary promotion time:  2026-12-02 09:27:06 +0000 UTC (5m5s)
+Status:                  Cluster in healthy state 
+Instances:               3
+Ready instances:         3
+Size:                    128M
+Current Write LSN:       0/6000060 (Timeline: 1 - WAL File: 000000010000000000000006)
+
+Continuous Backup not configured
+
+Streaming Replication status
+Replication Slots Enabled
+Name          Sent LSN   Write LSN  Flush LSN  Replay LSN  Write Lag  Flush Lag  Replay Lag  State      Sync State  Sync Priority  Replication Slot
+----          --------   ---------  ---------  ----------  ---------  ---------  ----------  -----      ----------  -------------  ----------------
+dblcluster-2  0/6000060  0/6000060  0/6000060  0/6000060   00:00:00   00:00:00   00:00:00    streaming  async       0              active
+dblcluster-3  0/6000060  0/6000060  0/6000060  0/6000060   00:00:00   00:00:00   00:00:00    streaming  async       0              active
+
+Instances status
+Name          Current LSN  Replication role  Status  QoS        Manager Version  Node
+----          -----------  ----------------  ------  ---        ---------------  ----
+dblcluster-1  0/6000060    Primary           OK      Burstable  1.30.2           dbl-cluster-worker2
+dblcluster-2  0/6000060    Standby (async)   OK      Burstable  1.30.2           dbl-cluster-worker
+dblcluster-3  0/6000060    Standby (async)   OK      Burstable  1.30.2           dbl-cluster-control-plane
+
+--- kubectl cnpg psql --help ---
+This command will start an interactive psql session inside a PostgreSQL Pod created by CloudNativePG.
+
+Usage:
+  kubectl cnpg psql CLUSTER [-- PSQL_ARGS...] [flags]
+
+Flags:
+      --color string   Control color output; options include 'always', 'auto', or 'never' (default "auto")
+  -h, --help           help for psql
+      --replica        Connects to the first replica on the pod list (by default connects to the primary)
+  -i, --stdin          Whether to pass stdin to the container (default true)
+  -t, --tty            Whether to allocate a TTY for the psql process (default true)
+
+Global Flags:
+      --as string                         Username to impersonate for the operation. User could be a regular user or a service account in a namespace.
+      --as-group stringArray              Group to impersonate for the operation, this flag can be repeated to specify multiple groups.
+      --as-uid string                     UID to impersonate for the operation.
+      --as-user-extra stringArray         User extras to impersonate for the operation, this flag can be repeated to specify multiple values for the same key.
+      --cache-dir string                  Default cache directory (default "/home/sonu/.kube/cache")
+      --certificate-authority string      Path to a cert file for the certificate authority
+      --client-certificate string         Path to a client certificate file for TLS
+      --client-key string                 Path to a client key file for TLS
+      --cluster string                    The name of the kubeconfig cluster to use
+      --context string                    The name of the kubeconfig context to use
+      --disable-compression               If true, opt-out of response compression for all requests to the server
+      --insecure-skip-tls-verify          If true, the server's certificate will not be checked for validity. This will make your HTTPS connections insecure
