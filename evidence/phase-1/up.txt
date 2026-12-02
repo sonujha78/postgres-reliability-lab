@@ -1,0 +1,20 @@
+# phase-1 up, 2026-12-02T09:07:25Z
+NAME                        STATUS   ROLES           AGE   VERSION   INTERNAL-IP   EXTERNAL-IP   OS-IMAGE                         KERNEL-VERSION     CONTAINER-RUNTIME
+dbl-cluster-control-plane   Ready    control-plane   58s   v1.34.0   172.21.0.4    <none>        Debian GNU/Linux 12 (bookworm)   7.0.0-34-generic   containerd://2.1.3
+dbl-cluster-worker          Ready    <none>          46s   v1.34.0   172.21.0.2    <none>        Debian GNU/Linux 12 (bookworm)   7.0.0-34-generic   containerd://2.1.3
+dbl-cluster-worker2         Ready    <none>          47s   v1.34.0   172.21.0.3    <none>        Debian GNU/Linux 12 (bookworm)   7.0.0-34-generic   containerd://2.1.3
+NAME                           READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/dbl-objstore   1/1     1            1           30s
+
+NAME                                READY   STATUS    RESTARTS   AGE
+pod/dbl-objstore-658797bd67-xqq2r   1/1     Running   0          30s
+
+NAME                   TYPE       CLUSTER-IP     EXTERNAL-IP   PORT(S)                         AGE
+service/dbl-objstore   NodePort   10.96.63.247   <none>        9000:30901/TCP,9001:30900/TCP   30s
+
+NAME                                      STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+persistentvolumeclaim/dbl-objstore-data   Bound    pvc-a63d8b34-6fd7-4b8d-9ecd-bf8b58804d11   5Gi        RWO            standard       <unset>                 30s
+s3 health (host :25001): 200
+console (host :25000):   200
+buckets:
+[2026-12-02 09:07:25 UTC]     0B dblbackups/
