@@ -1,0 +1,15 @@
+PREREQS PASS: operator 1.30.2, cert-manager API ready
+Release "dbl-plugin-barman-cloud" does not exist. Installing it now.
+NAME: dbl-plugin-barman-cloud
+LAST DEPLOYED: Wed Dec  2 15:48:36 2026
+NAMESPACE: dbl-cnpg-system
+STATUS: deployed
+REVISION: 1
+DESCRIPTION: Install complete
+TEST SUITE: None
+NAME                      READY   UP-TO-DATE   AVAILABLE   AGE
+dbl-cnpg-cloudnative-pg   1/1     1            1           58m
+dbl-plugin-barman-cloud   1/1     1            1           32s
+--- ACTUAL plugin container resources ---
+dbl-cnpg-cloudnative-pg-6884f6d748-7zsb9/manager: {"limits":{"cpu":"500m","memory":"512Mi"},"requests":{"cpu":"100m","memory":"128Mi"}}
+dbl-plugin-barman-cloud-856f6c6859-cx48z/barman-cloud: {"limits":{"cpu":"200m","memory":"128Mi"},"requests":{"cpu":"50m","memory":"64Mi"}}

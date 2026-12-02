@@ -1,0 +1,26 @@
+GROUP:      barmancloud.cnpg.io
+KIND:       ObjectStore
+VERSION:    v1
+
+FIELD: spec <Object>
+
+
+DESCRIPTION:
+    Specification of the desired behavior of the ObjectStore.
+    More info:
+    https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
+    
+FIELDS:
+  configuration	<Object> -required-
+    The configuration for the barman-cloud tool suite
+
+  instanceSidecarConfiguration	<Object>
+    The configuration for the sidecar that runs in the instance pods
+
+  retentionPolicy	<string>
+    RetentionPolicy is the retention policy to be used for backups
+    and WALs (i.e. '60d'). The retention policy is expressed in the form
+    of `XXu` where `XX` is a positive integer and `u` is in `[dwm]` -
+    days, weeks, months.
+
+

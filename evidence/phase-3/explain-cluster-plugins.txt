@@ -1,0 +1,29 @@
+GROUP:      postgresql.cnpg.io
+KIND:       Cluster
+VERSION:    v1
+
+FIELD: plugins <[]Object>
+
+
+DESCRIPTION:
+    The plugins configuration, containing
+    any plugin to be loaded with the corresponding configuration
+    PluginConfiguration specifies a plugin that need to be loaded for this
+    cluster to be reconciled
+    
+FIELDS:
+  enabled	<boolean>
+    Enabled is true if this plugin will be used
+
+  isWALArchiver	<boolean>
+    Marks the plugin as the WAL archiver. At most one plugin can be
+    designated as a WAL archiver. This cannot be enabled if the
+    `.spec.backup.barmanObjectStore` configuration is present.
+
+  name	<string> -required-
+    Name is the plugin name
+
+  parameters	<map[string]string>
+    Parameters is the configuration of the plugin
+
+

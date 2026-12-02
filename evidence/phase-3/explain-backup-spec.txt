@@ -1,0 +1,46 @@
+GROUP:      postgresql.cnpg.io
+KIND:       Backup
+VERSION:    v1
+
+FIELD: spec <Object>
+
+
+DESCRIPTION:
+    Specification of the desired behavior of the backup.
+    More info:
+    https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#spec-and-status
+    
+FIELDS:
+  cluster	<Object> -required-
+    The cluster to backup
+
+  method	<string>
+  enum: barmanObjectStore, volumeSnapshot, plugin
+    The backup method to be used, possible options are `barmanObjectStore`,
+    `volumeSnapshot` or `plugin`. Defaults to: `barmanObjectStore`.
+
+  online	<boolean>
+    Whether the default type of backup with volume snapshots is
+    online/hot (`true`, default) or offline/cold (`false`)
+    Overrides the default setting specified in the cluster field
+    '.spec.backup.volumeSnapshot.online'
+
+  onlineConfiguration	<Object>
+    Configuration parameters to control the online/hot backup with volume
+    snapshots
+    Overrides the default settings specified in the cluster
+    '.backup.volumeSnapshot.onlineConfiguration' stanza
+
+  pluginConfiguration	<Object>
+    Configuration parameters passed to the plugin managing this backup
+
+  target	<string>
+  enum: primary, prefer-standby
+    The policy to decide which instance should perform this backup. If empty,
+    it defaults to `cluster.spec.backup.target`.
+    Available options are empty string, `primary` and `prefer-standby`.
+    `primary` to have backups run always on primary instances,
+    `prefer-standby` to have backups run preferably on the most updated
+    standby, if available.
+
+

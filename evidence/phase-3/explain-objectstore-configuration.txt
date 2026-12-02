@@ -1,0 +1,64 @@
+GROUP:      barmancloud.cnpg.io
+KIND:       ObjectStore
+VERSION:    v1
+
+FIELD: configuration <Object>
+
+
+DESCRIPTION:
+    The configuration for the barman-cloud tool suite
+    
+FIELDS:
+  azureCredentials	<Object>
+    The credentials to use to upload data to Azure Blob Storage
+
+  data	<Object>
+    The configuration to be used to backup the data files
+    When not defined, base backups files will be stored uncompressed and may
+    be unencrypted in the object store, according to the bucket default
+    policy.
+
+  destinationPath	<string> -required-
+    The path where to store the backup (i.e. s3://bucket/path/to/folder)
+    this path, with different destination folders, will be used for WALs
+    and for data
+
+  endpointCA	<Object>
+    EndpointCA store the CA bundle of the barman endpoint.
+    Useful when using self-signed certificates to avoid
+    errors with certificate issuer and barman-cloud-wal-archive
+
+  endpointURL	<string>
+    Endpoint to be used to upload data to the cloud,
+    overriding the automatic endpoint discovery
+
+  googleCredentials	<Object>
+    The credentials to use to upload data to Google Cloud Storage
+
+  historyTags	<map[string]string>
+    HistoryTags is a list of key value pairs that will be passed to the
+    Barman --history-tags option.
+
+  s3AddressingStyle	<string>
+  enum: auto, virtual, path
+    How bucket names appear in S3 requests: `virtual` (bucket.endpoint/key),
+    `path` (endpoint/bucket/key) or `auto` (boto3 decides, same as unset).
+    Requires s3Credentials and Barman 3.18 or later.
+
+  s3Credentials	<Object>
+    The credentials to use to upload data to S3
+
+  serverName	<string>
+    The server name on S3, the cluster name is used if this
+    parameter is omitted
+
+  tags	<map[string]string>
+    Tags is a list of key value pairs that will be passed to the
+    Barman --tags option.
+
+  wal	<Object>
+    The configuration for the backup of the WAL stream.
+    When not defined, WAL files will be stored uncompressed and may be
+    unencrypted in the object store, according to the bucket default policy.
+
+

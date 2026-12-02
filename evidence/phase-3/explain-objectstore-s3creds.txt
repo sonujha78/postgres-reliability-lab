@@ -1,0 +1,36 @@
+GROUP:      barmancloud.cnpg.io
+KIND:       ObjectStore
+VERSION:    v1
+
+FIELD: s3Credentials <Object>
+
+
+DESCRIPTION:
+    The credentials to use to upload data to S3
+    
+FIELDS:
+  accessKeyId	<Object>
+    The reference to the access key id
+
+  inheritFromIAMRole	<boolean>
+    Use the role based authentication without providing explicitly the keys.
+
+  region	<Object>
+    The reference to the secret containing the region name
+
+  secretAccessKey	<Object>
+    The reference to the secret access key
+
+  sessionToken	<Object>
+    The references to the session key
+
+  sseCustomerKey	<Object>
+    Reference to the secret holding the key for Server-Side Encryption with
+    Customer-provided keys (SSE-C): a base64-encoded 256-bit AES key.
+    barman-cloud uses it to encrypt the objects it uploads and to read them
+    back. Meant for S3-compatible providers that only support SSE-C
+    (e.g. Hetzner Object Storage). Cannot be combined with `encryption`.
+    Works with any authentication method. Changing the key makes the
+    existing objects unreadable: use a new `destinationPath` or `serverName`.
+
+
