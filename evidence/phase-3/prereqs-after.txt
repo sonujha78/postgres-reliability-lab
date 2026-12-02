@@ -1,0 +1,1 @@
+PREREQS FAIL: deployment cert-manager is not Available deployment cert-manager-webhook is not Available deployment cert-manager-cainjector is not Available

@@ -44,3 +44,11 @@ Findings are recorded as they happen, including the ones that are inconvenient.
 - FINDING F24: my `cut -c1-260` truncated the pod labels, so the role label was not visible. NodePort selectors are copied from the operator's own -rw/-ro services instead of typed by hand.
 - Phase 2: NodePort services dbl-pg-rw-np / dbl-pg-ro-np map to host 25010 / 25011. Access test: rw is primary, ro is a replica, a write through ro is refused, the app user is not a superuser, a 10 s ledger baseline wrote with 0 lost and 0 gaps.
 - Phase 2: `check-healthy.sh` gate (cluster status plus streaming replica count read inside the primary pod). Proven three ways: pass on a healthy cluster, fail on a forced wrong expectation, and fail then pass again around a real force-delete of a replica under ledger load. The ledger showed 0 lost writes and no gap while a replica was lost. Timings are in evidence/phase-2/gate-test.txt.
+
+## Phase 3: backups (2026-12-02)
+- FINDING F25: after the replica-kill gate test, `table_rows` (327) was higher than `acked` (227) because the table still held 100 rows from the earlier baseline writer. `compare` only checks that acked is a subset of the table, so it is correct, but a row-count claim in GD3 needs a fresh ledger table per drill. Drill scripts truncate and use a new ack directory.
+- FINDING F26: the Barman Cloud plugin must be installed in the same namespace as the operator (here dbl-cnpg-system) and needs operator 1.26 or newer.
+- FINDING F27: the plugin needs cert-manager (mTLS between operator and plugin). The prereq gate was proven failing before cert-manager existed and passing after.
+- FINDING F28: the docs example for the ObjectStore is not copied blindly; the CRD schema is read with `kubectl explain` first.
+- FINDING F29: my own step block ended with `|| exit 1` and closed the interactive VS Code terminal when a check failed. Nothing after it ran. Blocks now run inside a child `bash`, so an `exit` cannot close the terminal.
+- FINDING F30: shellcheck flagged SC2015 (info) in install-certmanager.sh, an `A && B || C` pattern that is not if-then-else. Rewritten as an explicit if.
