@@ -1,0 +1,58 @@
+GROUP:      postgresql.cnpg.io
+KIND:       Cluster
+VERSION:    v1
+
+FIELD: monitoring <Object>
+
+
+DESCRIPTION:
+    The configuration of the monitoring infrastructure of this cluster
+    
+FIELDS:
+  customQueriesConfigMap	<[]Object>
+    The list of config maps containing the custom queries
+
+  customQueriesSecret	<[]Object>
+    The list of secrets containing the custom queries
+
+  disableDefaultQueries	<boolean>
+    Whether the default queries should be injected.
+    Set it to `true` if you don't want to inject default queries into the
+    cluster.
+    Default: false.
+
+  enablePodMonitor	<boolean>
+    Enable or disable the `PodMonitor`
+    
+    Deprecated: This feature will be removed in an upcoming release. If
+    you need this functionality, you can create a PodMonitor manually.
+
+  metricsQueriesTTL	<string>
+    The interval during which metrics computed from queries are considered
+    current.
+    Once it is exceeded, a new scrape will trigger a rerun
+    of the queries.
+    If not set, defaults to 30 seconds, in line with Prometheus scraping
+    defaults.
+    Setting this to zero disables the caching mechanism and can cause heavy load
+    on the PostgreSQL server.
+
+  podMonitorMetricRelabelings	<[]Object>
+    The list of metric relabelings for the `PodMonitor`. Applied to samples
+    before ingestion.
+    
+    Deprecated: This feature will be removed in an upcoming release. If
+    you need this functionality, you can create a PodMonitor manually.
+
+  podMonitorRelabelings	<[]Object>
+    The list of relabelings for the `PodMonitor`. Applied to samples before
+    scraping.
+    
+    Deprecated: This feature will be removed in an upcoming release. If
+    you need this functionality, you can create a PodMonitor manually.
+
+  tls	<Object>
+    Configure TLS communication for the metrics endpoint.
+    Changing tls.enabled option will force a rollout of all instances.
+
+

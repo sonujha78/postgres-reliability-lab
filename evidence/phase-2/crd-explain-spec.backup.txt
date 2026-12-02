@@ -1,0 +1,33 @@
+GROUP:      postgresql.cnpg.io
+KIND:       Cluster
+VERSION:    v1
+
+FIELD: backup <Object>
+
+
+DESCRIPTION:
+    The configuration to be used for backups
+    
+FIELDS:
+  barmanObjectStore	<Object>
+    The configuration for the barman-cloud tool suite
+
+  retentionPolicy	<string>
+    RetentionPolicy is the retention policy to be used for backups
+    and WALs (i.e. '60d'). The retention policy is expressed in the form
+    of `XXu` where `XX` is a positive integer and `u` is in `[dwm]` -
+    days, weeks, months.
+    It's currently only applicable when using the BarmanObjectStore method.
+
+  target	<string>
+  enum: primary, prefer-standby
+    The policy to decide which instance should perform backups. Available
+    options are empty string, which will default to `prefer-standby` policy,
+    `primary` to have backups run always on primary instances, `prefer-standby`
+    to have backups run preferably on the most updated standby, if available.
+
+  volumeSnapshot	<Object>
+    VolumeSnapshot provides the configuration for the execution of volume
+    snapshot backups.
+
+

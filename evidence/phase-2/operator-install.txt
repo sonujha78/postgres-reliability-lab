@@ -1,0 +1,35 @@
+Release "dbl-cnpg" does not exist. Installing it now.
+I1202 14:43:23.328470 1231194 warnings.go:107] "Warning: unrecognized format \"int64\""
+I1202 14:43:23.333849 1231194 warnings.go:107] "Warning: unrecognized format \"int64\""
+I1202 14:43:23.336396 1231194 warnings.go:107] "Warning: unrecognized format \"int64\""
+I1202 14:43:23.367927 1231194 warnings.go:107] "Warning: unrecognized format \"int64\""
+I1202 14:43:23.466273 1231194 warnings.go:107] "Warning: unrecognized format \"int32\""
+I1202 14:43:23.466314 1231194 warnings.go:107] "Warning: unrecognized format \"int64\""
+I1202 14:43:23.507427 1231194 warnings.go:107] "Warning: unrecognized format \"int32\""
+I1202 14:43:23.507450 1231194 warnings.go:107] "Warning: unrecognized format \"int64\""
+NAME: dbl-cnpg
+LAST DEPLOYED: Wed Dec  2 14:43:22 2026
+NAMESPACE: dbl-cnpg-system
+STATUS: deployed
+REVISION: 1
+DESCRIPTION: Install complete
+TEST SUITE: None
+NOTES:
+CloudNativePG operator should be installed in namespace "dbl-cnpg-system".
+You can now create a PostgreSQL cluster with 3 nodes as follows:
+
+cat <<EOF | kubectl apply -f -
+# Example of PostgreSQL cluster
+apiVersion: postgresql.cnpg.io/v1
+kind: Cluster
+metadata:
+  name: cluster-example
+  
+spec:
+  instances: 3
+  storage:
+    size: 1Gi
+EOF
+
+kubectl get -A cluster
+deployment.apps/dbl-cnpg-cloudnative-pg condition met

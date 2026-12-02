@@ -1,0 +1,13 @@
+GROUP:      postgresql.cnpg.io
+KIND:       Cluster
+VERSION:    v1
+
+FIELD: minSyncReplicas <integer>
+
+
+DESCRIPTION:
+    Minimum number of instances required in synchronous replication with the
+    primary. Undefined or 0 allow writes to complete when no standby is
+    available.
+    
+

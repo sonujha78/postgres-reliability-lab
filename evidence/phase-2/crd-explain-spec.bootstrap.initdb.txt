@@ -1,0 +1,127 @@
+GROUP:      postgresql.cnpg.io
+KIND:       Cluster
+VERSION:    v1
+
+FIELD: initdb <Object>
+
+
+DESCRIPTION:
+    Bootstrap the cluster via initdb
+    
+FIELDS:
+  builtinLocale	<string>
+    Specifies the locale name when the builtin provider is used.
+    This option requires `localeProvider` to be set to `builtin`.
+    Available from PostgreSQL 17.
+
+  dataChecksums	<boolean>
+    Whether data checksums are enabled on data pages, to help detect
+    corruption by the I/O system that would otherwise be silent
+    (default: `false` before PostgreSQL 18, `true` from PostgreSQL 18 on,
+    matching the initdb default in each case).
+
+  database	<string>
+    Name of the database used by the application. Default: `app`.
+
+  encoding	<string>
+    The value to be passed as option `--encoding` for initdb (default:`UTF8`)
+
+  icuLocale	<string>
+    Specifies the ICU locale when the ICU provider is used.
+    This option requires `localeProvider` to be set to `icu`.
+    Available from PostgreSQL 15.
+
+  icuRules	<string>
+    Specifies additional collation rules to customize the behavior of the
+    default collation.
+    This option requires `localeProvider` to be set to `icu`.
+    Available from PostgreSQL 16.
+
+  import	<Object>
+    Bootstraps the new cluster by importing data from an existing PostgreSQL
+    instance using logical backup (`pg_dump` and `pg_restore`)
+
+  locale	<string>
+    Sets the default collation order and character classification in the new
+    database.
+
+  localeCType	<string>
+    The value to be passed as option `--lc-ctype` for initdb (default:`C`)
+
+  localeCollate	<string>
+    The value to be passed as option `--lc-collate` for initdb (default:`C`)
+
+  localeProvider	<string>
+    This option sets the locale provider for databases created in the new
+    cluster.
+    Available from PostgreSQL 16.
+
+  options	<[]string>
+    The list of options that must be passed to initdb when creating the cluster.
+    
+    Deprecated: This could lead to inconsistent configurations,
+    please use the explicit provided parameters instead.
+    If defined, explicit values will be ignored.
+
+  owner	<string>
+    Name of the owner of the database in the instance to be used
+    by applications. Defaults to the value of the `database` key.
+
+  postInitApplicationSQL	<[]string>
+    List of SQL queries to be executed as a superuser in the application
+    database right after the cluster has been created - to be used with extreme
+    care
+    (by default empty)
+
+  postInitApplicationSQLRefs	<Object>
+    List of references to ConfigMaps or Secrets containing SQL files
+    to be executed as a superuser in the application database right after
+    the cluster has been created. The references are processed in a specific
+    order:
+    first, all Secrets are processed, followed by all ConfigMaps.
+    Within each group, the processing order follows the sequence specified
+    in their respective arrays.
+    (by default empty)
+
+  postInitSQL	<[]string>
+    List of SQL queries to be executed as a superuser in the `postgres`
+    database right after the cluster has been created - to be used with extreme
+    care
+    (by default empty)
+
+  postInitSQLRefs	<Object>
+    List of references to ConfigMaps or Secrets containing SQL files
+    to be executed as a superuser in the `postgres` database right after
+    the cluster has been created. The references are processed in a specific
+    order:
+    first, all Secrets are processed, followed by all ConfigMaps.
+    Within each group, the processing order follows the sequence specified
+    in their respective arrays.
+    (by default empty)
+
+  postInitTemplateSQL	<[]string>
+    List of SQL queries to be executed as a superuser in the `template1`
+    database right after the cluster has been created - to be used with extreme
+    care
+    (by default empty)
+
+  postInitTemplateSQLRefs	<Object>
+    List of references to ConfigMaps or Secrets containing SQL files
+    to be executed as a superuser in the `template1` database right after
+    the cluster has been created. The references are processed in a specific
+    order:
+    first, all Secrets are processed, followed by all ConfigMaps.
+    Within each group, the processing order follows the sequence specified
+    in their respective arrays.
+    (by default empty)
+
+  secret	<Object>
+    Name of the secret containing the initial credentials for the
+    owner of the user database. If empty a new secret will be
+    created from scratch
+
+  walSegmentSize	<integer>
+    The value in megabytes (1 to 1024) to be passed to the `--wal-segsize`
+    option for initdb (default: empty, resulting in PostgreSQL default: 16MB)
+
+

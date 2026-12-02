@@ -1,0 +1,19 @@
+GROUP:      postgresql.cnpg.io
+KIND:       Cluster
+VERSION:    v1
+
+FIELD: managed <Object>
+
+
+DESCRIPTION:
+    The configuration that is used by the portions of PostgreSQL that are
+    managed by the instance manager
+    
+FIELDS:
+  roles	<[]Object>
+    Database roles managed by the `Cluster`
+
+  services	<Object>
+    Services roles managed by the `Cluster`
+
+

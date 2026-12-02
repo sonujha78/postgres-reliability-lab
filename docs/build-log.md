@@ -14,3 +14,18 @@ Findings are recorded as they happen, including the ones that are inconvenient.
 - Probe run of the pinned image: health/live 200, bucket created with mcli, container removed.
 - FINDING F4: host RAM was tight at the start (about 3.5 GiB available, swap nearly full)
   because another cluster was still running. Heavy phases wait until it is removed.
+
+## Phase 1: kind + object store (2026-12-02)
+- `up.sh` real run: 3 nodes Ready in about 60 s, silo rolled out, bucket dblbackups created, console :25000 and S3 health :25001 both 200. No bug hit on the first real apply.
+- Guards proven by real runs: context guard refused on kind-slo-guard and passed on kind-dbl-cluster, memory gate refused with a forced 64 GiB, prediction gate refused for missing, untracked, uncommitted and unpushed files.
+- FINDING F5: gate A reported "uncommitted changes", not "not committed", because I had staged the file first. Two branches were only proven later (gates D and E).
+- FINDING F6: commit time printed in +05:30 while the lab rule is UTC. Fixed.
+- FINDING F7: `command -v shellcheck && shellcheck || echo "not installed"` lied; shellcheck was installed and returned non-zero on info-level findings.
+- FINDING F8/F9: shellcheck SC1091 needed `.shellcheckrc` with `source-path=SCRIPTDIR`. One commit message claimed "shellcheck clean" while it was not; corrected in a follow-up commit.
+- Ledger self-test: A (docker kill/start) 0 lost, 1 gap of 3.8 s (a Docker restart, not a failover number); B (5 rows deleted on purpose) compare exit 1 with LOST_ACKED=5; C (rows rejected at COMMIT) none acknowledged.
+
+## Phase 2: operator (2026-12-02)
+- FINDING F12: no metrics-server, so `kubectl top` does not work. Resource numbers will come from Prometheus.
+- FINDING F13: storage class `standard` is rancher.io/local-path with allowVolumeExpansion unset, so online volume expansion is not possible (GD5 documented limit). Reclaim policy is Delete.
+- Chart cnpg/cloudnative-pg 0.29.2 has appVersion 1.30.2, matching kubectl-cnpg 1.30.2.
+- Backup path: in-tree Barman Cloud is deprecated since 1.26 and planned for removal in 1.32.0; the Barman Cloud Plugin is the path for this lab.

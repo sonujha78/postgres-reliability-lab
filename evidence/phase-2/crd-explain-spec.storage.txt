@@ -1,0 +1,29 @@
+GROUP:      postgresql.cnpg.io
+KIND:       Cluster
+VERSION:    v1
+
+FIELD: storage <Object>
+
+
+DESCRIPTION:
+    Configuration of the storage of the instances
+    
+FIELDS:
+  pvcTemplate	<Object>
+    Template to be used to generate the Persistent Volume Claim
+
+  resizeInUseVolumes	<boolean>
+    Resize existent PVCs, defaults to true
+
+  size	<string>
+    Size of the storage. Required if not already specified in the PVC template.
+    Changes to this field are automatically reapplied to the created PVCs.
+    Size cannot be decreased.
+
+  storageClass	<string>
+    StorageClass to use for PVCs. Applied after
+    evaluating the PVC template, if available.
+    If not specified, the generated PVCs will use the
+    default storage class
+
+
