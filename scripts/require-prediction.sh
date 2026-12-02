@@ -9,4 +9,5 @@ git ls-files --error-unmatch "$f" >/dev/null 2>&1 || { echo "REFUSING: $f is not
 git diff --quiet HEAD -- "$f" || { echo "REFUSING: $f has uncommitted changes" >&2; exit 1; }
 c="$(git log -1 --format=%H -- "$f")"
 git merge-base --is-ancestor "$c" origin/main 2>/dev/null || { echo "REFUSING: $f is committed but not pushed" >&2; exit 1; }
-git log -1 --format="OK: $gd prediction committed %h at %cI" -- "$f"
+printf 'OK: %s prediction committed %s at %s\n' "$gd" "$(git log -1 --format=%h -- "$f")" "$(TZ=UTC git log -1 --format=%cd --date=format-local:%Y-%m-%dT%H:%M:%SZ -- "$f")"
+
