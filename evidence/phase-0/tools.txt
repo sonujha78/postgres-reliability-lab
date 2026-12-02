@@ -1,0 +1,9 @@
+# phase-0 tool versions, 2026-12-02T05:14:55Z
+Docker version 29.1.3, build 29.1.3-0ubuntu4.1
+kind version 0.30.0
+Client Version: v1.35.11
+v4.3.2+g8346aaa
+Build: {Version:1.30.2 Commit:30cca36d3 Date:2026-11-17}
+psql (PostgreSQL) 18.6 (Ubuntu 18.6-0ubuntu0.26.04.1)
+pgbench (PostgreSQL) 18.6 (Ubuntu 18.6-0ubuntu0.26.04.1)
+jq-1.8.1

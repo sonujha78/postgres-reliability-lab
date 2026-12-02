@@ -1,0 +1,11 @@
+# secrets and local state: never commit
+secrets/
+.dbl-state/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*kubeconfig*
+*.swp
+__pycache__/
