@@ -22,3 +22,13 @@ dbl_require_context() {
 
 # kubectl pinned to the lab context explicitly (second layer of safety)
 kd() { kubectl --context "$DBL_CONTEXT" "$@"; }
+
+# Exports libpq variables for the app user. Usage: dbl_pg_env rw|ro|pool
+# The password is read from the gitignored .dbl-state/app.env and never printed.
+dbl_pg_env() {
+  local port
+  case "$1" in rw) port=25010 ;; ro) port=25011 ;; pool) port=25012 ;; *) echo "dbl_pg_env: rw|ro|pool" >&2; return 1 ;; esac
+  export PGHOST=127.0.0.1 PGPORT="$port" PGUSER=dbl_app PGDATABASE=dblapp PGCONNECT_TIMEOUT=3
+  PGPASSWORD="$(grep '^password=' "$DBL_ROOT/.dbl-state/app.env" | cut -d= -f2-)"
+  export PGPASSWORD
+}

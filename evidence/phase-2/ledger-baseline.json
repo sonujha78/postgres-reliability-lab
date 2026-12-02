@@ -1,0 +1,15 @@
+{
+  "generated_utc": "2026-12-02T09:48:25.681428Z",
+  "acked_count": 100,
+  "table_rows": 100,
+  "lost_acked_count": 0,
+  "lost_acked_ranges_first20": [],
+  "committed_but_unacked_rows": 0,
+  "first_ack_utc": "2026-12-02T09:48:15.436509Z",
+  "last_ack_utc": "2026-12-02T09:48:25.319016Z",
+  "gap_threshold_seconds": 1.0,
+  "gap_count": 0,
+  "max_gap_seconds": 0.103,
+  "gaps": [],
+  "error_stages": {}
+}

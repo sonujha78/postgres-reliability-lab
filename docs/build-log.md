@@ -38,3 +38,8 @@ Findings are recorded as they happen, including the ones that are inconvenient.
 - FINDING F19: the control-plane node is tainted and only 2 untainted workers exist, so 3 instances with REQUIRED anti-affinity need a toleration for the control-plane taint. Instances therefore share nodes with the control plane (decision record 7).
 - HYPOTHESIS F20 (to verify in Phase 4): local-path PVC size is not enforced; the volume is a host directory, so a "percent full" disk metric may describe the host disk, not the 2Gi claim.
 - Phase 2: cluster dblcluster created with 3 instances, no superuser access, app user dbl_app, async replication, max_connections 100, memory limit 512Mi per instance. Evidence in evidence/phase-2/.
+- FINDING F21: the 3-instance cluster took 6m23s to become healthy; replicas are created one after another. Reference number for the GD8 rebuild.
+- FINDING F22: two PDBs exist. `dblcluster-primary` shows ALLOWED DISRUPTIONS 0 (primary cannot be evicted); `dblcluster` allows 1. The real drain behaviour is measured in GD2.
+- FINDING F23: the operator's default PostgreSQL image is 18.7, so the lab runs PostgreSQL 18 (the brief names no version).
+- FINDING F24: my `cut -c1-260` truncated the pod labels, so the role label was not visible. NodePort selectors are copied from the operator's own -rw/-ro services instead of typed by hand.
+- Phase 2: NodePort services dbl-pg-rw-np / dbl-pg-ro-np map to host 25010 / 25011. Access test: rw is primary, ro is a replica, a write through ro is refused, the app user is not a superuser, a 10 s ledger baseline wrote with 0 lost and 0 gaps.

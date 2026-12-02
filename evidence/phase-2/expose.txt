@@ -1,0 +1,5 @@
+service/dbl-pg-rw-np created
+service/dbl-pg-ro-np created
+NAME           SELECTOR                                                       NODEPORT
+dbl-pg-rw-np   map[cnpg.io/cluster:dblcluster cnpg.io/instanceRole:primary]   30910
+dbl-pg-ro-np   map[cnpg.io/cluster:dblcluster cnpg.io/instanceRole:replica]   30911

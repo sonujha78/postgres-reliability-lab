@@ -1,0 +1,16 @@
+== test-access 2026-12-02T09:48:14Z ==
+rw: user=dbl_app recovery=false max_connections=100 server=18.7 (Debian 18.7-1.pgdg13+5)
+PASS: rw endpoint is the primary
+PASS: app user is not a superuser
+ro: user=dbl_app recovery=true
+PASS: ro endpoint is a replica
+deliberate write through ro -> rc=1: ERROR:  cannot execute CREATE TABLE in a read-only transaction
+PASS: write through the ro endpoint is refused
+ledger table ready
+stopped: acked=100 errors=0 next_seq=101
+acked=100 table_rows=100 LOST_ACKED=0 gaps>1.0s=0 max_gap=0.103s errors={}
+PASS: ledger baseline through rw: compare exit 0
+true
+PASS: ledger baseline: more than 50 acks, 0 lost, no gap
+PASS: replica sees the ledger rows (replication works end to end)
+ACCESS RESULT: ALL PASS
