@@ -1,0 +1,9 @@
+{
+  "restored_cluster": "dblrestore",
+  "target": "latest",
+  "restore_wall_clock_seconds": 52,
+  "instances": 1,
+  "source_fingerprint": "3808 4602f312ec2c02adf47ea8afad29e7f9",
+  "restored_fingerprint": "3808 4602f312ec2c02adf47ea8afad29e7f9",
+  "finished_utc": "2026-12-02T11:15:11Z"
+}

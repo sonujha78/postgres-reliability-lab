@@ -1,0 +1,30 @@
+schema gate: all recovery fields exist in the CRD
+GATE PASS: primary=dblcluster-1 ready=3/3 streaming=2
+source ledger fingerprint (rows md5): 3808 4602f312ec2c02adf47ea8afad29e7f9
+restore started at 2026-12-02T11:14:07Z target='latest'
+cluster.postgresql.cnpg.io/dblrestore created
+11:14:07Z phase='' ready=''
+11:14:38Z phase='Waiting for the instances to become active' ready=''
+RESTORE WALL CLOCK: 52 s (apply to healthy, 1 instance, lab dataset)
+restart counts of dblrestore-1: postgres=0 
+restored: user=dbl_app recovery=false server=18.7 (Debian 18.7-1.pgdg13+5)
+restored ledger fingerprint (rows md5): 3808 4602f312ec2c02adf47ea8afad29e7f9
+PASS: row count and checksum of the ledger match the source
+cannot read the ledger table: connection failed: connection to server at "127.0.0.1", port 25097 failed: Connection refused Is the server running on that host and accepting TCP/IP connections?
+acked=3808 table_rows=3808 LOST_ACKED=0 gaps>1.0s=1 max_gap=76.869s errors={'insert': 1, 'connect': 75}
+PASS: ack file vs restored table, 0 lost acknowledged writes
+--- negative proof: a fabricated acknowledgement must be reported as lost ---
+cannot read the ledger table: connection failed: connection to server at "127.0.0.1", port 25097 failed: Connection refused Is the server running on that host and accepting TCP/IP connections?
+acked=3809 table_rows=3808 LOST_ACKED=1 gaps>1.0s=1 max_gap=76.869s errors={}
+LOST acknowledged seq ranges (first 20): [[999999999, 999999999]]
+PASS: tampered ack file made compare exit 1
+--- port-forward log, last lines ---
+Forwarding from 127.0.0.1:25097 -> 5432
+Forwarding from [::1]:25097 -> 5432
+Handling connection for 25097
+E1202 16:45:11.451054 1355210 portforward.go:424] "Unhandled Error" err="an error occurred forwarding 25097 -> 5432: error forwarding port 5432 to pod faba00ce3292b16e762b36a5ab2659a8f97a3827f051e29a1e938d08bab5b470, uid : failed to execute portforward in network namespace \"/var/run/netns/cni-f37c5206-1575-4569-183f-982c9be77a65\": writeto tcp4 127.0.0.1:58538->127.0.0.1:5432: read tcp4 127.0.0.1:58538->127.0.0.1:5432: read: connection reset by peer"
+error: lost connection to pod
+cluster.postgresql.cnpg.io "dblrestore" deleted from dbl-data namespace
+cleanup: 0 object(s) of dblrestore left after 11 s
+GATE PASS: primary=dblcluster-1 ready=3/3 streaming=2
+RESTORE RESULT: ALL PASS

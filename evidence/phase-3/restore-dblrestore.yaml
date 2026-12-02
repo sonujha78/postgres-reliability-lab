@@ -1,0 +1,36 @@
+apiVersion: postgresql.cnpg.io/v1
+kind: Cluster
+metadata:
+  name: dblrestore
+  namespace: dbl-data
+spec:
+  description: "throwaway restore of dblcluster, archiving deliberately OFF"
+  instances: 1
+  enableSuperuserAccess: false
+  bootstrap:
+    recovery:
+      source: dbl-origin
+      database: dblapp
+      owner: dbl_app
+      secret:
+        name: dbl-app-creds
+
+  externalClusters:
+    - name: dbl-origin
+      plugin:
+        name: barman-cloud.cloudnative-pg.io
+        parameters:
+          barmanObjectName: dbl-store
+          serverName: dblcluster
+  storage:
+    size: 2Gi
+    storageClass: standard
+  resources:
+    requests: {cpu: 250m, memory: 512Mi}
+    limits: {cpu: "1", memory: 512Mi}
+  affinity:
+    enablePodAntiAffinity: true
+    podAntiAffinityType: preferred
+    tolerations:
+      - key: node-role.kubernetes.io/control-plane
+        operator: Exists
