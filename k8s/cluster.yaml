@@ -30,3 +30,8 @@ spec:
     tolerations:
       - key: node-role.kubernetes.io/control-plane
         operator: Exists
+  plugins:
+    - name: barman-cloud.cloudnative-pg.io
+      isWALArchiver: true
+      parameters:
+        barmanObjectName: dbl-store

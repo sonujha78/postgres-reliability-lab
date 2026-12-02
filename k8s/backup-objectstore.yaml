@@ -1,0 +1,23 @@
+apiVersion: barmancloud.cnpg.io/v1
+kind: ObjectStore
+metadata:
+  name: dbl-store
+  namespace: dbl-data
+spec:
+  retentionPolicy: "7d"
+  configuration:
+    destinationPath: s3://dblbackups/
+    endpointURL: http://dbl-objstore.dbl-objstore.svc.cluster.local:9000
+    s3Credentials:
+      accessKeyId:
+        name: dbl-backup-s3
+        key: ACCESS_KEY_ID
+      secretAccessKey:
+        name: dbl-backup-s3
+        key: ACCESS_SECRET_KEY
+    wal:
+      compression: gzip
+      maxParallel: 2
+    data:
+      compression: gzip
+      immediateCheckpoint: true

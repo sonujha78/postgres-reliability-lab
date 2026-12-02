@@ -1,0 +1,49 @@
+GROUP:      postgresql.cnpg.io
+KIND:       Cluster
+VERSION:    v1
+
+FIELD: recoveryTarget <Object>
+
+
+DESCRIPTION:
+    By default, the recovery process applies all the available
+    WAL files in the archive (full recovery). However, you can also
+    end the recovery as soon as a consistent state is reached or
+    recover to a point-in-time (PITR) by specifying a `RecoveryTarget` object,
+    as expected by PostgreSQL (i.e., timestamp, transaction Id, LSN, ...).
+    More info:
+    https://www.postgresql.org/docs/current/runtime-config-wal.html#RUNTIME-CONFIG-WAL-RECOVERY-TARGET
+    
+FIELDS:
+  backupID	<string>
+    The ID of the backup from which to start the recovery process.
+    If empty (default) the operator will automatically detect the backup
+    based on targetTime or targetLSN if specified. Otherwise use the
+    latest available backup in chronological order.
+
+  exclusive	<boolean>
+    Set the target to be exclusive. If omitted, defaults to false, so that
+    in Postgres, `recovery_target_inclusive` will be true
+
+  targetImmediate	<boolean>
+    End recovery as soon as a consistent state is reached
+
+  targetLSN	<string>
+    The target LSN (Log Sequence Number)
+
+  targetName	<string>
+    The target name (to be previously created
+    with `pg_create_restore_point`)
+
+  targetTLI	<string>
+    The target timeline ("latest" or a positive integer)
+
+  targetTime	<string>
+    The target time as a timestamp in RFC3339 format or PostgreSQL timestamp
+    format.
+    Timestamps without an explicit timezone are interpreted as UTC.
+
+  targetXID	<string>
+    The target transaction ID
+
+

@@ -1,0 +1,23 @@
+== test-backups 2026-12-02T10:31:53Z ==
+0/C33C5D0
+0/D000000
+PASS: WAL files exist in the bucket under dblcluster/
+PASS: a base backup exists in the bucket under dblcluster/
+deliberate: WAL gate on a prefix that does not exist -> rc=1
+PASS: WAL gate fails on an empty prefix
+completed backup: dbl-daily-20261202103143
+PASS: a backup resource is in phase completed
+PASS: backup_completed gate passes for the real backup
+deliberate: backup gate on a backup that does not exist -> rc=1
+PASS: backup gate fails for a missing backup
+--- bucket layout (first 12 lines) ---
+[2026-12-02 10:31:47 UTC] 1.4KiB STANDARD base/20261202T103144/backup.info
+[2026-12-02 10:31:47 UTC] 4.2MiB STANDARD base/20261202T103144/data.tar.gz
+[2026-12-02 10:31:34 UTC] 351KiB STANDARD wals/0000000100000000/00000001000000000000000A.gz
+[2026-12-02 10:31:34 UTC] 161KiB STANDARD wals/0000000100000000/00000001000000000000000B.gz
+[2026-12-02 10:31:54 UTC] 713KiB STANDARD wals/0000000100000000/00000001000000000000000C.gz
+--- object counts: wals=3 base=2
+--- backup status keys ---
+backupId backupName beginLSN beginWal endLSN endWal instanceID majorVersion method online phase pluginMetadata reconciliationStartedAt reconciliationTerminatedAt startedAt stoppedAt
+--- continuous backup section of cnpg status ---
+BACKUP TEST RESULT: ALL PASS

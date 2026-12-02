@@ -1,0 +1,48 @@
+GROUP:      postgresql.cnpg.io
+KIND:       Cluster
+VERSION:    v1
+
+FIELD: externalClusters <[]Object>
+
+
+DESCRIPTION:
+    The list of external clusters which are used in the configuration
+    ExternalCluster represents the connection parameters to an
+    external cluster which is used in the other sections of the configuration
+    
+FIELDS:
+  barmanObjectStore	<Object>
+    The configuration for the barman-cloud tool suite
+
+  connectionParameters	<map[string]string>
+    The list of connection parameters, such as dbname, host, username, etc
+
+  name	<string> -required-
+    The server name, required
+
+  password	<Object>
+    The reference to the password to be used to connect to the server.
+    If a password is provided, CloudNativePG creates a PostgreSQL
+    passfile at `/controller/external/NAME/pass` (where "NAME" is the
+    cluster's name). This passfile is automatically referenced in the
+    connection string when establishing a connection to the remote
+    PostgreSQL server from the current PostgreSQL `Cluster`. This ensures
+    secure and efficient password management for external clusters.
+
+  plugin	<Object>
+    The configuration of the plugin that is taking care
+    of WAL archiving and backups for this external cluster
+
+  sslCert	<Object>
+    The reference to an SSL certificate to be used to connect to this
+    instance
+
+  sslKey	<Object>
+    The reference to an SSL private key to be used to connect to this
+    instance
+
+  sslRootCert	<Object>
+    The reference to an SSL CA public key to be used to connect to this
+    instance
+
+

@@ -1,0 +1,19 @@
+GATE PASS: primary=dblcluster-1 ready=3/3 streaming=2
+secret/dbl-backup-s3 created
+objectstore.barmancloud.cnpg.io/dbl-store created
+NAME        AGE
+dbl-store   0s
+ledger table ready
+ledger 'backup-setup' started, pid 1300312, out /home/sonu/postgres-reliability-lab/.dbl-state/ledger-backup-setup
+applying plugins block at 2026-12-02T10:24:19Z
+cluster.postgresql.cnpg.io/dblcluster configured
+rolling update: 444 s, pods with the plugin sidecar image and healthy: 1
+dblcluster-1: containers=postgres init=bootstrap-controller,plugin-barman-cloud
+dblcluster-2: containers=postgres init=bootstrap-controller,plugin-barman-cloud
+dblcluster-3: containers=postgres init=bootstrap-controller,plugin-barman-cloud
+scheduledbackup.postgresql.cnpg.io/dbl-daily created
+10:31:44Z backups: dbl-daily-20261202103143=started
+10:31:52Z backups: dbl-daily-20261202103143=completed
+stopped: acked=3808 errors=76 next_seq=3810
+acked=3808 table_rows=3808 LOST_ACKED=0 gaps>1.0s=1 max_gap=76.869s errors={'insert': 1, 'connect': 75}
+ledger compare exit (0 = no acknowledged write lost): 0
