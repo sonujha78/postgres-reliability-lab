@@ -13,9 +13,9 @@ if [ -z "$tag" ] || [ "$(printf '%s\n%s\n' 1.26 "$tag" | sort -V | head -1)" != 
 if ! kd get crd certificates.cert-manager.io >/dev/null 2>&1; then
   reasons+=("cert-manager CRD certificates.cert-manager.io is missing")
 else
-  for d in cert-manager cert-manager-webhook cert-manager-cainjector; do
-    kd -n "$DBL_CERTMANAGER_NAMESPACE" wait --for=condition=Available "deploy/$d" --timeout=5s >/dev/null 2>&1 || reasons+=("deployment $d is not Available")
-  done
+  n="$(kd -n "$DBL_CERTMANAGER_NAMESPACE" get deploy --no-headers 2>/dev/null | wc -l)"
+  [ "$n" -eq 3 ] || reasons+=("expected 3 cert-manager deployments, found $n")
+  kd -n "$DBL_CERTMANAGER_NAMESPACE" wait --for=condition=Available deploy --all --timeout=5s >/dev/null 2>&1 || reasons+=("a cert-manager deployment is not Available")
   # readiness of the cert-manager API through its webhook (server-side validation only, creates nothing)
   printf 'apiVersion: cert-manager.io/v1\nkind: Issuer\nmetadata:\n  name: dbl-readiness-probe\n  namespace: %s\nspec:\n  selfSigned: {}\n' "$DBL_CNPG_NAMESPACE" \
     | kd apply --dry-run=server -f - >/dev/null 2>&1 || reasons+=("cert-manager webhook rejected a trivial Issuer")

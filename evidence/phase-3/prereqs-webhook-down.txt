@@ -1,0 +1,1 @@
+PREREQS FAIL: cert-manager webhook rejected a trivial Issuer

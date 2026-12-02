@@ -52,3 +52,6 @@ Findings are recorded as they happen, including the ones that are inconvenient.
 - FINDING F28: the docs example for the ObjectStore is not copied blindly; the CRD schema is read with `kubectl explain` first.
 - FINDING F29: my own step block ended with `|| exit 1` and closed the interactive VS Code terminal when a check failed. Nothing after it ran. Blocks now run inside a child `bash`, so an `exit` cannot close the terminal.
 - FINDING F30: shellcheck flagged SC2015 (info) in install-certmanager.sh, an `A && B || C` pattern that is not if-then-else. Rewritten as an explicit if.
+- FINDING F31: GATE J failed on its first real run because I hardcoded deployment names (`cert-manager`, `cert-manager-webhook`); the Helm release name makes them `dbl-cert-manager-*`. The gate failed closed, but for my wrong assumption. Fixed to count deployments and wait on all of them. The gate was then proven against a real fault (webhook scaled to 0 fails, restored passes).
+- FINDING F32: my block committed even though GATE J had failed, so commit c02a77b ("proven fail-then-pass") was wrong at that point. Corrected by the follow-up commit. Commits are now gated on the gate result itself.
+- FINDING F33: plugin chart cnpg/plugin-barman-cloud is at 0.9.0 (app v0.16.0) while the install docs page I read still showed v0.15.1.
