@@ -1,0 +1,20 @@
+== test-gate 2026-12-02T09:50:56Z ==
+GATE PASS: primary=dblcluster-1 ready=3/3 streaming=2
+PASS: gate PASSES on the healthy cluster
+GATE FAIL: ready=3 instances=3 want=4 streaming=2 want=3
+PASS: gate FAILS when 4 instances are expected (forced mismatch)
+ledger 'gate-test' started, pid 1270268, out /home/sonu/postgres-reliability-lab/.dbl-state/ledger-gate-test
+REAL FAULT: force-deleting replica dblcluster-2 at 2026-12-02T09:51:03Z
+pod "dblcluster-2" force deleted from dbl-data namespace
+GATE FAIL: phase='Waiting for the instances to become active' ready=2 instances=3 want=3 streaming=1 want=2
+PASS: gate FAILED after the replica was killed
+gate noticed after 2 s
+GATE PASS: primary=dblcluster-1 ready=3/3 streaming=2
+PASS: gate PASSES again after the replica came back
+replica back and streaming after 15 s
+stopped: acked=227 errors=0 next_seq=328
+acked=227 table_rows=327 LOST_ACKED=0 gaps>1.0s=0 max_gap=0.156s errors={}
+PASS: ledger during replica loss: compare exit 0
+true
+PASS: ledger during replica loss: 0 lost, no gap above 1 s
+GATE TEST RESULT: ALL PASS
