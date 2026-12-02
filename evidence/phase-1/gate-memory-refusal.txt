@@ -1,0 +1,3 @@
+REFUSING: only 3.2 GiB RAM available, need 64 GiB (override: DBL_MIN_MEM_GB)
+exit code: 1
+kind clusters after: slo-guard 
