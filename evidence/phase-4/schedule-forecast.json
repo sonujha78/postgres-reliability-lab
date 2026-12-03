@@ -1,0 +1,87 @@
+{
+  "generated_utc": "2026-12-03T05:57:19Z",
+  "timers_follow_awake_time": true,
+  "tick_pairs": [
+    {
+      "from_utc": "2026-12-02T10:20:41Z",
+      "to_utc": "2026-12-02T11:20:41Z",
+      "wall_s": 3600,
+      "suspended_s": 0,
+      "awake_s": 3600
+    },
+    {
+      "from_utc": "2026-12-02T11:20:41Z",
+      "to_utc": "2026-12-02T12:20:41Z",
+      "wall_s": 3600,
+      "suspended_s": 0,
+      "awake_s": 3600
+    },
+    {
+      "from_utc": "2026-12-02T12:20:41Z",
+      "to_utc": "2026-12-02T15:35:05Z",
+      "wall_s": 11664,
+      "suspended_s": 8067,
+      "awake_s": 3597
+    },
+    {
+      "from_utc": "2026-12-02T15:35:05Z",
+      "to_utc": "2026-12-02T16:35:05Z",
+      "wall_s": 3600,
+      "suspended_s": 0,
+      "awake_s": 3600
+    },
+    {
+      "from_utc": "2026-12-02T16:35:05Z",
+      "to_utc": "2026-12-02T17:35:05Z",
+      "wall_s": 3600,
+      "suspended_s": 0,
+      "awake_s": 3600
+    },
+    {
+      "from_utc": "2026-12-02T17:35:05Z",
+      "to_utc": "2026-12-03T05:08:47Z",
+      "wall_s": 41622,
+      "suspended_s": 38025,
+      "awake_s": 3597
+    }
+  ],
+  "suspend_intervals": [
+    {
+      "from_utc": "2026-12-01T06:39:02Z",
+      "to_utc": "2026-12-01T09:11:20Z"
+    },
+    {
+      "from_utc": "2026-12-01T12:29:46Z",
+      "to_utc": "2026-12-01T12:57:23Z"
+    },
+    {
+      "from_utc": "2026-12-01T13:22:17Z",
+      "to_utc": "2026-12-01T14:52:40Z"
+    },
+    {
+      "from_utc": "2026-12-01T15:28:27Z",
+      "to_utc": "2026-12-02T03:34:04Z"
+    },
+    {
+      "from_utc": "2026-12-02T08:12:07Z",
+      "to_utc": "2026-12-02T08:45:17Z"
+    },
+    {
+      "from_utc": "2026-12-02T12:33:39Z",
+      "to_utc": "2026-12-02T14:48:06Z"
+    },
+    {
+      "from_utc": "2026-12-02T17:41:16Z",
+      "to_utc": "2026-12-03T04:15:01Z"
+    }
+  ],
+  "schedule_requeue_base_utc": "2026-12-02T10:32:43Z",
+  "next_schedule_time_utc": "2026-12-03T02:00:00Z",
+  "last_schedule_time_utc": "2026-12-02T10:31:43Z",
+  "awake_seconds_required": 55636,
+  "awake_seconds_elapsed": 23784,
+  "awake_seconds_remaining": 31852,
+  "last_completed_backup_stopped_utc": "2026-12-02T10:31:47Z",
+  "age_26h_threshold_crossed_utc": "2026-12-03T12:31:47Z",
+  "predicted_fire_utc": "2026-12-03T14:48:12Z"
+}
