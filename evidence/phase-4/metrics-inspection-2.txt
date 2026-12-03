@@ -1,0 +1,30 @@
+[6 series] cnpg_collector_pg_wal_archive_status
+    {"pod": "dblcluster-1", "value": "done"} = 16
+    {"pod": "dblcluster-1", "value": "ready"} = 0
+    {"pod": "dblcluster-3", "value": "done"} = 10
+    {"pod": "dblcluster-3", "value": "ready"} = 0
+    {"pod": "dblcluster-2", "value": "done"} = 12
+    {"pod": "dblcluster-2", "value": "ready"} = 0
+[3 series] cnpg_collector_pg_wal{value="size"}
+    {"pod": "dblcluster-1", "value": "size"} = 251658240
+    {"pod": "dblcluster-3", "value": "size"} = 184549376
+    {"pod": "dblcluster-2", "value": "size"} = 218103808
+[1 series] increase(cnpg_pg_stat_archiver_failed_count[1d])
+    {"pod": "dblcluster-1"} = 0
+[1 series] cnpg_pg_stat_archiver_last_failed_time
+    {"pod": "dblcluster-1"} = 1796207430.572442
+[3 series] barman_cloud_cloudnative_pg_io_last_failed_backup_timestamp
+    {"pod": "dblcluster-1"} = 0
+    {"pod": "dblcluster-3"} = 0
+    {"pod": "dblcluster-2"} = 0
+[1 series] time() - max(barman_cloud_cloudnative_pg_io_last_available_backup_timestamp)
+    {} = 69225.38800001144
+[3 series] sum by (pod) (cnpg_backends_total) / on(pod) max by (pod) (cnpg_pg_settings_setting{name="max_connections"})
+    {"pod": "dblcluster-1"} = 0.03
+    {"pod": "dblcluster-3"} = 0.01
+    {"pod": "dblcluster-2"} = 0.01
+[3 series] sum by (pod) (cnpg_pg_database_size_bytes)
+    {"pod": "dblcluster-1"} = 24790077
+    {"pod": "dblcluster-3"} = 24629133
+    {"pod": "dblcluster-2"} = 24629133
+[scalar] time() = 1796276733.337

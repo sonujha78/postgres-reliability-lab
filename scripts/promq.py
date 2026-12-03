@@ -34,6 +34,9 @@ def main():
     if d.get("status") != "success":
         print("query error:", str(d)[:200], file=sys.stderr)
         return 2
+    if d["data"].get("resultType") == "scalar":
+        print(f"[scalar] {expr} = {d['data']['result'][1]}")
+        return 0
     res = d["data"]["result"]
     print(f"[{len(res)} series] {expr}")
     for s in res[:mx]:
