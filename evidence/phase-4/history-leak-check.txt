@@ -1,0 +1,5 @@
+app.env:password commits_touching_value=0
+grafana.env:admin-user commits_touching_value=0
+grafana.env:admin-password commits_touching_value=0
+objstore.env:MINIO_ROOT_USER commits_touching_value=0
+objstore.env:MINIO_ROOT_PASSWORD commits_touching_value=0

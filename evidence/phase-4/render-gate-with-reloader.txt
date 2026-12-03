@@ -1,0 +1,4 @@
+render check: 8 long-running containers/CRs inspected, 0 without a memory limit
+grafana admin secret keys wired from dbl-grafana-admin: ['admin-password', 'admin-user']
+operator passes config-reloader memory limit: 32Mi
+RENDER PASS

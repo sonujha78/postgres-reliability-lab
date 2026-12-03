@@ -1,0 +1,16 @@
+--- memory limit of every container (init and regular) on the REAL pods ---
+Running alertmanager-dbl-monitoring-kube-promet-alertmanager-0/init-config-reloader: memory_limit=32Mi
+Running alertmanager-dbl-monitoring-kube-promet-alertmanager-0/alertmanager: memory_limit=96Mi
+Running alertmanager-dbl-monitoring-kube-promet-alertmanager-0/config-reloader: memory_limit=32Mi
+Running dbl-monitoring-grafana-78b7c744dd-54d8p/grafana-sc-dashboard: memory_limit=128Mi
+Running dbl-monitoring-grafana-78b7c744dd-54d8p/grafana-sc-datasources: memory_limit=128Mi
+Running dbl-monitoring-grafana-78b7c744dd-54d8p/grafana: memory_limit=512Mi
+Running dbl-monitoring-kube-promet-operator-6d4c674f75-hcg2f/kube-prometheus-stack: memory_limit=160Mi
+Running dbl-monitoring-kube-state-metrics-5cc64588b8-7tqzh/kube-state-metrics: memory_limit=96Mi
+Running dbl-monitoring-prometheus-node-exporter-55zps/node-exporter: memory_limit=48Mi
+Running dbl-monitoring-prometheus-node-exporter-89dj7/node-exporter: memory_limit=48Mi
+Running dbl-monitoring-prometheus-node-exporter-xm8xl/node-exporter: memory_limit=48Mi
+Running prometheus-dbl-monitoring-kube-promet-prometheus-0/init-config-reloader: memory_limit=32Mi
+Running prometheus-dbl-monitoring-kube-promet-prometheus-0/prometheus: memory_limit=768Mi
+Running prometheus-dbl-monitoring-kube-promet-prometheus-0/config-reloader: memory_limit=32Mi
+VERIFY PASS: every container in every Ready pod has a memory limit
