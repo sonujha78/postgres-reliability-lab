@@ -1,0 +1,8 @@
+group dbl-postgres: 6 alerting rule(s) loaded, 6 expected
+   DblPostgresInstanceDown            health=ok state=inactive severity=page for=60s 
+   DblPostgresReplicationLag          health=ok state=inactive severity=ticket for=60s 
+   DblPostgresWalArchivingFailing     health=ok state=inactive severity=page for=60s 
+   DblPostgresBackupTooOld            health=ok state=inactive severity=ticket for=300s 
+   DblPostgresConnectionsNearLimit    health=ok state=inactive severity=ticket for=120s 
+   DblPostgresDiskUsageHigh           health=ok state=inactive severity=page for=120s 
+RULES GATE PASS

@@ -1,0 +1,71 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: dbl-postgres-alerts
+  namespace: dbl-monitoring
+  labels:
+    app.kubernetes.io/part-of: dbl
+spec:
+  groups:
+    - name: dbl-postgres
+      rules:
+        - alert: DblPostgresInstanceDown
+          expr: (count(up{namespace="dbl-data",job="dbl-data/dbl-cnpg"} == 1) or vector(0)) < 3
+          for: 1m
+          labels: {severity: page}
+          annotations:
+            summary: "fewer than 3 healthy dblcluster instances are being scraped"
+            runbook: "docs/runbooks/GD1.md"
+        - alert: DblPostgresReplicationLag
+          expr: |
+            cnpg_pg_replication_lag{namespace="dbl-data"} > 30
+            and on(pod) cnpg_pg_replication_in_recovery{namespace="dbl-data"} == 1
+          for: 1m
+          labels: {severity: ticket}
+          annotations:
+            summary: "replica {{ $labels.pod }} is more than 30 s behind"
+            runbook: "docs/runbooks/replica-lag.md"
+        - alert: DblPostgresWalArchivingFailing
+          expr: |
+            increase(cnpg_pg_stat_archiver_failed_count{namespace="dbl-data"}[5m]) > 0
+            or cnpg_collector_pg_wal_archive_status{namespace="dbl-data",value="ready"} > 2
+          for: 1m
+          labels: {severity: page}
+          annotations:
+            summary: "WAL archiving is failing or WAL is waiting to be archived on {{ $labels.pod }}"
+            runbook: "docs/runbooks/GD4.md"
+        - alert: DblPostgresBackupTooOld
+          expr: |
+            (time() - max(barman_cloud_cloudnative_pg_io_last_available_backup_timestamp{namespace="dbl-data"}) > __BACKUP_AGE_SEC__)
+            or on() absent(barman_cloud_cloudnative_pg_io_last_available_backup_timestamp{namespace="dbl-data"})
+          for: 5m
+          labels: {severity: ticket}
+          annotations:
+            summary: "the last successful backup is older than the threshold, or no backup metric exists"
+            runbook: "docs/runbooks/GD4.md"
+        - alert: DblPostgresConnectionsNearLimit
+          expr: |
+            sum by (pod) (cnpg_backends_total{namespace="dbl-data"})
+            / on(pod) max by (pod) (cnpg_pg_settings_setting{namespace="dbl-data",name="max_connections"})
+            > 0.8
+          for: 2m
+          labels: {severity: ticket}
+          annotations:
+            summary: "{{ $labels.pod }} uses more than 80 percent of max_connections"
+            runbook: "docs/runbooks/GD6.md"
+        - alert: DblPostgresDiskUsageHigh
+          expr: |
+            (
+              sum by (pod) (cnpg_pg_database_size_bytes{namespace="dbl-data"})
+              + max by (pod) (cnpg_collector_pg_wal{namespace="dbl-data",value="size"})
+            )
+            / on(pod)
+            label_replace(
+              max by (persistentvolumeclaim) (kube_persistentvolumeclaim_resource_requests_storage_bytes{namespace="dbl-data"}),
+              "pod", "$1", "persistentvolumeclaim", "(.*)")
+            > __DISK_RATIO__
+          for: 2m
+          labels: {severity: page}
+          annotations:
+            summary: "database plus WAL on {{ $labels.pod }} exceed the disk-usage threshold of its volume request (proxy metric)"
+            runbook: "docs/runbooks/GD5.md"

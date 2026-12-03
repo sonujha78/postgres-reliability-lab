@@ -1,0 +1,2 @@
+   DblPostgresDiskUsageHigh           health=ok state=inactive severity=page for=120s 
+RULES GATE FAIL
