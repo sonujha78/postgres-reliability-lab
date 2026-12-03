@@ -1,0 +1,1 @@
+SCRAPE GATE FAIL: expected 4 healthy targets, got 'none'

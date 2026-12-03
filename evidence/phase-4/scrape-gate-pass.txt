@@ -1,0 +1,1 @@
+SCRAPE GATE PASS: 3 healthy dblcluster targets
