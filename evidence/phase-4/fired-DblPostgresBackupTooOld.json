@@ -1,0 +1,29 @@
+[
+  {
+    "annotations": {
+      "runbook": "docs/runbooks/GD4.md",
+      "summary": "the last successful backup is older than the threshold, or no backup metric exists"
+    },
+    "endsAt": "2026-12-04T06:32:59.000Z",
+    "fingerprint": "6f82500aee7af079",
+    "receivers": [
+      {
+        "name": "dbl-ticket"
+      }
+    ],
+    "startsAt": "2026-12-04T06:28:59.000Z",
+    "status": {
+      "inhibitedBy": [],
+      "mutedBy": [],
+      "silencedBy": [],
+      "state": "active"
+    },
+    "updatedAt": "2026-12-04T06:28:59.005Z",
+    "generatorURL": "http://dbl-monitoring-kube-promet-prometheus.dbl-monitoring:9090/graph?g0.expr=%28time%28%29+-+max%28barman_cloud_cloudnative_pg_io_last_available_backup_timestamp%7Bnamespace%3D%22dbl-data%22%7D%29+%3E+600%29+or+on+%28%29+absent%28barman_cloud_cloudnative_pg_io_last_available_backup_timestamp%7Bnamespace%3D%22dbl-data%22%7D%29&g0.tab=1",
+    "labels": {
+      "alertname": "DblPostgresBackupTooOld",
+      "prometheus": "dbl-monitoring/dbl-monitoring-kube-promet-prometheus",
+      "severity": "ticket"
+    }
+  }
+]

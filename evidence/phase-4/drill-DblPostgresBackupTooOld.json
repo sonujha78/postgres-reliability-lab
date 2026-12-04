@@ -1,0 +1,12 @@
+{
+  "alert": "DblPostgresBackupTooOld",
+  "fault_utc": "2026-12-04T06:23:10Z",
+  "drill_threshold_seconds": 600,
+  "backup_age_at_start_seconds": 2854,
+  "fired": true,
+  "fired_after_seconds": 349,
+  "routed_to": "dbl-ticket",
+  "thresholds_after_restore": "backup_age_s=93600,disk_ratio=0.85",
+  "resolved": true,
+  "resolved_after_restore_seconds": 30
+}

@@ -1,0 +1,27 @@
+OK: BACKUPAGE prediction committed 2232da9 at 2026-12-04T06:23:05Z
+GATE PASS: primary=dblcluster-1 ready=3/3 streaming=2
+age of the last backup now: 2854 s; drill threshold: 600 s
+FAULT 2026-12-04T06:23:10Z: backup-age threshold lowered to 600 s (DRILL, same expression)
+schema gate: all PrometheusRule fields exist in the CRD
+NOTE: DRILL THRESHOLDS in effect: backup age 600s (default 93600 = 26 h), disk ratio 0.85 (default 0.85)
+prometheusrule.monitoring.coreos.com/dbl-postgres-alerts configured
+REACHED DblPostgresBackupTooOld firing startsAt=2026-12-04T06:28:59.000Z receivers=['dbl-ticket'] series=1
+fired after ~349 s, routed to: dbl-ticket
+RESTORE 2026-12-04T06:28:59Z: default threshold back
+schema gate: all PrometheusRule fields exist in the CRD
+prometheusrule.monitoring.coreos.com/dbl-postgres-alerts configured
+thresholds annotation now: backup_age_s=93600,disk_ratio=0.85
+REACHED DblPostgresBackupTooOld gone
+{
+  "alert": "DblPostgresBackupTooOld",
+  "fault_utc": "2026-12-04T06:23:10Z",
+  "drill_threshold_seconds": 600,
+  "backup_age_at_start_seconds": 2854,
+  "fired": true,
+  "fired_after_seconds": 349,
+  "routed_to": "dbl-ticket",
+  "thresholds_after_restore": "backup_age_s=93600,disk_ratio=0.85",
+  "resolved": true,
+  "resolved_after_restore_seconds": 30
+}
+DRILL RESULT: PASS
