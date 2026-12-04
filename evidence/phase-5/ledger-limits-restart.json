@@ -1,15 +1,26 @@
 {
-  "generated_utc": "2026-12-04T11:42:02.887087Z",
-  "acked_count": 1592,
-  "table_rows": 1592,
+  "generated_utc": "2026-12-04T11:49:17.508781Z",
+  "acked_count": 2737,
+  "table_rows": 2737,
   "lost_acked_count": 0,
   "lost_acked_ranges_first20": [],
   "committed_but_unacked_rows": 0,
-  "first_ack_utc": "2026-12-04T11:39:23.038784Z",
-  "last_ack_utc": "2026-12-04T11:42:02.115680Z",
+  "first_ack_utc": "2026-12-04T11:44:29.420893Z",
+  "last_ack_utc": "2026-12-04T11:49:16.691139Z",
   "gap_threshold_seconds": 1.0,
-  "gap_count": 0,
-  "max_gap_seconds": 0.142,
-  "gaps": [],
-  "error_stages": {}
+  "gap_count": 1,
+  "max_gap_seconds": 13.885,
+  "gaps": [
+    {
+      "after_seq": 2340,
+      "before_seq": 2342,
+      "from_utc": "2026-12-04T11:48:23.300189Z",
+      "to_utc": "2026-12-04T11:48:37.185615Z",
+      "gap_seconds": 13.885
+    }
+  ],
+  "error_stages": {
+    "insert": 1,
+    "connect": 12
+  }
 }

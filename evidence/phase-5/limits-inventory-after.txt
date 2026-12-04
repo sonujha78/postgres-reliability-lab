@@ -1,4 +1,1 @@
-dbl-data dblcluster-1 init plugin-barman-cloud
-dbl-data dblcluster-2 init plugin-barman-cloud
-dbl-data dblcluster-3 init plugin-barman-cloud
-INVENTORY FAIL: 3 container(s) without a memory limit
+INVENTORY PASS: every container in every dbl- namespace has a memory limit
