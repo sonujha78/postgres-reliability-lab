@@ -1,0 +1,17 @@
+{
+  "generated_utc": "2026-12-04T06:22:54Z",
+  "prediction_written_utc": "2026-12-03T05:57:19Z",
+  "predicted_fire_utc": "2026-12-03T14:48:12Z",
+  "actual_backup_created_utc": "2026-12-04T05:35:33Z",
+  "awake_seconds_required": 55636,
+  "awake_seconds_base_to_created": 55615,
+  "accounting_error_seconds": -21,
+  "accounting_predicted_fire_utc": "2026-12-04T05:35:54Z",
+  "suspended_seconds_between_prediction_and_predicted_time": 8430,
+  "host_awake_whole_15_min_after_predicted": true,
+  "backup_existed_15_min_after_predicted": false,
+  "alert_expected_first_firing_utc": "2026-12-03T12:36:47Z",
+  "alert_first_pending_utc": "2026-12-03T12:32:47Z",
+  "alert_first_firing_utc": "2026-12-03T12:37:47Z",
+  "alert_last_firing_utc": "2026-12-04T05:35:47Z"
+}

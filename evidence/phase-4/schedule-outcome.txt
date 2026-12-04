@@ -1,0 +1,7 @@
+pre-registered forecast: new backup at 2026-12-03T14:48:12Z (written 2026-12-03T05:57:19Z, assumed the host stays awake)
+actual: dbl-daily-20261203* created 2026-12-04T05:35:33Z
+host suspended 2h20m30s between the prediction and the predicted time, so the premise was violated
+host awake during the 15 min after the predicted time: True; backup existed then: False
+awake time from the requeue base 2026-12-02T10:32:43Z to the actual creation: 15h26m55s (forecast needed 15h27m16s, difference -0h00m21s)
+post-hoc accounting with the REAL suspend intervals says the timer fires at 2026-12-04T05:35:54Z; actual 2026-12-04T05:35:33Z
+BackupTooOld: expected first firing 2026-12-03T12:36:47Z | pending 2026-12-03T12:32:47Z | firing 2026-12-03T12:37:47Z .. 2026-12-04T05:35:47Z
