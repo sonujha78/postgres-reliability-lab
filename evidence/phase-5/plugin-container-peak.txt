@@ -1,0 +1,5 @@
+[4 series] max_over_time(container_memory_working_set_bytes{namespace="dbl-data",container="plugin-barman-cloud"}[2d]) / 1048576
+    {"pod": "dblcluster-2"} = 30.28125
+    {"pod": "dblcluster-1"} = 63.86328125
+    {"pod": "dblcluster-3"} = 30.734375
+    {"pod": "dblcluster-2"} = 45.375

@@ -1,0 +1,6 @@
+dbl-data dblcluster-1 init plugin-barman-cloud
+dbl-data dblcluster-2 init plugin-barman-cloud
+dbl-data dblcluster-3 init plugin-barman-cloud
+dbl-data dblcluster-pooler-rw-846f8c7fcd-4j8g8 init bootstrap-controller
+dbl-data dblcluster-pooler-rw-846f8c7fcd-wjztx init bootstrap-controller
+INVENTORY FAIL: 5 container(s) without a memory limit
