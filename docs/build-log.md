@@ -112,3 +112,6 @@ Findings are recorded as they happen, including the ones that are inconvenient.
 - Severities: page = InstanceDown, WalArchivingFailing, DiskUsageHigh; ticket = ReplicationLag, BackupTooOld, ConnectionsNearLimit. The reasoning goes into decision record 6.
 - Gates this step: a broken rule probed against the operator's admission check (evidence/phase-4/bad-rule-admission.txt), a wrong rule count rejected by promrules.py, and all 6 rules loaded, healthy and inactive at rest. Firing each rule on purpose is the next step.
 - FINDING F70: shellcheck reported SC2329 ("function never invoked") for the drill script's `cleanup`, which is only called through `trap cleanup EXIT`. It is a false positive; the function is the safety net that resumes WAL replay and drops the noise table, so it stays and the line carries a directive with the reason.
+- Phase 4 alert drill 1/6, DblPostgresInstanceDown: no result file
+- Phase 4 alert drill 2/6, DblPostgresReplicationLag: no result file
+- Routing: severity page goes to receiver dbl-page, severity ticket to dbl-ticket (both empty receivers in this lab). The routing is read back from the Alertmanager API in the saved fired-*.json files.
