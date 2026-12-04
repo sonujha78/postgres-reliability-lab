@@ -1,0 +1,34 @@
+{
+  "gd": "GD2",
+  "valid": true,
+  "old_primary": "dblcluster-2",
+  "new_primary": "dblcluster-1",
+  "pdb_blocked_primary_eviction": true,
+  "switchover_command_to_new_primary_seconds": 28,
+  "drain_exit": 0,
+  "analysis": {
+    "fault_utc": "2026-12-04T12:06:18.951Z",
+    "method": "largest ack gap ending after the fault",
+    "write_gap_seconds": 28.568,
+    "last_ack_before_gap_utc": "2026-12-04T12:06:19.124Z",
+    "first_ack_after_gap_utc": "2026-12-04T12:06:47.693Z",
+    "gap_starts_seconds_after_fault": 0.174,
+    "gap_visible": true,
+    "acks_total": 695,
+    "errors": 16,
+    "error_stages": [
+      "connect",
+      "insert"
+    ],
+    "first_error_utc": "2026-12-04T12:06:19.224Z",
+    "last_error_utc": "2026-12-04T12:06:46.273Z",
+    "target_primary_changed_after_s": 1.2,
+    "current_primary_changed_after_s": 27.6
+  },
+  "ledger": {
+    "acked_count": 695,
+    "lost_acked_count": 0,
+    "gap_count": 1,
+    "max_gap_seconds": 28.568
+  }
+}

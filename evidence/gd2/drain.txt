@@ -1,0 +1,8 @@
+node/dbl-cluster-worker cordoned
+evicting pod dbl-data/dblcluster-pooler-rw-5b49ccd855-726wd
+evicting pod dbl-data/dblcluster-2
+error when evicting pods/"dblcluster-2" -n "dbl-data" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+pod/dblcluster-pooler-rw-5b49ccd855-726wd evicted
+evicting pod dbl-data/dblcluster-2
+pod/dblcluster-2 evicted
+node/dbl-cluster-worker drained

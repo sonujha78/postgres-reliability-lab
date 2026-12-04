@@ -1,4 +1,47 @@
 OK: GD2 prediction committed 9eadfbe at 2026-12-02T05:26:47Z
 GATE PASS: primary=dblcluster-2 ready=3/3 streaming=2
 pgbench: pgbench (PostgreSQL) 18.6 (Ubuntu 18.6-0ubuntu0.26.04.1)
-REFUSING: kubectl drain has no --ignore-daemonsets
+Promote the instance named CLUSTER-INSTANCE to primary
+
+Usage:
+  kubectl cnpg promote CLUSTER INSTANCE [flags]
+
+Flags:
+GATE PASS: primary=dblcluster-2 ready=3/3 streaming=2
+primary dblcluster-2 on node dbl-cluster-worker; switchover target dblcluster-1
+NAME                 MIN   ALLOWED
+dblcluster           1     1
+dblcluster-primary   1     0
+ledger 'gd2' started, pid 2799705, out /home/sonu/postgres-reliability-lab/.dbl-state/ledger-gd2
+DRAIN 2026-12-04T12:06:17Z: node dbl-cluster-worker, only the database pods (selector cnpg.io/cluster=dblcluster)
+PDB blocked the eviction of the primary while it was primary: 1
+NAME                 MIN   ALLOWED
+dblcluster           1     1
+dblcluster-primary   1     0
+primary after 45 s of drain: dblcluster-2 (still dblcluster-2 expected)
+SWITCHOVER 2026-12-04T12:06:18.951186253Z: promote dblcluster-1
+Node dblcluster-1 in cluster dblcluster will be promoted
+promote command exit: 0
+primary is now dblcluster-1 about 28 s after the command
+drain finished, exit 0; last drain lines:
+pod/dblcluster-pooler-rw-5b49ccd855-726wd evicted
+evicting pod dbl-data/dblcluster-2
+pod/dblcluster-2 evicted
+node/dbl-cluster-worker drained
+database pods while the node is still cordoned:
+   dblcluster-1 2/2 Running
+   dblcluster-2 0/2 Pending
+   dblcluster-3 2/2 Running
+UNCORDON 2026-12-04T12:06:47Z
+node/dbl-cluster-worker uncordoned
+cluster healthy again after uncordon: 1
+stopped: acked=695 errors=16 next_seq=697
+acked=695 table_rows=695 LOST_ACKED=0 gaps>1.0s=1 max_gap=28.568s errors={'insert': 1, 'connect': 15}
+HOST STAYED AWAKE (suspended counter moved 0.0 s)
+alerts seen while the drill ran:
+---- SCORECARD vs scenarios/GD2.md (written before the drill) ----
+write gap 2 to 8 s predicted, got 28.568 s: MISS
+zero lost acknowledged writes predicted, got 0: HIT
+planned move faster and cleaner than the crash (GD1 gap 36.922 s, GD2 gap 28.568 s): HIT
+PDB blocks eviction of the primary until the switchover: HIT
+GD2 RESULT: VALID RUN

@@ -1,0 +1,72 @@
+1796385965.160886101 dblcluster-2|dblcluster-2|Cluster in healthy state
+1796385966.596539523 dblcluster-2|dblcluster-2|Cluster in healthy state
+1796385967.907823478 dblcluster-2|dblcluster-2|Cluster in healthy state
+1796385969.267552142 dblcluster-2|dblcluster-2|Cluster in healthy state
+1796385970.601014185 dblcluster-2|dblcluster-2|Cluster in healthy state
+1796385971.985431668 dblcluster-2|dblcluster-2|Cluster in healthy state
+1796385973.352121891 dblcluster-2|dblcluster-2|Cluster in healthy state
+1796385974.740777077 dblcluster-2|dblcluster-2|Cluster in healthy state
+1796385976.064831286 dblcluster-2|dblcluster-2|Cluster in healthy state
+1796385977.429633749 dblcluster-2|dblcluster-2|Cluster in healthy state
+1796385978.795456797 dblcluster-2|dblcluster-3|Switchover in progress
+1796385980.155189362 dblcluster-2|dblcluster-1|Switchover in progress
+1796385981.481485105 dblcluster-2|dblcluster-1|Switchover in progress
+1796385982.749018150 dblcluster-2|dblcluster-1|Switchover in progress
+1796385984.054204086 dblcluster-2|dblcluster-1|Switchover in progress
+1796385985.368943645 dblcluster-2|dblcluster-1|Switchover in progress
+1796385986.721196175 dblcluster-2|dblcluster-1|Switchover in progress
+1796385988.005707845 dblcluster-2|dblcluster-1|Switchover in progress
+1796385989.307180502 dblcluster-2|dblcluster-1|Switchover in progress
+1796385990.568698709 dblcluster-2|dblcluster-1|Switchover in progress
+1796385991.908429111 dblcluster-2|dblcluster-1|Switchover in progress
+1796385993.228976403 dblcluster-2|dblcluster-1|Switchover in progress
+1796385994.607088518 dblcluster-2|dblcluster-1|Switchover in progress
+1796385995.924213605 dblcluster-2|dblcluster-1|Switchover in progress
+1796385997.218999144 dblcluster-2|dblcluster-1|Switchover in progress
+1796385998.638359988 dblcluster-2|dblcluster-1|Switchover in progress
+1796385999.931297363 dblcluster-2|dblcluster-1|Switchover in progress
+1796386001.306384831 dblcluster-2|dblcluster-1|Switchover in progress
+1796386002.601413346 dblcluster-2|dblcluster-1|Switchover in progress
+1796386003.886456503 dblcluster-2|dblcluster-1|Switchover in progress
+1796386005.211216916 dblcluster-2|dblcluster-1|Switchover in progress
+1796386006.526816049 dblcluster-1|dblcluster-1|Switchover in progress
+1796386007.868678480 dblcluster-1|dblcluster-1|Waiting for the instances to become active
+1796386009.173275852 dblcluster-1|dblcluster-1|Waiting for the instances to become active
+1796386010.502114740 dblcluster-1|dblcluster-1|Waiting for the instances to become active
+1796386011.827237722 dblcluster-1|dblcluster-1|Waiting for the instances to become active
+1796386013.184121797 dblcluster-1|dblcluster-1|Waiting for the instances to become active
+1796386014.552586651 dblcluster-1|dblcluster-1|Waiting for the instances to become active
+1796386015.884477427 dblcluster-1|dblcluster-1|Waiting for the instances to become active
+1796386017.228797208 dblcluster-1|dblcluster-1|Waiting for the instances to become active
+1796386018.529334978 dblcluster-1|dblcluster-1|Waiting for the instances to become active
+1796386019.920190599 dblcluster-1|dblcluster-1|Waiting for the instances to become active
+1796386021.240794345 dblcluster-1|dblcluster-1|Waiting for the instances to become active
+1796386022.651111979 dblcluster-1|dblcluster-1|Waiting for the instances to become active
+1796386024.005578296 dblcluster-1|dblcluster-1|Waiting for the instances to become active
+1796386025.412750108 dblcluster-1|dblcluster-1|Waiting for the instances to become active
+1796386026.721195050 dblcluster-1|dblcluster-1|Waiting for the instances to become active
+1796386028.109289052 dblcluster-1|dblcluster-1|Waiting for the instances to become active
+1796386029.453243707 dblcluster-1|dblcluster-1|Waiting for the instances to become active
+1796386030.750084492 dblcluster-1|dblcluster-1|Cluster in healthy state
+1796386032.151019598 dblcluster-1|dblcluster-1|Cluster in healthy state
+1796386033.527414375 dblcluster-1|dblcluster-1|Cluster in healthy state
+1796386034.943645552 dblcluster-1|dblcluster-1|Cluster in healthy state
+1796386036.370808444 dblcluster-1|dblcluster-1|Cluster in healthy state
+1796386037.752425202 dblcluster-1|dblcluster-1|Cluster in healthy state
+1796386039.123086924 dblcluster-1|dblcluster-1|Cluster in healthy state
+1796386040.426455026 dblcluster-1|dblcluster-1|Cluster in healthy state
+1796386041.796531477 dblcluster-1|dblcluster-1|Cluster in healthy state
+1796386043.184996040 dblcluster-1|dblcluster-1|Cluster in healthy state
+1796386044.522161228 dblcluster-1|dblcluster-1|Cluster in healthy state
+1796386045.833504815 dblcluster-1|dblcluster-1|Cluster in healthy state
+1796386047.185726669 dblcluster-1|dblcluster-1|Cluster in healthy state
+1796386048.637221098 dblcluster-1|dblcluster-1|Cluster in healthy state
+1796386049.969454214 dblcluster-1|dblcluster-1|Cluster in healthy state
+1796386051.292643809 dblcluster-1|dblcluster-1|Cluster in healthy state
+1796386052.666827585 dblcluster-1|dblcluster-1|Cluster in healthy state
+1796386054.010841054 dblcluster-1|dblcluster-1|Cluster in healthy state
+1796386055.465303256 dblcluster-1|dblcluster-1|Cluster in healthy state
+1796386056.808326409 dblcluster-1|dblcluster-1|Cluster in healthy state
+1796386058.138813352 dblcluster-1|dblcluster-1|Cluster in healthy state
+1796386059.497156394 dblcluster-1|dblcluster-1|Cluster in healthy state
+1796386060.857269007 dblcluster-1|dblcluster-1|Cluster in healthy state

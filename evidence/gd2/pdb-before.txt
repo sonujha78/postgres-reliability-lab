@@ -1,0 +1,3 @@
+NAME                 MIN   ALLOWED
+dblcluster           1     1
+dblcluster-primary   1     0

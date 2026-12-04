@@ -1,0 +1,108 @@
+--- run start 12:06:05
+number of failed transactions: 0 (0.000%)
+latency average = 13.681 ms
+tps = 292.378098 (without initial connection time)
+--- run end 12:06:15
+--- run start 12:06:16
+pgbench: error: client 1 script 0 aborted in command 4 query 0: FATAL:  terminating connection due to administrator command
+pgbench: error: client 0 script 0 aborted in command 10 query 0: FATAL:  terminating connection due to administrator command
+pgbench: error: client 2 script 0 aborted in command 8 query 0: FATAL:  terminating connection due to administrator command
+pgbench: error: client 3 script 0 aborted in command 7 query 0: FATAL:  terminating connection due to administrator command
+number of failed transactions: 0 (0.000%)
+latency average = 16.957 ms
+tps = 235.885669 (without initial connection time)
+pgbench: error: Run was aborted; the above results are incomplete.
+--- run end 12:06:19
+--- run start 12:06:20
+pgbench: error: connection to server at "127.0.0.1", port 25010 failed: server closed the connection unexpectedly
+pgbench: error: could not create connection for setup
+--- run end 12:06:20
+--- run start 12:06:21
+pgbench: error: connection to server at "127.0.0.1", port 25010 failed: server closed the connection unexpectedly
+pgbench: error: could not create connection for setup
+--- run end 12:06:21
+--- run start 12:06:22
+pgbench: error: connection to server at "127.0.0.1", port 25010 failed: server closed the connection unexpectedly
+pgbench: error: could not create connection for setup
+--- run end 12:06:22
+--- run start 12:06:23
+pgbench: error: connection to server at "127.0.0.1", port 25010 failed: server closed the connection unexpectedly
+pgbench: error: could not create connection for setup
+--- run end 12:06:24
+--- run start 12:06:25
+pgbench: error: connection to server at "127.0.0.1", port 25010 failed: server closed the connection unexpectedly
+pgbench: error: could not create connection for setup
+--- run end 12:06:25
+--- run start 12:06:26
+pgbench: error: connection to server at "127.0.0.1", port 25010 failed: server closed the connection unexpectedly
+pgbench: error: could not create connection for setup
+--- run end 12:06:26
+--- run start 12:06:27
+pgbench: error: connection to server at "127.0.0.1", port 25010 failed: server closed the connection unexpectedly
+pgbench: error: could not create connection for setup
+--- run end 12:06:27
+--- run start 12:06:28
+pgbench: error: connection to server at "127.0.0.1", port 25010 failed: server closed the connection unexpectedly
+pgbench: error: could not create connection for setup
+--- run end 12:06:29
+--- run start 12:06:30
+pgbench: error: connection to server at "127.0.0.1", port 25010 failed: timeout expired
+pgbench: error: could not create connection for setup
+--- run end 12:06:33
+--- run start 12:06:34
+pgbench: error: connection to server at "127.0.0.1", port 25010 failed: server closed the connection unexpectedly
+pgbench: error: could not create connection for setup
+--- run end 12:06:37
+--- run start 12:06:38
+pgbench: error: connection to server at "127.0.0.1", port 25010 failed: server closed the connection unexpectedly
+pgbench: error: could not create connection for setup
+--- run end 12:06:38
+--- run start 12:06:39
+pgbench: error: connection to server at "127.0.0.1", port 25010 failed: server closed the connection unexpectedly
+pgbench: error: could not create connection for setup
+--- run end 12:06:40
+--- run start 12:06:41
+pgbench: error: connection to server at "127.0.0.1", port 25010 failed: server closed the connection unexpectedly
+pgbench: error: could not create connection for setup
+--- run end 12:06:41
+--- run start 12:06:42
+pgbench: error: connection to server at "127.0.0.1", port 25010 failed: server closed the connection unexpectedly
+pgbench: error: could not create connection for setup
+--- run end 12:06:42
+--- run start 12:06:43
+pgbench: error: connection to server at "127.0.0.1", port 25010 failed: server closed the connection unexpectedly
+pgbench: error: could not create connection for setup
+--- run end 12:06:43
+--- run start 12:06:44
+pgbench: error: connection to server at "127.0.0.1", port 25010 failed: server closed the connection unexpectedly
+pgbench: error: could not create connection for setup
+--- run end 12:06:44
+--- run start 12:06:45
+pgbench: error: connection to server at "127.0.0.1", port 25010 failed: server closed the connection unexpectedly
+pgbench: error: could not create connection for setup
+--- run end 12:06:45
+--- run start 12:06:46
+number of failed transactions: 0 (0.000%)
+latency average = 18.576 ms
+tps = 215.335355 (without initial connection time)
+--- run end 12:06:56
+--- run start 12:06:57
+number of failed transactions: 0 (0.000%)
+latency average = 13.427 ms
+tps = 297.914966 (without initial connection time)
+--- run end 12:07:07
+--- run start 12:07:08
+number of failed transactions: 0 (0.000%)
+latency average = 14.732 ms
+tps = 271.523719 (without initial connection time)
+--- run end 12:07:19
+--- run start 12:07:20
+number of failed transactions: 0 (0.000%)
+latency average = 13.289 ms
+tps = 300.998730 (without initial connection time)
+--- run end 12:07:30
+--- run start 12:07:31
+number of failed transactions: 0 (0.000%)
+latency average = 13.426 ms
+tps = 297.929555 (without initial connection time)
+--- run end 12:07:41
