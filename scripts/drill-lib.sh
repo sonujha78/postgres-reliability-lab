@@ -23,3 +23,7 @@ dbl_wait_healthy() {  # seconds
   done
   return 1
 }
+
+# Suspend guard: the inhibitor is not trusted, the counter is. Use: m=$(dbl_suspend_mark) ... dbl_suspend_check "$m"
+dbl_suspend_mark() { "$DBL_ROOT/.venv/bin/python" "$DBL_ROOT/scripts/suspend_guard.py" now; }
+dbl_suspend_check() { "$DBL_ROOT/.venv/bin/python" "$DBL_ROOT/scripts/suspend_guard.py" check "$1"; }

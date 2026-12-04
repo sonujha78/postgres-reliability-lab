@@ -1,0 +1,31 @@
+== test-dashboard 2026-12-04T06:34:06Z ==
+default prometheus datasource uid: prometheus (read from the Grafana API)
+dashboards before: 0
+configmap/dbl-dashboard-postgres created
+PASS: real dashboard appears in Grafana
+--- panel gate on the REAL dashboard (queries run against Prometheus) ---
+   ok      series=1   | Healthy dblcluster instances
+   ok      series=3   | In recovery (1 = replica, 0 = primary)
+   ok      series=2   | Replica lag
+   ok      series=3   | Backends vs max_connections
+   ok      series=3   | Backends vs max_connections
+   ok      series=1   | WAL archiver failures (5m) and WAL waiting
+   ok      series=3   | WAL archiver failures (5m) and WAL waiting
+   ok      series=1   | Age of the last backup
+   ok      series=3   | Disk usage proxy (database + WAL) / volume request
+   ok      series=3   | Database size
+   ok      series=1   | dbl alerts firing
+PANELS GATE PASS (11 queries)
+PASS: every panel of the real dashboard returns data
+--- GATE 1: a ConfigMap with invalid JSON must NOT become a dashboard ---
+PASS: dashboard count unchanged after the broken ConfigMap (1)
+--- GATE 2: a valid dashboard with a panel on a metric that does not exist: loads, but the panel gate must FAIL ---
+PASS: probe dashboard loads
+   NO DATA series=0   | Probe: metric that does not exist
+PANELS GATE FAIL (1 queries)
+PASS: panel gate FAILS on a panel without data (exit 2)
+PASS: probe dashboard disappears after its ConfigMap is deleted
+PASS: dashboard count is back to 1
+[1 dashboards]
+   dbl-postgres | dbl Postgres reliability
+DASHBOARD RESULT: ALL PASS
