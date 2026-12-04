@@ -5,7 +5,7 @@ set -uo pipefail
 . "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
 cd "$DBL_ROOT" || exit 1
 dbl_require_context
-has_field() { kubectl --context "$DBL_CONTEXT" explain "$1" 2>/dev/null | grep -qE "^  $2[[:space:]]+<"; }
+has_field() { local t; t="$(kubectl --context "$DBL_CONTEXT" explain "$1" 2>/dev/null)"; grep -qE "^  $2[[:space:]]+<" <<<"$t"; }
 for pair in "pooler.spec:cluster" "pooler.spec:instances" "pooler.spec:type" "pooler.spec:pgbouncer" "pooler.spec:template" \
             "pooler.spec.pgbouncer:poolMode" "pooler.spec.pgbouncer:parameters" "pooler.spec.cluster:name"; do
   has_field "${pair%%:*}" "${pair##*:}" || { echo "REFUSING: CRD has no field ${pair##*:} under ${pair%%:*}" >&2; exit 1; }

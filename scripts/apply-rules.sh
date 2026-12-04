@@ -10,7 +10,7 @@ AGE="${1:-93600}"; RATIO="${2:-0.85}"
 case "$AGE" in ''|*[!0-9]*) echo "REFUSING: backup age must be whole seconds" >&2; exit 1 ;; esac
 if ! awk -v r="$RATIO" 'BEGIN{exit !(r+0 > 0 && r+0 <= 1)}'; then echo "REFUSING: disk ratio must be in (0,1]" >&2; exit 1; fi
 
-has_field() { kubectl --context "$DBL_CONTEXT" explain "$1" 2>/dev/null | grep -qE "^  $2[[:space:]]+<"; }
+has_field() { local t; t="$(kubectl --context "$DBL_CONTEXT" explain "$1" 2>/dev/null)"; grep -qE "^  $2[[:space:]]+<" <<<"$t"; }
 for pair in "prometheusrule.spec:groups" "prometheusrule.spec.groups:name" "prometheusrule.spec.groups:rules" \
             "prometheusrule.spec.groups.rules:alert" "prometheusrule.spec.groups.rules:expr" "prometheusrule.spec.groups.rules:for" \
             "prometheusrule.spec.groups.rules:labels" "prometheusrule.spec.groups.rules:annotations"; do

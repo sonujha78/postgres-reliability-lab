@@ -12,11 +12,13 @@ NODE=""
 trap 'gd_cleanup; if [ -n "$NODE" ]; then kubectl --context "$DBL_CONTEXT" uncordon "$NODE" >/dev/null 2>&1; fi' EXIT
 dbl_drill_preflight GD2 || exit 1
 gd_gate_tools || exit 1
+drain_help="$(kubectl drain --help 2>&1)"
 for f in --pod-selector --ignore-daemonsets --delete-emptydir-data --timeout; do
-  if ! kubectl drain --help 2>&1 | grep -q -- "$f"; then echo "REFUSING: kubectl drain has no $f" >&2; exit 1; fi
+  if ! grep -q -- "$f" <<<"$drain_help"; then echo "REFUSING: kubectl drain has no $f" >&2; exit 1; fi
 done
-kubectl cnpg promote --help 2>&1 | head -6
-if ! kubectl cnpg promote --help 2>&1 | grep -qi 'promote'; then echo "REFUSING: no kubectl cnpg promote" >&2; exit 1; fi
+promote_help="$(kubectl cnpg promote --help 2>&1)"
+head -6 <<<"$promote_help"
+if ! grep -qi 'promote' <<<"$promote_help"; then echo "REFUSING: no kubectl cnpg promote" >&2; exit 1; fi
 EV="$DBL_ROOT/evidence/gd2"; mkdir -p "$EV"
 free -m > "$EV/free-before.txt"
 mark="$(dbl_suspend_mark)"

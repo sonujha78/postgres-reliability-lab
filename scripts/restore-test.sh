@@ -20,7 +20,7 @@ if kd -n "$DBL_NAMESPACE" get cluster "$NAME" >/dev/null 2>&1; then echo "REFUSI
 if ss -ltn | grep -qE ":${LPORT}\b"; then echo "REFUSING: port $LPORT already in use" >&2; exit 1; fi
 
 # schema gate: the fields this YAML uses must exist in the CRD (parameters is a free map, checked against the docs)
-has_field() { kubectl --context "$DBL_CONTEXT" explain "$1" 2>/dev/null | grep -qE "^  $2[[:space:]]+<"; }
+has_field() { local t; t="$(kubectl --context "$DBL_CONTEXT" explain "$1" 2>/dev/null)"; grep -qE "^  $2[[:space:]]+<" <<<"$t"; }
 for pair in "cluster.spec.externalClusters.plugin:name" "cluster.spec.externalClusters.plugin:parameters" \
             "cluster.spec.bootstrap.recovery:source" "cluster.spec.bootstrap.recovery:secret" \
             "cluster.spec.bootstrap.recovery:recoveryTarget" "cluster.spec.bootstrap.recovery.recoveryTarget:targetTime"; do

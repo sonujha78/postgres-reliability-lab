@@ -1,0 +1,2 @@
+old pattern (pipe into grep -q): 21 of 30 runs said the flag is missing
+captured pattern (output kept in a variable): 0 of 30 runs said the flag is missing

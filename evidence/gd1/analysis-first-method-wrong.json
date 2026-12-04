@@ -1,0 +1,17 @@
+{
+  "fault_utc": "2026-12-04T11:58:05.474Z",
+  "last_ack_before_utc": "2026-12-04T11:58:05.404Z",
+  "first_ack_after_utc": "2026-12-04T11:58:05.507Z",
+  "write_gap_seconds": 0.104,
+  "acks_before": 157,
+  "acks_after": 812,
+  "errors": 23,
+  "error_stages": [
+    "connect",
+    "insert"
+  ],
+  "first_error_utc": "2026-12-04T11:58:07.902Z",
+  "last_error_utc": "2026-12-04T11:58:44.482Z",
+  "target_primary_changed_after_s": 1.3,
+  "current_primary_changed_after_s": 37.1
+}

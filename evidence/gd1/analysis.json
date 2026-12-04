@@ -1,10 +1,12 @@
 {
   "fault_utc": "2026-12-04T11:58:05.474Z",
-  "last_ack_before_utc": "2026-12-04T11:58:05.404Z",
-  "first_ack_after_utc": "2026-12-04T11:58:05.507Z",
-  "write_gap_seconds": 0.104,
-  "acks_before": 157,
-  "acks_after": 812,
+  "method": "largest ack gap ending after the fault",
+  "write_gap_seconds": 36.922,
+  "last_ack_before_gap_utc": "2026-12-04T11:58:07.805Z",
+  "first_ack_after_gap_utc": "2026-12-04T11:58:44.727Z",
+  "gap_starts_seconds_after_fault": 2.331,
+  "gap_visible": true,
+  "acks_total": 969,
   "errors": 23,
   "error_stages": [
     "connect",

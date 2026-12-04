@@ -4,11 +4,12 @@ GD_PY="$DBL_ROOT/.venv/bin/python"
 PGB="${DBL_PGBENCH:-pgbench}"
 
 gd_gate_tools() {
-  local f bad=0
+  local f bad=0 h
   if ! command -v "$PGB" >/dev/null 2>&1; then echo "REFUSING: $PGB not found" >&2; return 1; fi
   echo "pgbench: $("$PGB" --version)"
+  h="$("$PGB" --help 2>&1)"
   for f in -i -s -T -c -j -n -q; do
-    if ! "$PGB" --help 2>&1 | grep -qE "^ +${f},"; then echo "REFUSING: pgbench --help does not list $f" >&2; bad=1; fi
+    if ! grep -qE "^ +${f}," <<<"$h"; then echo "REFUSING: pgbench --help does not list $f" >&2; bad=1; fi
   done
   return "$bad"
 }
