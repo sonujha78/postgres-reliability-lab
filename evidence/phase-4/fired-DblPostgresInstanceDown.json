@@ -1,0 +1,29 @@
+[
+  {
+    "annotations": {
+      "runbook": "docs/runbooks/GD1.md",
+      "summary": "fewer than 3 healthy dblcluster instances are being scraped"
+    },
+    "endsAt": "2026-12-04T06:17:29.000Z",
+    "fingerprint": "03ffa29b22425536",
+    "receivers": [
+      {
+        "name": "dbl-page"
+      }
+    ],
+    "startsAt": "2026-12-04T06:13:29.000Z",
+    "status": {
+      "inhibitedBy": [],
+      "mutedBy": [],
+      "silencedBy": [],
+      "state": "active"
+    },
+    "updatedAt": "2026-12-04T06:13:55.583Z",
+    "generatorURL": "http://dbl-monitoring-kube-promet-prometheus.dbl-monitoring:9090/graph?g0.expr=%28count%28up%7Bjob%3D%22dbl-data%2Fdbl-cnpg%22%2Cnamespace%3D%22dbl-data%22%7D+%3D%3D+1%29+or+vector%280%29%29+%3C+3&g0.tab=1",
+    "labels": {
+      "alertname": "DblPostgresInstanceDown",
+      "prometheus": "dbl-monitoring/dbl-monitoring-kube-promet-prometheus",
+      "severity": "page"
+    }
+  }
+]

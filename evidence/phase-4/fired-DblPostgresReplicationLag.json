@@ -1,0 +1,35 @@
+[
+  {
+    "annotations": {
+      "runbook": "docs/runbooks/replica-lag.md",
+      "summary": "replica dblcluster-2 is more than 30 s behind"
+    },
+    "endsAt": "2026-12-04T06:21:59.000Z",
+    "fingerprint": "117b52fdfe946f8a",
+    "receivers": [
+      {
+        "name": "dbl-ticket"
+      }
+    ],
+    "startsAt": "2026-12-04T06:17:59.000Z",
+    "status": {
+      "inhibitedBy": [],
+      "mutedBy": [],
+      "silencedBy": [],
+      "state": "active"
+    },
+    "updatedAt": "2026-12-04T06:18:25.584Z",
+    "generatorURL": "http://dbl-monitoring-kube-promet-prometheus.dbl-monitoring:9090/graph?g0.expr=cnpg_pg_replication_lag%7Bnamespace%3D%22dbl-data%22%7D+%3E+30+and+on+%28pod%29+cnpg_pg_replication_in_recovery%7Bnamespace%3D%22dbl-data%22%7D+%3D%3D+1&g0.tab=1",
+    "labels": {
+      "alertname": "DblPostgresReplicationLag",
+      "container": "postgres",
+      "endpoint": "metrics",
+      "instance": "10.244.2.16:9187",
+      "job": "dbl-data/dbl-cnpg",
+      "namespace": "dbl-data",
+      "pod": "dblcluster-2",
+      "prometheus": "dbl-monitoring/dbl-monitoring-kube-promet-prometheus",
+      "severity": "ticket"
+    }
+  }
+]

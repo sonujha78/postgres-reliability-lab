@@ -1,2 +1,23 @@
 OK: ALERTS prediction committed 255680b at 2026-12-04T06:08:34Z
-REFUSING: no sleep inhibitor named dbl-lab
+GATE PASS: primary=dblcluster-1 ready=3/3 streaming=2
+FAULT 2026-12-04T06:11:44Z: cordon dbl-cluster-worker and delete replica dblcluster-2
+replica dblcluster-2 phase 15 s after the fault: Pending
+REACHED DblPostgresInstanceDown firing startsAt=2026-12-04T06:13:29.000Z receivers=['dbl-page'] series=1
+fired after ~133 s (poll granularity 5 s), routed to: dbl-page
+RESTORE 2026-12-04T06:13:57Z: uncordon dbl-cluster-worker
+cluster healthy again after 12 s: yes
+REACHED DblPostgresInstanceDown gone
+{
+  "alert": "DblPostgresInstanceDown",
+  "fault_utc": "2026-12-04T06:11:44Z",
+  "victim": "dblcluster-2",
+  "node": "dbl-cluster-worker",
+  "fired": true,
+  "fired_after_seconds": 133,
+  "routed_to": "dbl-page",
+  "healthy_again": true,
+  "healthy_after_restore_seconds": 12,
+  "resolved": true,
+  "resolved_after_restore_seconds": 92
+}
+DRILL RESULT: PASS

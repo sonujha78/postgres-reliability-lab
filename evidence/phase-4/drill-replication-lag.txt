@@ -1,0 +1,42 @@
+OK: ALERTS prediction committed 255680b at 2026-12-04T06:08:34Z
+GATE PASS: primary=dblcluster-1 ready=3/3 streaming=2
+FAULT 2026-12-04T06:15:32Z: pause WAL replay on dblcluster-2 while the primary takes writes
+replay pause state: paused
+TIMEOUT DblPostgresReplicationLag never reached state firing
+06:15:49Z lag(dblcluster-2)=0 s
+TIMEOUT DblPostgresReplicationLag never reached state firing
+06:16:06Z lag(dblcluster-2)=0 s
+TIMEOUT DblPostgresReplicationLag never reached state firing
+06:16:23Z lag(dblcluster-2)=0 s
+TIMEOUT DblPostgresReplicationLag never reached state firing
+06:16:39Z lag(dblcluster-2)=57.954891 s
+TIMEOUT DblPostgresReplicationLag never reached state firing
+06:16:56Z lag(dblcluster-2)=57.954891 s
+TIMEOUT DblPostgresReplicationLag never reached state firing
+06:17:13Z lag(dblcluster-2)=57.954891 s
+TIMEOUT DblPostgresReplicationLag never reached state firing
+06:17:30Z lag(dblcluster-2)=117.919985 s
+TIMEOUT DblPostgresReplicationLag never reached state firing
+06:17:46Z lag(dblcluster-2)=117.919985 s
+TIMEOUT DblPostgresReplicationLag never reached state firing
+06:18:03Z lag(dblcluster-2)=117.919985 s
+TIMEOUT DblPostgresReplicationLag never reached state firing
+06:18:20Z lag(dblcluster-2)=117.919985 s
+REACHED DblPostgresReplicationLag firing startsAt=2026-12-04T06:17:59.000Z receivers=['dbl-ticket'] series=1
+06:18:26Z lag(dblcluster-2)=117.919985 s
+fired after ~174 s, routed to: dbl-ticket
+RESTORE 2026-12-04T06:18:26Z: resume replay, stop the writes
+REACHED DblPostgresReplicationLag gone
+{
+  "alert": "DblPostgresReplicationLag",
+  "fault_utc": "2026-12-04T06:15:32Z",
+  "victim": "dblcluster-2",
+  "fired": true,
+  "fired_after_seconds": 174,
+  "max_lag_seen_seconds": 117.919985,
+  "routed_to": "dbl-ticket",
+  "healthy_again": true,
+  "resolved": true,
+  "resolved_after_resume_seconds": 60
+}
+DRILL RESULT: PASS

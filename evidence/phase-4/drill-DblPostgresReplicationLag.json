@@ -1,0 +1,12 @@
+{
+  "alert": "DblPostgresReplicationLag",
+  "fault_utc": "2026-12-04T06:15:32Z",
+  "victim": "dblcluster-2",
+  "fired": true,
+  "fired_after_seconds": 174,
+  "max_lag_seen_seconds": 117.919985,
+  "routed_to": "dbl-ticket",
+  "healthy_again": true,
+  "resolved": true,
+  "resolved_after_resume_seconds": 60
+}

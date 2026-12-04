@@ -112,6 +112,9 @@ Findings are recorded as they happen, including the ones that are inconvenient.
 - Severities: page = InstanceDown, WalArchivingFailing, DiskUsageHigh; ticket = ReplicationLag, BackupTooOld, ConnectionsNearLimit. The reasoning goes into decision record 6.
 - Gates this step: a broken rule probed against the operator's admission check (evidence/phase-4/bad-rule-admission.txt), a wrong rule count rejected by promrules.py, and all 6 rules loaded, healthy and inactive at rest. Firing each rule on purpose is the next step.
 - FINDING F70: shellcheck reported SC2329 ("function never invoked") for the drill script's `cleanup`, which is only called through `trap cleanup EXIT`. It is a false positive; the function is the safety net that resumes WAL replay and drops the noise table, so it stays and the line carries a directive with the reason.
-- Phase 4 alert drill 1/6, DblPostgresInstanceDown: no result file
-- Phase 4 alert drill 2/6, DblPostgresReplicationLag: no result file
 - Routing: severity page goes to receiver dbl-page, severity ticket to dbl-ticket (both empty receivers in this lab). The routing is read back from the Alertmanager API in the saved fired-*.json files.
+
+- FINDING F71: the first attempt of the alert drills was REFUSED by the preflight gate because the sleep inhibitor (held by a separate terminal) was gone the next morning. My results block still wrote two build-log lines saying 'drill ... no result file' as if drills had run; they are removed. The inhibitor is now started with `setsid` from the script so it survives a closed terminal, and the lab's cleanup stops it.
+- Phase 4 alert drill 1/6, DblPostgresInstanceDown: {"fired":true,"fired_after_seconds":133,"routed_to":"dbl-page","healthy_again":true,"healthy_after_restore_seconds":12,"resolved":true,"resolved_after_restore_seconds":92}
+- Phase 4 alert drill 2/6, DblPostgresReplicationLag: {"fired":true,"fired_after_seconds":174,"max_lag_seen_seconds":117.919985,"routed_to":"dbl-ticket","healthy_again":true,"resolved":true,"resolved_after_resume_seconds":60}
+- Routing: severity page goes to receiver dbl-page, severity ticket to dbl-ticket (both empty receivers in this lab); the receiver is read back from the Alertmanager API in the saved fired-*.json files.

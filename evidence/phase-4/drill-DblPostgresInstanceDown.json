@@ -1,0 +1,13 @@
+{
+  "alert": "DblPostgresInstanceDown",
+  "fault_utc": "2026-12-04T06:11:44Z",
+  "victim": "dblcluster-2",
+  "node": "dbl-cluster-worker",
+  "fired": true,
+  "fired_after_seconds": 133,
+  "routed_to": "dbl-page",
+  "healthy_again": true,
+  "healthy_after_restore_seconds": 12,
+  "resolved": true,
+  "resolved_after_restore_seconds": 92
+}
