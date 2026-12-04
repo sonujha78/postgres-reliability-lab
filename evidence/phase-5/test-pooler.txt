@@ -1,0 +1,21 @@
+OK: POOLER prediction committed 39fd688 at 2026-12-04T11:27:51Z
+via pooler: user=dbl_app recovery=false
+PASS: the pooler reaches the primary
+deliberate wrong password through the pooler -> rc=2: psql: error: connection to server at "127.0.0.1", port 25012 failed: FATAL:  SASL authentication failed
+PASS: wrong password is refused by the pooler
+== Run A: ledger unchanged, through the pooler ==
+stopped: acked=200 errors=0 next_seq=201
+acked=200 table_rows=200 LOST_ACKED=0 gaps>1.0s=0 max_gap=0.104s errors={}
+first error lines of run A:
+== Run B: DBL_NO_PREPARE=1, through the pooler ==
+stopped: acked=200 errors=0 next_seq=201
+acked=200 table_rows=200 LOST_ACKED=0 gaps>1.0s=0 max_gap=0.106s errors={}
+first error lines of run B:
+true
+PASS: Run A: 0 lost acknowledged writes
+true
+PASS: Run B: 0 errors, 0 lost, more than 150 acks
+== read-only client on the replicas (ro endpoint) ==
+PASS: ro endpoint is a replica and sees the ledger rows
+POOLER RESULT: ALL PASS
+HOST STAYED AWAKE (suspended counter moved 0.0 s)

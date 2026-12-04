@@ -1,12 +1,17 @@
 schema gate: all Pooler fields exist in the CRD
 GATE PASS: primary=dblcluster-1 ready=3/3 streaming=2
-pooler.postgresql.cnpg.io/dblcluster-pooler-rw created
+pooler.postgresql.cnpg.io/dblcluster-pooler-rw unchanged
 NAME                                    READY   STATUS    RESTARTS   AGE     IP            NODE                        NOMINATED NODE   READINESS GATES
-dblcluster-pooler-rw-846f8c7fcd-4j8g8   1/1     Running   0          22s     10.244.2.17   dbl-cluster-worker          <none>           <none>
-dblcluster-pooler-rw-846f8c7fcd-wjztx   1/1     Running   0          22s     10.244.1.38   dbl-cluster-worker2         <none>           <none>
+dblcluster-pooler-rw-5b49ccd855-726wd   1/1     Running   0          12m     10.244.2.18   dbl-cluster-worker          <none>           <none>
+dblcluster-pooler-rw-5b49ccd855-qt7ld   1/1     Running   0          12m     10.244.1.39   dbl-cluster-worker2         <none>           <none>
 --- ACTUAL resources of the pooler containers ---
-dblcluster-pooler-rw-846f8c7fcd-4j8g8/bootstrap-controller: limits=null
-dblcluster-pooler-rw-846f8c7fcd-4j8g8/pgbouncer: limits={"cpu":"500m","memory":"128Mi"}
-dblcluster-pooler-rw-846f8c7fcd-wjztx/bootstrap-controller: limits=null
-dblcluster-pooler-rw-846f8c7fcd-wjztx/pgbouncer: limits={"cpu":"500m","memory":"128Mi"}
-FAIL: 2 pooler container(s) without a memory limit
+dblcluster-pooler-rw-5b49ccd855-726wd/bootstrap-controller: limits={"cpu":"250m","memory":"256Mi"}
+dblcluster-pooler-rw-5b49ccd855-726wd/pgbouncer: limits={"cpu":"500m","memory":"128Mi"}
+dblcluster-pooler-rw-5b49ccd855-qt7ld/bootstrap-controller: limits={"cpu":"250m","memory":"256Mi"}
+dblcluster-pooler-rw-5b49ccd855-qt7ld/pgbouncer: limits={"cpu":"500m","memory":"128Mi"}
+service/dbl-pg-pool-np created
+NAME             SELECTOR                                       NODEPORT
+dbl-pg-pool-np   map[cnpg.io/poolerName:dblcluster-pooler-rw]   30912
+--- pgbouncer version inside the pooler pod ---
+Defaulted container "pgbouncer" out of: pgbouncer, bootstrap-controller (init)
+PgBouncer 1.26.1
