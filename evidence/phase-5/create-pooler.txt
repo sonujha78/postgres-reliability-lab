@@ -1,0 +1,12 @@
+schema gate: all Pooler fields exist in the CRD
+GATE PASS: primary=dblcluster-1 ready=3/3 streaming=2
+pooler.postgresql.cnpg.io/dblcluster-pooler-rw created
+NAME                                    READY   STATUS    RESTARTS   AGE     IP            NODE                        NOMINATED NODE   READINESS GATES
+dblcluster-pooler-rw-846f8c7fcd-4j8g8   1/1     Running   0          22s     10.244.2.17   dbl-cluster-worker          <none>           <none>
+dblcluster-pooler-rw-846f8c7fcd-wjztx   1/1     Running   0          22s     10.244.1.38   dbl-cluster-worker2         <none>           <none>
+--- ACTUAL resources of the pooler containers ---
+dblcluster-pooler-rw-846f8c7fcd-4j8g8/bootstrap-controller: limits=null
+dblcluster-pooler-rw-846f8c7fcd-4j8g8/pgbouncer: limits={"cpu":"500m","memory":"128Mi"}
+dblcluster-pooler-rw-846f8c7fcd-wjztx/bootstrap-controller: limits=null
+dblcluster-pooler-rw-846f8c7fcd-wjztx/pgbouncer: limits={"cpu":"500m","memory":"128Mi"}
+FAIL: 2 pooler container(s) without a memory limit
