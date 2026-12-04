@@ -1,0 +1,41 @@
+Cluster Summary
+Name                     dbl-data/dblcluster
+System ID:               7714635800128659482
+PostgreSQL Image:        ghcr.io/cloudnative-pg/postgresql:18.7-system-trixie
+Primary instance:        dblcluster-2
+Primary promotion time:  2026-12-04 11:58:42 +0000 UTC (1m23s)
+Status:                  Cluster in healthy state 
+Instances:               3
+Ready instances:         3
+Size:                    512M
+Current Write LSN:       0/1D843BF8 (Timeline: 2 - WAL File: 00000002000000000000001D)
+
+Continuous Backup status (Barman Cloud Plugin)
+ObjectStore / Server name:      dbl-store/dblcluster
+First Point of Recoverability:  2026-12-02 16:01:47 IST
+Last Successful Backup:         2026-12-04 11:05:36 IST
+Last Failed Backup:             -
+Working WAL archiving:          OK
+WALs waiting to be archived:    0
+Last Archived WAL:              00000002000000000000001C   @   2026-12-04T11:59:28.336651Z
+Last Failed WAL:                00000002.history           @   2026-12-04T11:58:42.41861Z
+
+Streaming Replication status
+Replication Slots Enabled
+Name          Sent LSN    Write LSN   Flush LSN   Replay LSN  Write Lag        Flush Lag        Replay Lag       State      Sync State  Sync Priority  Replication Slot
+----          --------    ---------   ---------   ----------  ---------        ---------        ----------       -----      ----------  -------------  ----------------
+dblcluster-1  0/1D843BF8  0/1D843BF8  0/1D843BF8  0/1D843BF8  00:00:00.000399  00:00:00.001009  00:00:00.001232  streaming  async       0              active
+dblcluster-3  0/1D843BF8  0/1D843BF8  0/1D843BF8  0/1D843BF8  00:00:00.000436  00:00:00.000761  00:00:00.000989  streaming  async       0              active
+
+Instances status
+Name          Current LSN  Replication role  Status  QoS        Manager Version  Node
+----          -----------  ----------------  ------  ---        ---------------  ----
+dblcluster-2  0/1D843BF8   Primary           OK      Burstable  1.30.2           dbl-cluster-worker
+dblcluster-1  0/1D843BF8   Standby (async)   OK      Burstable  1.30.2           dbl-cluster-worker2
+dblcluster-3  0/1D843BF8   Standby (async)   OK      Burstable  1.30.2           dbl-cluster-control-plane
+
+Plugins status
+Name                            Version  Status  Reported Operator Capabilities
+----                            -------  ------  ------------------------------
+barman-cloud.cloudnative-pg.io  0.16.0   N/A     Reconciler Hooks, Lifecycle Service, TYPE_INSTANCE_SIDECAR_INJECTION
+

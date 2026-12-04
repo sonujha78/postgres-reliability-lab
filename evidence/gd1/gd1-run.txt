@@ -1,0 +1,20 @@
+OK: GD1 prediction committed 9eadfbe at 2026-12-02T05:26:47Z
+GATE PASS: primary=dblcluster-1 ready=3/3 streaming=2
+pgbench: pgbench (PostgreSQL) 18.6 (Ubuntu 18.6-0ubuntu0.26.04.1)
+ledger 'gd1' started, pid 2773637, out /home/sonu/postgres-reliability-lab/.dbl-state/ledger-gd1
+load running; primary before: dblcluster-1 (timeline 1)
+FAULT 2026-12-04T11:58:05.474358738Z: delete the primary dblcluster-1 with grace period 0
+pod "dblcluster-1" force deleted from dbl-data namespace
+new primary: dblcluster-2; cluster healthy (3/3, 2 streaming) about 82 s after the fault: 1
+stopped: acked=969 errors=23 next_seq=971
+acked=969 table_rows=969 LOST_ACKED=0 gaps>1.0s=1 max_gap=36.922s errors={'insert': 1, 'connect': 22}
+HOST STAYED AWAKE (suspended counter moved 0.0 s)
+old primary dblcluster-1: role now 'replica', timeline 1 -> 2, log lines about rewind/standby: 8
+pgbench: 9 finished runs, 43 lines with errors or aborts (client side, not counted as lost writes)
+alerts seen while the drill ran:
+---- SCORECARD vs scenarios/GD1.md (written before the fault) ----
+new primary dblcluster-2 predicted, got dblcluster-2: HIT
+write gap 10 to 25 s predicted, got 0.104 s: MISS; target 30 s or less: HIT
+lost acknowledged writes 0 to 20 predicted, got 0: HIT
+old primary rejoins as a replica without manual action within about 120 s predicted, got role 'replica', healthy after 82 s: HIT
+GD1 RESULT: VALID RUN (numbers are measurements, not a pass/fail of the targets)

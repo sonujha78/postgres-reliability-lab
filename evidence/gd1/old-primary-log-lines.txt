@@ -1,0 +1,8 @@
+{"level":"info","ts":"2026-12-04T11:58:48.331064773Z","msg":"Extracting pg_controldata information","logger":"instance-manager","logging_pod":"dblcluster-1","controller":"instance-cluster","controllerGroup":"postgresql.c
+{"level":"info","ts":"2026-12-04T11:58:48.336947528Z","msg":"Starting up pg_rewind","logger":"instance-manager","logging_pod":"dblcluster-1","controller":"instance-cluster","controllerGroup":"postgresql.cnpg.io","control
+{"level":"info","ts":"2026-12-04T11:58:48.446625324Z","logger":"pg_rewind","msg":"pg_rewind: connected to server","pipe":"stderr","logging_pod":"dblcluster-1"}
+{"level":"info","ts":"2026-12-04T11:58:48.471168499Z","logger":"pg_rewind","msg":"pg_rewind: executing \"/usr/lib/postgresql/18/bin/postgres\" for target server to complete crash recovery","pipe":"stderr","logging_pod":"
+{"level":"info","ts":"2026-12-04T11:58:48.509241158Z","logger":"pg_rewind","msg":"2026-12-04 11:58:48.509 UTC [34] LOG:  database system was interrupted; last known up at 2026-12-04 11:58:06 UTC","pipe":"stderr","logging
+{"level":"info","ts":"2026-12-04T11:58:48.509417569Z","logger":"pg_rewind","msg":"2026-12-04 11:58:48.509 UTC [34] LOG:  database system was not properly shut down; automatic recovery in progress","pipe":"stderr","loggin
+{"level":"info","ts":"2026-12-04T11:58:48.511739752Z","logger":"pg_rewind","msg":"2026-12-04 11:58:48.511 UTC [34] LOG:  redo starts at 0/1AB576B0","pipe":"stderr","logging_pod":"dblcluster-1"}
+{"level":"info","ts":"2026-12-04T11:58:48.533022253Z","logger":"pg_rewind","msg":"2026-12-04 11:58:48.532 UTC [34] LOG:  invalid record length at 0/1AF8A420: expected at least 24, got 0","pipe":"stderr","logging_pod":"db

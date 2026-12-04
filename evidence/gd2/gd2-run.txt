@@ -1,0 +1,4 @@
+OK: GD2 prediction committed 9eadfbe at 2026-12-02T05:26:47Z
+GATE PASS: primary=dblcluster-2 ready=3/3 streaming=2
+pgbench: pgbench (PostgreSQL) 18.6 (Ubuntu 18.6-0ubuntu0.26.04.1)
+REFUSING: kubectl drain has no --ignore-daemonsets
