@@ -1,0 +1,5 @@
+RENDER PASS
+Release "dbl-monitoring" has been upgraded. Happy Helming!
+STATUS: deployed
+NAME                                                     READY   STATUS    RESTARTS   AGE   IP            NODE                        NOMINATED NODE   READINESS GATES
+VERIFY PASS: every container in every Ready pod has a memory limit

@@ -1,0 +1,2 @@
+receivers in the loaded Alertmanager config: ['dbl-default', 'dbl-page', 'dbl-ticket']
+RECEIVERS GATE PASS
