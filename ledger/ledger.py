@@ -35,6 +35,13 @@ def clean(e):
 
 
 def connect():
+    c = _connect()
+    if os.environ.get("DBL_NO_PREPARE"):
+        c.prepare_threshold = None  # transaction-mode poolers cannot keep server-side prepared statements
+    return c
+
+
+def _connect():
     return psycopg.connect(
         connect_timeout=2, autocommit=False, application_name="dbl-ledger",
         keepalives=1, keepalives_idle=2, keepalives_interval=1, keepalives_count=3,
