@@ -1,0 +1,311 @@
+{
+  "gd": "GD7",
+  "valid": true,
+  "phases": {
+    "before": {
+      "label": "before",
+      "settings_seen_by_a_new_session": {
+        "lock_timeout": "0",
+        "idle_in_transaction_session_timeout": "0"
+      },
+      "blocker_started_s": 3.04,
+      "diagnosis": {
+        "activity": [
+          {
+            "pid": 17481,
+            "application_name": "dbl-gd7-setup",
+            "state": "idle",
+            "wait_event_type": "Client",
+            "wait_event": "ClientRead",
+            "xact_age_s": null,
+            "blocked_by": [],
+            "query": "INSERT INTO gd7_other SELECT g FROM generate_ser"
+          },
+          {
+            "pid": 17483,
+            "application_name": "dbl-gd7-probe-same",
+            "state": "active",
+            "wait_event_type": "Lock",
+            "wait_event": "relation",
+            "xact_age_s": 1.5,
+            "blocked_by": [
+              17490
+            ],
+            "query": "SELECT count(*) FROM gd7_orders"
+          },
+          {
+            "pid": 17484,
+            "application_name": "dbl-gd7-probe-other",
+            "state": "idle",
+            "wait_event_type": "Client",
+            "wait_event": "ClientRead",
+            "xact_age_s": null,
+            "blocked_by": [],
+            "query": "SELECT count(*) FROM gd7_other"
+          },
+          {
+            "pid": 17489,
+            "application_name": "dbl-gd7-blocker",
+            "state": "idle in transaction",
+            "wait_event_type": "Client",
+            "wait_event": "ClientRead",
+            "xact_age_s": 2.0,
+            "blocked_by": [],
+            "query": "UPDATE gd7_orders SET note = 'held' WHERE id = 1"
+          },
+          {
+            "pid": 17490,
+            "application_name": "dbl-gd7-migration",
+            "state": "active",
+            "wait_event_type": "Lock",
+            "wait_event": "relation",
+            "xact_age_s": 2.0,
+            "blocked_by": [
+              17489
+            ],
+            "query": "ALTER TABLE gd7_orders ADD COLUMN gd7_new int"
+          }
+        ],
+        "locks": [
+          {
+            "pid": 17489,
+            "mode": "RowExclusiveLock",
+            "granted": true
+          },
+          {
+            "pid": 17483,
+            "mode": "AccessShareLock",
+            "granted": false
+          },
+          {
+            "pid": 17490,
+            "mode": "AccessExclusiveLock",
+            "granted": false
+          }
+        ],
+        "root_pid": 17489,
+        "root_app": "dbl-gd7-blocker",
+        "root_reason": "ok"
+      },
+      "migration": {
+        "result": "completed",
+        "start_s": 3.06,
+        "end_s": 15.06,
+        "waited_s": 12.0
+      },
+      "killed_at_s": 15.05,
+      "migration_done_after_kill_s": 0.01,
+      "window": {
+        "same": {
+          "n": 2,
+          "p50_ms": 8002,
+          "max_ms": 8002,
+          "outcomes": {
+            "statement_timeout": 1,
+            "ok": 1
+          }
+        },
+        "other": {
+          "n": 23,
+          "p50_ms": 2,
+          "max_ms": 2,
+          "outcomes": {
+            "ok": 23
+          }
+        }
+      },
+      "after_blocker": {
+        "same": {
+          "n": 8,
+          "p50_ms": 2,
+          "max_ms": 8002,
+          "outcomes": {
+            "ok": 7,
+            "statement_timeout": 1
+          }
+        },
+        "other": {
+          "n": 30,
+          "p50_ms": 2,
+          "max_ms": 2,
+          "outcomes": {
+            "ok": 30
+          }
+        }
+      },
+      "before_blocker": {
+        "same": {
+          "n": 6,
+          "p50_ms": 2,
+          "max_ms": 3,
+          "outcomes": {
+            "ok": 6
+          }
+        },
+        "other": {
+          "n": 6,
+          "p50_ms": 2,
+          "max_ms": 3,
+          "outcomes": {
+            "ok": 6
+          }
+        }
+      }
+    },
+    "after": {
+      "label": "after",
+      "settings_seen_by_a_new_session": {
+        "lock_timeout": "3s",
+        "idle_in_transaction_session_timeout": "10s"
+      },
+      "blocker_started_s": 3.03,
+      "diagnosis": {
+        "activity": [
+          {
+            "pid": 17481,
+            "application_name": "dbl-gd7-setup",
+            "state": "idle",
+            "wait_event_type": "Client",
+            "wait_event": "ClientRead",
+            "xact_age_s": null,
+            "blocked_by": [],
+            "query": "ALTER ROLE \"dbl_app\" SET idle_in_transaction_ses"
+          },
+          {
+            "pid": 17495,
+            "application_name": "dbl-gd7-probe-same",
+            "state": "active",
+            "wait_event_type": "Lock",
+            "wait_event": "relation",
+            "xact_age_s": 1.5,
+            "blocked_by": [
+              17500
+            ],
+            "query": "SELECT count(*) FROM gd7_orders"
+          },
+          {
+            "pid": 17496,
+            "application_name": "dbl-gd7-probe-other",
+            "state": "idle",
+            "wait_event_type": "Client",
+            "wait_event": "ClientRead",
+            "xact_age_s": null,
+            "blocked_by": [],
+            "query": "SELECT count(*) FROM gd7_other"
+          },
+          {
+            "pid": 17499,
+            "application_name": "dbl-gd7-blocker",
+            "state": "idle in transaction",
+            "wait_event_type": "Client",
+            "wait_event": "ClientRead",
+            "xact_age_s": 2.0,
+            "blocked_by": [],
+            "query": "UPDATE gd7_orders SET note = 'held' WHERE id = 1"
+          },
+          {
+            "pid": 17500,
+            "application_name": "dbl-gd7-migration",
+            "state": "active",
+            "wait_event_type": "Lock",
+            "wait_event": "relation",
+            "xact_age_s": 2.0,
+            "blocked_by": [
+              17499
+            ],
+            "query": "ALTER TABLE gd7_orders ADD COLUMN gd7_new int"
+          }
+        ],
+        "locks": [
+          {
+            "pid": 17499,
+            "mode": "RowExclusiveLock",
+            "granted": true
+          },
+          {
+            "pid": 17495,
+            "mode": "AccessShareLock",
+            "granted": false
+          },
+          {
+            "pid": 17500,
+            "mode": "AccessExclusiveLock",
+            "granted": false
+          }
+        ],
+        "root_pid": 17499,
+        "root_app": "dbl-gd7-blocker",
+        "root_reason": "ok"
+      },
+      "blocker_after": "terminating connection due to idle-in-transaction timeout",
+      "migration": {
+        "result": "failed: canceling statement due to lock timeout",
+        "start_s": 3.05,
+        "end_s": 6.06,
+        "waited_s": 3.01
+      },
+      "killed_at_s": null,
+      "migration_done_after_kill_s": null,
+      "window": {
+        "same": {
+          "n": 1,
+          "p50_ms": 2509,
+          "max_ms": 2509,
+          "outcomes": {
+            "ok": 1
+          }
+        },
+        "other": {
+          "n": 6,
+          "p50_ms": 2,
+          "max_ms": 2,
+          "outcomes": {
+            "ok": 6
+          }
+        }
+      },
+      "after_blocker": {
+        "same": {
+          "n": 29,
+          "p50_ms": 2,
+          "max_ms": 2509,
+          "outcomes": {
+            "ok": 29
+          }
+        },
+        "other": {
+          "n": 34,
+          "p50_ms": 2,
+          "max_ms": 2,
+          "outcomes": {
+            "ok": 34
+          }
+        }
+      },
+      "before_blocker": {
+        "same": {
+          "n": 6,
+          "p50_ms": 2,
+          "max_ms": 3,
+          "outcomes": {
+            "ok": 6
+          }
+        },
+        "other": {
+          "n": 6,
+          "p50_ms": 2,
+          "max_ms": 3,
+          "outcomes": {
+            "ok": 6
+          }
+        }
+      }
+    }
+  },
+  "ledger": {
+    "acked_count": 464,
+    "lost_acked_count": 0,
+    "gap_count": 0,
+    "max_gap_seconds": 0.103
+  }
+}

@@ -1,0 +1,29 @@
+role defaults seen by a new session: {'lock_timeout': '0', 'idle_in_transaction_session_timeout': '0'}
+[before] a new session sees {'lock_timeout': '0', 'idle_in_transaction_session_timeout': '0'}
+[before] activity view 2 s after the migration started:
+     pid=17481 app=dbl-gd7-setup state=idle wait=Client/ClientRead xact_age_s=None blocked_by=[] query=INSERT INTO gd7_other SELECT g FROM generate_ser
+     pid=17483 app=dbl-gd7-probe-same state=active wait=Lock/relation xact_age_s=1.5 blocked_by=[17490] query=SELECT count(*) FROM gd7_orders
+     pid=17484 app=dbl-gd7-probe-other state=idle wait=Client/ClientRead xact_age_s=None blocked_by=[] query=SELECT count(*) FROM gd7_other
+     pid=17489 app=dbl-gd7-blocker state=idle in transaction wait=Client/ClientRead xact_age_s=2.0 blocked_by=[] query=UPDATE gd7_orders SET note = 'held' WHERE id = 1
+     pid=17490 app=dbl-gd7-migration state=active wait=Lock/relation xact_age_s=2.0 blocked_by=[17489] query=ALTER TABLE gd7_orders ADD COLUMN gd7_new int
+[before] locks on gd7_orders: pid 17489 RowExclusiveLock granted=True; pid 17483 AccessShareLock granted=False; pid 17490 AccessExclusiveLock granted=False
+[before] root blocker: 17489 (ok)
+[before] ended the root blocker 17489 at t=15.05 s
+[before] migration: {'result': 'completed', 'start_s': 3.06, 'end_s': 15.06, 'waited_s': 12.0}
+[before] probes of gd7_orders during the migration window: {'n': 2, 'p50_ms': 8002, 'max_ms': 8002, 'outcomes': {'statement_timeout': 1, 'ok': 1}}
+[before] probes of gd7_other during the migration window: {'n': 23, 'p50_ms': 2, 'max_ms': 2, 'outcomes': {'ok': 23}}
+[before] probes of gd7_orders from the blocker start to the end: {'n': 8, 'p50_ms': 2, 'max_ms': 8002, 'outcomes': {'ok': 7, 'statement_timeout': 1}}
+[fix] ALTER ROLE dbl_app SET lock_timeout = '3s' and idle_in_transaction_session_timeout = '10s' (they stay set: this is the fix)
+[after] a new session sees {'lock_timeout': '3s', 'idle_in_transaction_session_timeout': '10s'}
+[after] activity view 2 s after the migration started:
+     pid=17481 app=dbl-gd7-setup state=idle wait=Client/ClientRead xact_age_s=None blocked_by=[] query=ALTER ROLE "dbl_app" SET idle_in_transaction_ses
+     pid=17495 app=dbl-gd7-probe-same state=active wait=Lock/relation xact_age_s=1.5 blocked_by=[17500] query=SELECT count(*) FROM gd7_orders
+     pid=17496 app=dbl-gd7-probe-other state=idle wait=Client/ClientRead xact_age_s=None blocked_by=[] query=SELECT count(*) FROM gd7_other
+     pid=17499 app=dbl-gd7-blocker state=idle in transaction wait=Client/ClientRead xact_age_s=2.0 blocked_by=[] query=UPDATE gd7_orders SET note = 'held' WHERE id = 1
+     pid=17500 app=dbl-gd7-migration state=active wait=Lock/relation xact_age_s=2.0 blocked_by=[17499] query=ALTER TABLE gd7_orders ADD COLUMN gd7_new int
+[after] locks on gd7_orders: pid 17499 RowExclusiveLock granted=True; pid 17495 AccessShareLock granted=False; pid 17500 AccessExclusiveLock granted=False
+[after] root blocker: 17499 (ok)
+[after] migration: {'result': 'failed: canceling statement due to lock timeout', 'start_s': 3.05, 'end_s': 6.06, 'waited_s': 3.01}
+[after] probes of gd7_orders during the migration window: {'n': 1, 'p50_ms': 2509, 'max_ms': 2509, 'outcomes': {'ok': 1}}
+[after] probes of gd7_other during the migration window: {'n': 6, 'p50_ms': 2, 'max_ms': 2, 'outcomes': {'ok': 6}}
+[after] probes of gd7_orders from the blocker start to the end: {'n': 29, 'p50_ms': 2, 'max_ms': 2509, 'outcomes': {'ok': 29}}
