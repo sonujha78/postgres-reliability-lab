@@ -8,7 +8,7 @@ set -uo pipefail
 # shellcheck source=gd-lib.sh
 . "$(dirname "${BASH_SOURCE[0]}")/gd-lib.sh"
 cd "$DBL_ROOT" || exit 1
-RATIO="${DBL_GD5_RATIO:-0.40}"; MIN_FREE_GB="${DBL_MIN_FREE_GB:-14}"; FLOOR_GB=12; CAP=0.60; BATCH_ROWS=100000; MAX_SECS=1500
+RATIO="${DBL_GD5_RATIO:-0.40}"; MIN_FREE_GB="${DBL_MIN_FREE_GB:-14}"; FLOOR_GB=12; CAP=0.60; BATCH_ROWS=100000; MAX_SECS=1500; HOLD_SECS=480
 EV="$DBL_ROOT/evidence/gd5"
 JUNK=""; RULES_CHANGED=""
 # shellcheck disable=SC2329  # invoked indirectly, via trap
@@ -23,7 +23,7 @@ free_gb() { df -BG --output=avail / | tail -1 | tr -dc '0-9'; }
 fg="$(free_gb)"
 if [ "$fg" -lt "$MIN_FREE_GB" ]; then echo "REFUSING: only ${fg} GB free on the host disk, need ${MIN_FREE_GB} GB (a junk fill is replicated to three instances and archived, on a host disk shared with other projects)" >&2; exit 1; fi
 dbl_drill_preflight GD5 || exit 1
-"$DBL_ROOT/scripts/require-prediction.sh" GD5-addendum || exit 1
+"$DBL_ROOT/scripts/require-prediction.sh" GD5-addendum2 || exit 1
 mkdir -p "$EV"
 primary="$(kd -n "$DBL_NAMESPACE" get cluster "$DBL_PG_CLUSTER" -o jsonpath='{.status.currentPrimary}')"
 psql_p() { kd -n "$DBL_NAMESPACE" exec "$primary" -c postgres -- psql -U postgres -Atqc "$1"; }
@@ -65,12 +65,12 @@ sleep 45
 dbl_pg_env rw
 psql -qc 'drop table if exists dbl_junk' -c 'create table dbl_junk(id bigint, payload text)' || exit 1
 JUNK=1
-declare -A seen=(); order=""; rows=0; stop_reason=""; extra_until=""
+declare -A seen=(); order=""; rows=0; stop_reason=""; extra_until=""; filling=1; hold_until=""
 echo "elapsed_s,junk_rows,db_mb,wal_mb,prom_ratio,alerts,host_free_gb" > "$EV/samples.csv"
 t0="$(date +%s)"; fault_utc="$(dbl_now_utc)"; echo "FILL STARTED $fault_utc"
 while true; do
   el=$(( $(date +%s) - t0 ))
-  if [ -z "$extra_until" ]; then
+  if [ "$filling" = 1 ] && [ -z "$extra_until" ]; then
     if ( dbl_pg_env rw; psql -qc "insert into dbl_junk select g, repeat(md5(random()::text),12) from generate_series(1,$BATCH_ROWS) g" ); then rows=$((rows + BATCH_ROWS)); fi
   fi
   smp="$(psql_p "$SIZE_SQL" 2>/dev/null)"; IFS='|' read -r dbm wmb <<<"$smp"
@@ -80,12 +80,15 @@ while true; do
   echo "$el,$rows,${dbm:-?},${wmb:-?},${pr:-?},$al,$hf" >> "$EV/samples.csv"
   echo "  t=${el}s junk_rows=$rows db=${dbm:-?}MB wal=${wmb:-?}MB prom_ratio=${pr:-?} alerts: ${al:-none} | host free ${hf} GB"
   for n in $al; do if [ -z "${seen[$n]:-}" ]; then seen[$n]=$el; order="$order $n"; echo "ALERT $n visible after ${el} s"; fi; done
-  if [ -n "${seen[DblPostgresDiskUsageHigh]:-}" ] && [ -z "$extra_until" ]; then extra_until=$(( el + 60 )); stop_reason="alert fired"; fi
+  if [ -n "${seen[DblPostgresDiskUsageHigh]:-}" ] && [ -z "$extra_until" ]; then extra_until=$(( el + 60 )); stop_reason="alert fired"; filling=0; fi
   if [ -n "$extra_until" ] && [ "$el" -ge "$extra_until" ]; then break; fi
-  if [ -z "$extra_until" ]; then
-    if awk -v r="${pr:-0}" -v c="$CAP" 'BEGIN{exit !(r+0 >= c+0)}'; then stop_reason="ratio cap ${CAP}"; break; fi
-    if [ "$hf" -lt "$FLOOR_GB" ]; then stop_reason="host disk floor ${FLOOR_GB} GB"; break; fi
-    if [ "$el" -ge "$MAX_SECS" ]; then stop_reason="time limit"; break; fi
+  if [ "$filling" = 1 ] && [ -z "$extra_until" ]; then
+    if awk -v r="${pr:-0}" -v c="$CAP" 'BEGIN{exit !(r+0 >= c+0)}'; then stop_reason="ratio cap ${CAP}"; filling=0; fi
+    if [ "$filling" = 1 ] && [ "$hf" -lt "$FLOOR_GB" ]; then stop_reason="host disk floor ${FLOOR_GB} GB"; filling=0; fi
+    if [ "$filling" = 1 ] && [ "$el" -ge "$MAX_SECS" ]; then stop_reason="time limit"; filling=0; fi
+    if [ "$filling" = 0 ]; then hold_until=$(( el + HOLD_SECS )); echo "FILL PAUSED (${stop_reason}); no more junk, watching for up to ${HOLD_SECS} s"; fi
+  elif [ -z "$extra_until" ] && [ -n "$hold_until" ] && [ "$el" -ge "$hold_until" ]; then
+    stop_reason="${stop_reason}; the hold of ${HOLD_SECS} s ended without the alert"; break
   fi
   sleep 10
 done
@@ -124,16 +127,17 @@ free -m > "$EV/free-after.txt"; echo "host free now: $(free_gb) GB (lowest durin
 
 lost="$(jq -r '.lost_acked_count' "$EV/ledger-compare.json")"; mg="$(jq -r '.max_gap_seconds' "$EV/ledger-compare.json")"
 first="${order# }"; first="${first%% *}"; used=$(( hf0 - hf_min ))
-echo "---- SCORECARD vs scenarios/GD5.md and scenarios/GD5-addendum.md (both written before the fault) ----"
+echo "---- SCORECARD vs scenarios/GD5.md and scenarios/GD5-addendum2.md (written before the fault; run 2 uses what run 1 showed) ----"
 echo "online volume expansion is not possible: storage class allowVolumeExpansion='${exp:-unset}', patch rc=$prc, claim still $req_after: $([ "$prc" -ne 0 ] && [ "$req_after" = "2Gi" ] && grep -qiE 'resiz|expan' <<<"$pout" && echo HIT || echo MISS)"
-echo "kubelet disk metric missing so a proxy is used: HIT (F20, F61)"
-echo "starting proxy ratio 0.12 to 0.20, got ${r0:-?}: $(gd_hit "${r0:-0}" 0.12 0.20)"
-echo "DiskUsageHigh visible 360 to 660 s after the fill starts, got ${fire_el:-never}: $([ -n "$fire_el" ] && gd_hit "$fire_el" 360 660 || echo MISS)"
+kv="$("$GD_PY" "$DBL_ROOT/scripts/promq.py" 'count(kubelet_volume_stats_used_bytes{namespace="dbl-data"}) or vector(0)' --max 1 2>/dev/null | awk '/ = /{print $NF}' | tail -1)"
+echo "kubelet volume stats for the lab volumes, series count ${kv:-?} (0 means a proxy is needed): $([ "${kv:-x}" = "0" ] && echo HIT || echo MISS)"
+echo "starting proxy ratio 0.30 to 0.38, got ${r0:-?}: $(gd_hit "${r0:-0}" 0.30 0.38)"
+echo "DiskUsageHigh visible 180 to 330 s after the fill starts, got ${fire_el:-never}: $([ -n "$fire_el" ] && gd_hit "$fire_el" 180 330 || echo MISS)"
 echo "it is the first alert to fire, first was '${first:-none}': $([ "$first" = "DblPostgresDiskUsageHigh" ] && echo HIT || echo MISS)"
 echo "WAL archiving alert as a side effect (no prediction either way): $([ -n "${seen[DblPostgresWalArchivingFailing]:-}" ] && echo "YES, visible after ${seen[DblPostgresWalArchivingFailing]} s" || echo no)"
 echo "ledger 0 lost and no gap above 3 s, got lost=$lost max_gap=${mg}: $([ "$lost" = 0 ] && awk -v g="$mg" 'BEGIN{exit !(g+0 <= 3)}' && echo HIT || echo MISS)"
 echo "ratio under ${RATIO} within 180 s of the drop, got ${below:-never}: $([ -n "$below" ] && gd_hit "$below" 0 180 || echo MISS)"
-echo "alert gone within 420 s of the drop, got ${gone_s}: $(gd_hit "$gone_s" 0 420)"
+echo "alert gone within 420 s of the drop, got ${gone_s}: $([ -n "$fire_el" ] && gd_hit "$gone_s" 0 420 || echo "not applicable, the alert never fired")"
 echo "host disk use under 5 GB, got ${used} GB: $(gd_hit "$used" 0 5)"
 echo "what Postgres does when a volume is really full: NOT TESTED (documented limit)"
 valid=0; if [ "$sg" -eq 0 ] && [ -n "$fire_el" ] && [ "$gg" -eq 0 ] && [ "$lc" -le 1 ] && [ -n "$below" ] && [ "$thr" = "backup_age_s=93600,disk_ratio=0.85" ]; then valid=1; fi
