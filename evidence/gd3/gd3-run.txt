@@ -1,0 +1,41 @@
+OK: GD3 prediction committed 9eadfbe at 2026-12-02T05:26:47Z
+GATE PASS: primary=dblcluster-1 ready=3/3 streaming=2
+completed base backups: 3
+               total        used        free      shared  buff/cache   available
+Mem:           15199        7490         933         956        8068        7708
+Swap:           4095           0        4095
+NOTICE:  table "orders" does not exist, skipping
+ledger 'gd3' started, pid 26302, out /home/sonu/postgres-reliability-lab/.dbl-state/ledger-gd3
+orders rows before the drop: 198
+FAULT (UTC, database clock): DROP TABLE orders ran between 2026-12-05T04:35:57.847389Z and 2026-12-05T04:35:57.854036Z
+recovery target (drop minus 1 s): 2026-12-05T04:35:56.847389Z
+the replicas show the table as gone 0.2 s after the drop (replication copied the mistake)
+stopped: acked=199 errors=53 next_seq=253
+orders missing on the primary: t
+WAL containing the drop is archived: 1
+RECOVERY STARTED 2026-12-05T04:36:09Z
+cluster.postgresql.cnpg.io/dblgd3 created
+04:36:11Z phase='Setting up primary' ready=''
+04:36:43Z phase='Setting up primary' ready=''
+04:37:16Z phase='Setting up primary' ready=''
+04:37:48Z phase='Cluster in healthy state' ready='1'
+RECOVERY TIME: 99 s from apply to a healthy cluster
+first successful query 101 s after the recovery started
+recovered cluster: recovery=false server=18.7 (Debian 18.7-1.pgdg13+5)
+recovered orders: 189 rows, md5 792beb6927218d051e81985637a3f4cb
+{"verified": true, "tamper_run": false, "restored_rows": 189, "lost_acknowledged": 0, "unexpected_rows": 0, "holes": 0, "rows_with_wrong_values": 0, "rows_with_ts_after_target": 0, "md5_match": true, "acked_in_last_second_before_drop_excluded_by_the_target": 10}
+--- negative proof: a fabricated acknowledgement before the target must make the verification FAIL ---
+{"verified": false, "tamper_run": true, "restored_rows": 189, "lost_acknowledged": 1, "unexpected_rows": 0, "holes": 0, "rows_with_wrong_values": 0, "rows_with_ts_after_target": 0, "md5_match": true, "acked_in_last_second_before_drop_excluded_by_the_target": 10}
+verify exit: 0 (0 = verified) | tampered exit: 1 (must be 1)
+data brought back into the live cluster in 2 s: restored='189 792beb6927218d051e81985637a3f4cb' live='189 792beb6927218d051e81985637a3f4cb'
+cluster.postgresql.cnpg.io "dblgd3" deleted from dbl-data namespace
+cleanup: 0 object(s) of dblgd3 left after 11 s
+HOST STAYED AWAKE (suspended counter moved -0.0 s)
+GATE PASS: primary=dblcluster-1 ready=3/3 streaming=2
+---- SCORECARD vs scenarios/GD3.md (written before the fault) ----
+replicas copied the drop within seconds (<= 10 s), got 0.2: HIT
+recovered into a NEW cluster; the live cluster's pods were not touched: HIT
+recovery duration 2 to 5 min predicted, got 99 s: MISS; target 10 min or less: HIT
+row count and checksum match the ledger up to the target: HIT (189 rows, md5 match)
+no time zone mismatch and no early stop: HIT
+GD3 RESULT: VALID RUN, verification PASSED
