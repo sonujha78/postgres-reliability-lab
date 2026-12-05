@@ -1,0 +1,35 @@
+[
+  {
+    "annotations": {
+      "runbook": "docs/runbooks/GD4.md",
+      "summary": "WAL archiving is failing or WAL is waiting to be archived on dblcluster-1"
+    },
+    "endsAt": "2026-12-05T04:52:59.000Z",
+    "fingerprint": "e56ed55bd6b0244c",
+    "receivers": [
+      {
+        "name": "dbl-page"
+      }
+    ],
+    "startsAt": "2026-12-05T04:48:59.000Z",
+    "status": {
+      "inhibitedBy": [],
+      "mutedBy": [],
+      "silencedBy": [],
+      "state": "active"
+    },
+    "updatedAt": "2026-12-05T04:48:59.009Z",
+    "generatorURL": "http://dbl-monitoring-kube-promet-prometheus.dbl-monitoring:9090/graph?g0.expr=increase%28cnpg_pg_stat_archiver_failed_count%7Bnamespace%3D%22dbl-data%22%7D%5B5m%5D%29+%3E+0+or+cnpg_collector_pg_wal_archive_status%7Bnamespace%3D%22dbl-data%22%2Cvalue%3D%22ready%22%7D+%3E+2&g0.tab=1",
+    "labels": {
+      "alertname": "DblPostgresWalArchivingFailing",
+      "container": "postgres",
+      "endpoint": "metrics",
+      "instance": "10.244.1.9:9187",
+      "job": "dbl-data/dbl-cnpg",
+      "namespace": "dbl-data",
+      "pod": "dblcluster-1",
+      "prometheus": "dbl-monitoring/dbl-monitoring-kube-promet-prometheus",
+      "severity": "page"
+    }
+  }
+]

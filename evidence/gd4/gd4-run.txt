@@ -1,0 +1,50 @@
+OK: GD4 prediction committed 9eadfbe at 2026-12-02T05:26:47Z
+GATE PASS: primary=dblcluster-1 ready=3/3 streaming=2
+pgbench: pgbench (PostgreSQL) 18.6 (Ubuntu 18.6-0ubuntu0.26.04.1)
+sampling query works: ready|wal_MB|failed = 0|608|1
+host free 20 GB; Mem:           15199        7508         757         925        8195        7691
+ledger 'gd4' started, pid 38419, out /home/sonu/postgres-reliability-lab/.dbl-state/ledger-gd4
+load: ledger + pgbench at 300 tps; baseline for 60 s
+baseline ready|wal_MB|failed = 0|608|1 (bucket WAL objects: 38)
+FAULT 2026-12-05T04:44:48Z: object store scaled to 0 for 900 s
+deployment.apps/dbl-objstore scaled
+  t=0s ready=0 wal=608MB failed=1 alerts: none | host free 21 GB
+  t=70s ready=0 wal=608MB failed=1 alerts: none | host free 21 GB
+  t=122s ready=1 wal=624MB failed=1 alerts: none | host free 21 GB
+  t=193s ready=3 wal=656MB failed=4 alerts: none | host free 21 GB
+  t=245s ready=3 wal=656MB failed=6 alerts: none | host free 21 GB
+ALERT DblPostgresWalArchivingFailing visible after 262 s
+  t=369s ready=4 wal=672MB failed=9 alerts: DblPostgresWalArchivingFailing  | host free 20 GB
+  t=421s ready=4 wal=640MB failed=10 alerts: DblPostgresWalArchivingFailing  | host free 21 GB
+  t=491s ready=7 wal=640MB failed=12 alerts: DblPostgresWalArchivingFailing  | host free 20 GB
+  t=544s ready=7 wal=640MB failed=14 alerts: DblPostgresWalArchivingFailing  | host free 20 GB
+  t=614s ready=8 wal=640MB failed=16 alerts: DblPostgresWalArchivingFailing  | host free 20 GB
+  t=667s ready=8 wal=640MB failed=18 alerts: DblPostgresWalArchivingFailing  | host free 20 GB
+  t=789s ready=11 wal=640MB failed=22 alerts: DblPostgresWalArchivingFailing  | host free 21 GB
+  t=842s ready=11 wal=640MB failed=24 alerts: DblPostgresWalArchivingFailing  | host free 21 GB
+RESTORE 2026-12-05T04:59:59Z: object store back after 911 s
+deployment.apps/dbl-objstore scaled
+Waiting for deployment "dbl-objstore" rollout to finish: 0 of 1 updated replicas are available...
+deployment "dbl-objstore" successfully rolled out
+archive caught up by itself: 1, 143 s after the store was started again
+REACHED DblPostgresWalArchivingFailing gone
+alert gone: exit 0, 331 s after the restore
+stopped: acked=13191 errors=0 next_seq=13192
+acked=13191 table_rows=13191 LOST_ACKED=0 gaps>1.0s=0 max_gap=0.176s errors={}
+HOST STAYED AWAKE (suspended counter moved -0.0 s)
+WAL objects in the bucket: before 38, after 57 (+19); unarchived peak was 12
+bucket check with the real expectation: exit 0 (0 = every unarchived segment reached the bucket); with an impossible expectation: exit 1 (must be 1)
+Working WAL archiving:          OK
+WALs waiting to be archived:    0
+Last Archived WAL:              00000003000000000000003C   @   2026-12-05T05:05:57.456959Z
+Last Failed WAL:                00000003000000000000002C   @   2026-12-05T05:00:01.515539Z
+host free after: 21 GB
+GATE PASS: primary=dblcluster-1 ready=3/3 streaming=2
+---- SCORECARD vs scenarios/GD4.md (written before the fault) ----
+database keeps serving, no write errors: lost=0, gaps over 1 s=0, error kinds=0: HIT
+unarchived WAL piles up on the primary: ready went 0 -> 12 (peak 12): HIT
+'a few segments per minute' read as 2 to 10, got 0.79/min at 300 tps (the throttle was my choice for safety): MISS
+WAL archiving alert within 5 min (300 s): 262 s: HIT
+pg_wal grows 2.1 MB/min; a 2 Gi claim would be full in about 670 min if it were enforced
+archive catches up by itself, 'a few minutes' read as at most 5 min: 143 s: HIT
+GD4 RESULT: VALID RUN

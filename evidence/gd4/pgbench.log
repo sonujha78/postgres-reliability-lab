@@ -1,0 +1,590 @@
+--- run start 04:43:46
+number of failed transactions: 0 (0.000%)
+latency average = 603.750 ms
+tps = 249.730228 (without initial connection time)
+--- run end 04:43:57
+--- run start 04:43:58
+number of failed transactions: 0 (0.000%)
+latency average = 943.874 ms
+tps = 238.915275 (without initial connection time)
+--- run end 04:44:08
+--- run start 04:44:09
+number of failed transactions: 0 (0.000%)
+latency average = 846.712 ms
+tps = 251.935733 (without initial connection time)
+--- run end 04:44:19
+--- run start 04:44:20
+number of failed transactions: 0 (0.000%)
+latency average = 1034.502 ms
+tps = 250.934210 (without initial connection time)
+--- run end 04:44:30
+--- run start 04:44:31
+number of failed transactions: 0 (0.000%)
+latency average = 889.605 ms
+tps = 247.433232 (without initial connection time)
+--- run end 04:44:41
+--- run start 04:44:42
+number of failed transactions: 0 (0.000%)
+latency average = 760.311 ms
+tps = 247.399211 (without initial connection time)
+--- run end 04:44:53
+--- run start 04:44:54
+number of failed transactions: 0 (0.000%)
+latency average = 648.971 ms
+tps = 248.298173 (without initial connection time)
+--- run end 04:45:04
+--- run start 04:45:05
+number of failed transactions: 0 (0.000%)
+latency average = 734.226 ms
+tps = 256.543819 (without initial connection time)
+--- run end 04:45:15
+--- run start 04:45:16
+number of failed transactions: 0 (0.000%)
+latency average = 646.485 ms
+tps = 252.061003 (without initial connection time)
+--- run end 04:45:26
+--- run start 04:45:27
+number of failed transactions: 0 (0.000%)
+latency average = 566.506 ms
+tps = 258.941683 (without initial connection time)
+--- run end 04:45:37
+--- run start 04:45:38
+number of failed transactions: 0 (0.000%)
+latency average = 880.619 ms
+tps = 257.406076 (without initial connection time)
+--- run end 04:45:48
+--- run start 04:45:49
+number of failed transactions: 0 (0.000%)
+latency average = 699.704 ms
+tps = 258.826116 (without initial connection time)
+--- run end 04:46:00
+--- run start 04:46:01
+number of failed transactions: 0 (0.000%)
+latency average = 1115.028 ms
+tps = 245.855620 (without initial connection time)
+--- run end 04:46:11
+--- run start 04:46:12
+number of failed transactions: 0 (0.000%)
+latency average = 739.835 ms
+tps = 247.289154 (without initial connection time)
+--- run end 04:46:22
+--- run start 04:46:23
+number of failed transactions: 0 (0.000%)
+latency average = 590.778 ms
+tps = 258.080719 (without initial connection time)
+--- run end 04:46:33
+--- run start 04:46:34
+number of failed transactions: 0 (0.000%)
+latency average = 383.890 ms
+tps = 264.906796 (without initial connection time)
+--- run end 04:46:44
+--- run start 04:46:45
+number of failed transactions: 0 (0.000%)
+latency average = 679.384 ms
+tps = 250.348894 (without initial connection time)
+--- run end 04:46:55
+--- run start 04:46:56
+number of failed transactions: 0 (0.000%)
+latency average = 1004.848 ms
+tps = 213.268776 (without initial connection time)
+--- run end 04:47:07
+--- run start 04:47:08
+number of failed transactions: 0 (0.000%)
+latency average = 931.302 ms
+tps = 245.861834 (without initial connection time)
+--- run end 04:47:18
+--- run start 04:47:19
+number of failed transactions: 0 (0.000%)
+latency average = 828.626 ms
+tps = 246.566571 (without initial connection time)
+--- run end 04:47:29
+--- run start 04:47:30
+number of failed transactions: 0 (0.000%)
+latency average = 1108.160 ms
+tps = 239.767756 (without initial connection time)
+--- run end 04:47:40
+--- run start 04:47:41
+number of failed transactions: 0 (0.000%)
+latency average = 1029.453 ms
+tps = 248.074498 (without initial connection time)
+--- run end 04:47:51
+--- run start 04:47:52
+number of failed transactions: 0 (0.000%)
+latency average = 959.188 ms
+tps = 232.570780 (without initial connection time)
+--- run end 04:48:02
+--- run start 04:48:03
+number of failed transactions: 0 (0.000%)
+latency average = 790.888 ms
+tps = 251.153913 (without initial connection time)
+--- run end 04:48:14
+--- run start 04:48:15
+number of failed transactions: 0 (0.000%)
+latency average = 915.896 ms
+tps = 235.465051 (without initial connection time)
+--- run end 04:48:25
+--- run start 04:48:26
+number of failed transactions: 0 (0.000%)
+latency average = 1025.844 ms
+tps = 228.117285 (without initial connection time)
+--- run end 04:48:36
+--- run start 04:48:37
+number of failed transactions: 0 (0.000%)
+latency average = 1041.042 ms
+tps = 241.070280 (without initial connection time)
+--- run end 04:48:47
+--- run start 04:48:48
+number of failed transactions: 0 (0.000%)
+latency average = 872.556 ms
+tps = 237.686369 (without initial connection time)
+--- run end 04:48:58
+--- run start 04:48:59
+number of failed transactions: 0 (0.000%)
+latency average = 968.080 ms
+tps = 242.338403 (without initial connection time)
+--- run end 04:49:10
+--- run start 04:49:11
+number of failed transactions: 0 (0.000%)
+latency average = 998.196 ms
+tps = 238.404546 (without initial connection time)
+--- run end 04:49:21
+--- run start 04:49:22
+number of failed transactions: 0 (0.000%)
+latency average = 773.328 ms
+tps = 244.628768 (without initial connection time)
+--- run end 04:49:32
+--- run start 04:49:33
+number of failed transactions: 0 (0.000%)
+latency average = 754.375 ms
+tps = 252.149147 (without initial connection time)
+--- run end 04:49:43
+--- run start 04:49:44
+number of failed transactions: 0 (0.000%)
+latency average = 748.478 ms
+tps = 240.766586 (without initial connection time)
+--- run end 04:49:54
+--- run start 04:49:55
+number of failed transactions: 0 (0.000%)
+latency average = 843.528 ms
+tps = 244.574325 (without initial connection time)
+--- run end 04:50:05
+--- run start 04:50:06
+number of failed transactions: 0 (0.000%)
+latency average = 581.395 ms
+tps = 258.172695 (without initial connection time)
+--- run end 04:50:17
+--- run start 04:50:18
+number of failed transactions: 0 (0.000%)
+latency average = 1151.133 ms
+tps = 236.809362 (without initial connection time)
+--- run end 04:50:28
+--- run start 04:50:29
+number of failed transactions: 0 (0.000%)
+latency average = 1209.711 ms
+tps = 228.350534 (without initial connection time)
+--- run end 04:50:39
+--- run start 04:50:40
+number of failed transactions: 0 (0.000%)
+latency average = 1238.733 ms
+tps = 234.513850 (without initial connection time)
+--- run end 04:50:50
+--- run start 04:50:51
+number of failed transactions: 0 (0.000%)
+latency average = 878.782 ms
+tps = 244.113688 (without initial connection time)
+--- run end 04:51:01
+--- run start 04:51:02
+number of failed transactions: 0 (0.000%)
+latency average = 929.099 ms
+tps = 248.429751 (without initial connection time)
+--- run end 04:51:13
+--- run start 04:51:14
+number of failed transactions: 0 (0.000%)
+latency average = 935.510 ms
+tps = 242.551830 (without initial connection time)
+--- run end 04:51:24
+--- run start 04:51:25
+number of failed transactions: 0 (0.000%)
+latency average = 772.203 ms
+tps = 235.603575 (without initial connection time)
+--- run end 04:51:35
+--- run start 04:51:36
+number of failed transactions: 0 (0.000%)
+latency average = 812.971 ms
+tps = 255.376736 (without initial connection time)
+--- run end 04:51:46
+--- run start 04:51:47
+number of failed transactions: 0 (0.000%)
+latency average = 865.318 ms
+tps = 247.123875 (without initial connection time)
+--- run end 04:51:57
+--- run start 04:51:58
+number of failed transactions: 0 (0.000%)
+latency average = 787.121 ms
+tps = 246.625978 (without initial connection time)
+--- run end 04:52:08
+--- run start 04:52:09
+number of failed transactions: 0 (0.000%)
+latency average = 757.165 ms
+tps = 256.978807 (without initial connection time)
+--- run end 04:52:19
+--- run start 04:52:20
+number of failed transactions: 0 (0.000%)
+latency average = 1271.164 ms
+tps = 232.430379 (without initial connection time)
+--- run end 04:52:31
+--- run start 04:52:32
+number of failed transactions: 0 (0.000%)
+latency average = 1240.553 ms
+tps = 237.901201 (without initial connection time)
+--- run end 04:52:42
+--- run start 04:52:43
+number of failed transactions: 0 (0.000%)
+latency average = 536.509 ms
+tps = 244.774176 (without initial connection time)
+--- run end 04:52:53
+--- run start 04:52:54
+number of failed transactions: 0 (0.000%)
+latency average = 979.711 ms
+tps = 235.491818 (without initial connection time)
+--- run end 04:53:04
+--- run start 04:53:05
+number of failed transactions: 0 (0.000%)
+latency average = 729.303 ms
+tps = 250.090608 (without initial connection time)
+--- run end 04:53:15
+--- run start 04:53:16
+number of failed transactions: 0 (0.000%)
+latency average = 1196.919 ms
+tps = 230.546033 (without initial connection time)
+--- run end 04:53:26
+--- run start 04:53:27
+number of failed transactions: 0 (0.000%)
+latency average = 1228.506 ms
+tps = 220.952757 (without initial connection time)
+--- run end 04:53:38
+--- run start 04:53:39
+number of failed transactions: 0 (0.000%)
+latency average = 729.652 ms
+tps = 244.827418 (without initial connection time)
+--- run end 04:53:49
+--- run start 04:53:50
+number of failed transactions: 0 (0.000%)
+latency average = 908.272 ms
+tps = 249.046540 (without initial connection time)
+--- run end 04:54:00
+--- run start 04:54:01
+number of failed transactions: 0 (0.000%)
+latency average = 779.271 ms
+tps = 240.350114 (without initial connection time)
+--- run end 04:54:11
+--- run start 04:54:12
+number of failed transactions: 0 (0.000%)
+latency average = 1032.404 ms
+tps = 233.836034 (without initial connection time)
+--- run end 04:54:22
+--- run start 04:54:23
+number of failed transactions: 0 (0.000%)
+latency average = 875.917 ms
+tps = 231.369853 (without initial connection time)
+--- run end 04:54:33
+--- run start 04:54:34
+number of failed transactions: 0 (0.000%)
+latency average = 697.913 ms
+tps = 257.800102 (without initial connection time)
+--- run end 04:54:45
+--- run start 04:54:46
+number of failed transactions: 0 (0.000%)
+latency average = 845.258 ms
+tps = 258.853546 (without initial connection time)
+--- run end 04:54:56
+--- run start 04:54:57
+number of failed transactions: 0 (0.000%)
+latency average = 718.180 ms
+tps = 250.860013 (without initial connection time)
+--- run end 04:55:07
+--- run start 04:55:08
+number of failed transactions: 0 (0.000%)
+latency average = 659.880 ms
+tps = 261.637833 (without initial connection time)
+--- run end 04:55:18
+--- run start 04:55:19
+number of failed transactions: 0 (0.000%)
+latency average = 869.063 ms
+tps = 252.299610 (without initial connection time)
+--- run end 04:55:29
+--- run start 04:55:30
+number of failed transactions: 0 (0.000%)
+latency average = 1275.989 ms
+tps = 236.197213 (without initial connection time)
+--- run end 04:55:40
+--- run start 04:55:41
+number of failed transactions: 0 (0.000%)
+latency average = 519.068 ms
+tps = 262.090855 (without initial connection time)
+--- run end 04:55:52
+--- run start 04:55:53
+number of failed transactions: 0 (0.000%)
+latency average = 845.399 ms
+tps = 250.467216 (without initial connection time)
+--- run end 04:56:03
+--- run start 04:56:04
+number of failed transactions: 0 (0.000%)
+latency average = 692.640 ms
+tps = 258.681066 (without initial connection time)
+--- run end 04:56:14
+--- run start 04:56:15
+number of failed transactions: 0 (0.000%)
+latency average = 595.924 ms
+tps = 250.906462 (without initial connection time)
+--- run end 04:56:25
+--- run start 04:56:26
+number of failed transactions: 0 (0.000%)
+latency average = 1018.216 ms
+tps = 225.984415 (without initial connection time)
+--- run end 04:56:36
+--- run start 04:56:37
+number of failed transactions: 0 (0.000%)
+latency average = 620.000 ms
+tps = 261.696101 (without initial connection time)
+--- run end 04:56:48
+--- run start 04:56:49
+number of failed transactions: 0 (0.000%)
+latency average = 684.095 ms
+tps = 252.774921 (without initial connection time)
+--- run end 04:56:59
+--- run start 04:57:00
+number of failed transactions: 0 (0.000%)
+latency average = 832.456 ms
+tps = 244.370102 (without initial connection time)
+--- run end 04:57:10
+--- run start 04:57:11
+number of failed transactions: 0 (0.000%)
+latency average = 904.876 ms
+tps = 250.430840 (without initial connection time)
+--- run end 04:57:21
+--- run start 04:57:22
+number of failed transactions: 0 (0.000%)
+latency average = 733.063 ms
+tps = 250.506417 (without initial connection time)
+--- run end 04:57:32
+--- run start 04:57:33
+number of failed transactions: 0 (0.000%)
+latency average = 832.714 ms
+tps = 247.394318 (without initial connection time)
+--- run end 04:57:43
+--- run start 04:57:44
+number of failed transactions: 0 (0.000%)
+latency average = 438.137 ms
+tps = 260.112226 (without initial connection time)
+--- run end 04:57:55
+--- run start 04:57:56
+number of failed transactions: 0 (0.000%)
+latency average = 995.497 ms
+tps = 249.765228 (without initial connection time)
+--- run end 04:58:06
+--- run start 04:58:07
+number of failed transactions: 0 (0.000%)
+latency average = 675.102 ms
+tps = 248.308424 (without initial connection time)
+--- run end 04:58:17
+--- run start 04:58:18
+number of failed transactions: 0 (0.000%)
+latency average = 921.388 ms
+tps = 247.373797 (without initial connection time)
+--- run end 04:58:28
+--- run start 04:58:29
+number of failed transactions: 0 (0.000%)
+latency average = 1151.789 ms
+tps = 235.275657 (without initial connection time)
+--- run end 04:58:39
+--- run start 04:58:40
+number of failed transactions: 0 (0.000%)
+latency average = 892.519 ms
+tps = 258.984233 (without initial connection time)
+--- run end 04:58:50
+--- run start 04:58:51
+number of failed transactions: 0 (0.000%)
+latency average = 512.483 ms
+tps = 260.333289 (without initial connection time)
+--- run end 04:59:02
+--- run start 04:59:03
+number of failed transactions: 0 (0.000%)
+latency average = 701.651 ms
+tps = 247.289136 (without initial connection time)
+--- run end 04:59:13
+--- run start 04:59:14
+number of failed transactions: 0 (0.000%)
+latency average = 552.453 ms
+tps = 262.117217 (without initial connection time)
+--- run end 04:59:24
+--- run start 04:59:25
+number of failed transactions: 0 (0.000%)
+latency average = 642.932 ms
+tps = 243.070615 (without initial connection time)
+--- run end 04:59:35
+--- run start 04:59:36
+number of failed transactions: 0 (0.000%)
+latency average = 636.553 ms
+tps = 254.888033 (without initial connection time)
+--- run end 04:59:46
+--- run start 04:59:47
+number of failed transactions: 0 (0.000%)
+latency average = 759.927 ms
+tps = 258.787647 (without initial connection time)
+--- run end 04:59:57
+--- run start 04:59:58
+number of failed transactions: 0 (0.000%)
+latency average = 906.194 ms
+tps = 239.928699 (without initial connection time)
+--- run end 05:00:09
+--- run start 05:00:10
+number of failed transactions: 0 (0.000%)
+latency average = 738.494 ms
+tps = 246.049418 (without initial connection time)
+--- run end 05:00:20
+--- run start 05:00:21
+number of failed transactions: 0 (0.000%)
+latency average = 1210.478 ms
+tps = 242.941719 (without initial connection time)
+--- run end 05:00:31
+--- run start 05:00:32
+number of failed transactions: 0 (0.000%)
+latency average = 1083.204 ms
+tps = 232.040599 (without initial connection time)
+--- run end 05:00:42
+--- run start 05:00:43
+number of failed transactions: 0 (0.000%)
+latency average = 648.547 ms
+tps = 256.488064 (without initial connection time)
+--- run end 05:00:53
+--- run start 05:00:54
+number of failed transactions: 0 (0.000%)
+latency average = 866.133 ms
+tps = 243.165370 (without initial connection time)
+--- run end 05:01:04
+--- run start 05:01:05
+number of failed transactions: 0 (0.000%)
+latency average = 509.392 ms
+tps = 245.006368 (without initial connection time)
+--- run end 05:01:16
+--- run start 05:01:17
+number of failed transactions: 0 (0.000%)
+latency average = 812.714 ms
+tps = 251.408467 (without initial connection time)
+--- run end 05:01:27
+--- run start 05:01:28
+number of failed transactions: 0 (0.000%)
+latency average = 1055.409 ms
+tps = 227.674494 (without initial connection time)
+--- run end 05:01:38
+--- run start 05:01:39
+number of failed transactions: 0 (0.000%)
+latency average = 612.265 ms
+tps = 251.286996 (without initial connection time)
+--- run end 05:01:49
+--- run start 05:01:50
+number of failed transactions: 0 (0.000%)
+latency average = 923.446 ms
+tps = 242.532285 (without initial connection time)
+--- run end 05:02:00
+--- run start 05:02:01
+number of failed transactions: 0 (0.000%)
+latency average = 824.071 ms
+tps = 241.848103 (without initial connection time)
+--- run end 05:02:12
+--- run start 05:02:13
+number of failed transactions: 0 (0.000%)
+latency average = 656.167 ms
+tps = 241.068078 (without initial connection time)
+--- run end 05:02:23
+--- run start 05:02:24
+number of failed transactions: 0 (0.000%)
+latency average = 657.847 ms
+tps = 243.941032 (without initial connection time)
+--- run end 05:02:34
+--- run start 05:02:35
+number of failed transactions: 0 (0.000%)
+latency average = 815.498 ms
+tps = 250.125515 (without initial connection time)
+--- run end 05:02:45
+--- run start 05:02:46
+number of failed transactions: 0 (0.000%)
+latency average = 670.116 ms
+tps = 257.929919 (without initial connection time)
+--- run end 05:02:56
+--- run start 05:02:57
+number of failed transactions: 0 (0.000%)
+latency average = 736.192 ms
+tps = 256.228803 (without initial connection time)
+--- run end 05:03:07
+--- run start 05:03:08
+number of failed transactions: 0 (0.000%)
+latency average = 665.440 ms
+tps = 259.724616 (without initial connection time)
+--- run end 05:03:19
+--- run start 05:03:20
+number of failed transactions: 0 (0.000%)
+latency average = 555.330 ms
+tps = 260.188332 (without initial connection time)
+--- run end 05:03:30
+--- run start 05:03:31
+number of failed transactions: 0 (0.000%)
+latency average = 1053.176 ms
+tps = 249.065056 (without initial connection time)
+--- run end 05:03:41
+--- run start 05:03:42
+number of failed transactions: 0 (0.000%)
+latency average = 604.914 ms
+tps = 254.958585 (without initial connection time)
+--- run end 05:03:52
+--- run start 05:03:53
+number of failed transactions: 0 (0.000%)
+latency average = 855.703 ms
+tps = 256.392294 (without initial connection time)
+--- run end 05:04:03
+--- run start 05:04:04
+number of failed transactions: 0 (0.000%)
+latency average = 617.918 ms
+tps = 257.730539 (without initial connection time)
+--- run end 05:04:14
+--- run start 05:04:15
+number of failed transactions: 0 (0.000%)
+latency average = 828.968 ms
+tps = 252.243586 (without initial connection time)
+--- run end 05:04:25
+--- run start 05:04:26
+number of failed transactions: 0 (0.000%)
+latency average = 963.805 ms
+tps = 244.761644 (without initial connection time)
+--- run end 05:04:37
+--- run start 05:04:38
+number of failed transactions: 0 (0.000%)
+latency average = 568.966 ms
+tps = 258.308233 (without initial connection time)
+--- run end 05:04:48
+--- run start 05:04:49
+number of failed transactions: 0 (0.000%)
+latency average = 640.990 ms
+tps = 256.784798 (without initial connection time)
+--- run end 05:04:59
+--- run start 05:05:00
+number of failed transactions: 0 (0.000%)
+latency average = 745.159 ms
+tps = 255.709677 (without initial connection time)
+--- run end 05:05:10
+--- run start 05:05:11
+number of failed transactions: 0 (0.000%)
+latency average = 551.784 ms
+tps = 260.841089 (without initial connection time)
+--- run end 05:05:21
+--- run start 05:05:22
+number of failed transactions: 0 (0.000%)
+latency average = 642.710 ms
+tps = 250.943459 (without initial connection time)
+--- run end 05:05:33
+--- run start 05:05:34
+number of failed transactions: 0 (0.000%)
+latency average = 496.389 ms
+tps = 258.919931 (without initial connection time)
+--- run end 05:05:44

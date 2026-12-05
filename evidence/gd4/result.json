@@ -1,0 +1,24 @@
+{
+  "gd": "GD4",
+  "valid": true,
+  "fault_utc": "2026-12-05T04:44:48Z",
+  "store_down_seconds": 911,
+  "store_back_ready_seconds": 8,
+  "alert_visible_after_seconds": "262",
+  "unarchived_peak_segments": 12,
+  "segments_per_minute": 0.79,
+  "pg_wal_mb_per_minute": 2.1,
+  "pgbench_tps_limit": 300,
+  "catchup_seconds_after_restore": "143",
+  "alert_gone_seconds_after_restore": 331,
+  "safety_stop": "",
+  "bucket_new_wal_objects": 19,
+  "bucket_check_exit": 0,
+  "bucket_negative_check_exit": 1,
+  "ledger": {
+    "acked_count": 13191,
+    "lost_acked_count": 0,
+    "gap_count": 0,
+    "max_gap_seconds": 0.176
+  }
+}
