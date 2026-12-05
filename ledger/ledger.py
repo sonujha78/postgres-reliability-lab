@@ -23,6 +23,7 @@ DDL = ("CREATE TABLE IF NOT EXISTS ledger ("
        "writer text NOT NULL, "
        "ts timestamptz NOT NULL DEFAULT clock_timestamp())")
 INSERT = "INSERT INTO ledger (seq, writer) VALUES (%s, %s)"
+INSERT_ORDER = "INSERT INTO orders (seq, customer, amount_cents) VALUES (%s, %s, %s)"
 STOP = False
 
 
@@ -140,6 +141,8 @@ def main():
         stage = "insert"
         try:
             conn.execute(INSERT, (s, args.writer))
+            if os.environ.get("DBL_ORDERS"):
+                conn.execute(INSERT_ORDER, (s, s % 100, (s % 1000) * 10))
             stage = "commit"
             conn.commit()
         except Exception as e:
