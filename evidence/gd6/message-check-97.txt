@@ -1,0 +1,1 @@
+     12 psql: error: connection to server at "127.0.0.1", port 25010 failed: FATAL:  remaining connection slots are reserved for roles with the SUPERUSER attribute
