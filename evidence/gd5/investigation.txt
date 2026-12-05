@@ -1,0 +1,38 @@
+UTC time | proxy ratio per pod (1 2 3) | pg_wal MB per pod (1 2 3)
+11:12Z |  0.36  0.55  0.55 |   672  1056  1056
+11:13Z |  0.36  0.55  0.55 |   672  1056  1056
+11:14Z |  0.36  0.55  0.55 |   672  1056  1056
+11:15Z |  0.36  0.55  0.55 |   672  1056  1056  <- fill starts 11:15:02Z
+11:16Z |  0.42  0.59  0.59 |   704  1056  1056
+11:17Z |  0.65  0.67  0.67 |  1008  1056  1056
+11:18Z |  0.67  0.69  0.69 |  1008  1056  1056  <- table dropped 11:18:13Z
+11:19Z |  0.49  0.55  0.55 |   928  1056  1056
+11:20Z |  0.49  0.55  0.55 |   928  1056  1056
+11:21Z |  0.49  0.55  0.55 |   928  1056  1056
+11:22Z |  0.49  0.55  0.55 |   928  1056  1056
+11:23Z |  0.49  0.55  0.55 |   928  1056  1056
+11:24Z |  0.49  0.55  0.55 |   928  1056  1056
+11:25Z |  0.49  0.55  0.55 |   928  1056  1056
+11:26Z |  0.49  0.55  0.55 |   928  1056  1056
+11:27Z |  0.49  0.55  0.55 |   928  1056  1056
+11:28Z |  0.49  0.55  0.55 |   928  1056  1056
+11:29Z |  0.49  0.55  0.55 |   928  1056  1056
+11:30Z |  0.49  0.55  0.55 |   928  1056  1056
+11:31Z |  0.49  0.55  0.55 |   928  1056  1056
+11:32Z |  0.49  0.55  0.55 |   928  1056  1056
+11:33Z |  0.49  0.55  0.55 |   928  1056  1056
+11:34Z |  0.49  0.55  0.55 |   928  1056  1056  <- about here the default threshold 0.85 came back
+11:35Z |  0.49  0.55  0.55 |   928  1056  1056
+11:36Z |  0.48  0.54  0.54 |   928  1056  1056
+alert states of DblPostgresDiskUsageHigh in the window (first and last sample, UTC):
+   dblcluster-1 pending  11:15:30Z .. 11:17:15Z
+   dblcluster-1 firing   11:17:30Z .. 11:34:45Z
+   dblcluster-2 pending  11:15:00Z .. 11:16:45Z
+   dblcluster-2 firing   11:17:00Z .. 11:34:45Z
+   dblcluster-3 pending  11:15:00Z .. 11:16:45Z
+   dblcluster-3 firing   11:17:00Z .. 11:34:45Z
+dblcluster-1: 61 files, 928 MB, ready=0, max_wal_size=1GB, min_wal_size=80MB, wal_keep_size=512MB, checkpoint_timeout=5min
+dblcluster-2: 68 files, 1056 MB, ready=0, max_wal_size=1GB, min_wal_size=80MB, wal_keep_size=512MB, checkpoint_timeout=5min
+dblcluster-3: 68 files, 1056 MB, ready=0, max_wal_size=1GB, min_wal_size=80MB, wal_keep_size=512MB, checkpoint_timeout=5min
+_cnpg_dblcluster_2 active=true status=reserved behind=0 bytes
+_cnpg_dblcluster_3 active=true status=reserved behind=0 bytes
