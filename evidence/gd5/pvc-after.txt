@@ -1,0 +1,4 @@
+NAME           REQUEST   CAPACITY
+dblcluster-1   2Gi       2Gi
+dblcluster-2   2Gi       2Gi
+dblcluster-3   2Gi       2Gi

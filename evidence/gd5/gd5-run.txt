@@ -1,0 +1,62 @@
+OK: GD5 prediction committed 9eadfbe at 2026-12-02T05:26:47Z
+GATE PASS: primary=dblcluster-1 ready=3/3 streaming=2
+OK: GD5-addendum prediction committed f9a90f5 at 2026-12-05T05:19:58Z
+== facts: storage ==
+storage class 'standard', allowVolumeExpansion='<unset>'
+NAME           REQUEST   CAPACITY
+dblcluster-1   2Gi       2Gi
+dblcluster-2   2Gi       2Gi
+dblcluster-3   2Gi       2Gi
+filesystem seen inside the primary pod for its data volume:
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/nvme0n1p6  185G  155G   21G  89% /var/lib/postgresql/data
+host root filesystem: /dev/nvme0n1p6  185G  155G   21G  89% /
+RESIZE ATTEMPT to 3Gi: rc=1: Error from server (Forbidden): persistentvolumeclaims "dblcluster-1" is forbidden: only dynamically provisioned pvc can be resized and the storageclass that provisions the pvc must support resize
+claim request after the attempt: 2Gi
+ledger 'gd5' started, pid 83096, out /home/sonu/postgres-reliability-lab/.dbl-state/ledger-gd5
+starting proxy ratio (Prometheus): 0.3392148301936686
+APPLYING DRILL THRESHOLD: disk ratio 0.40 (default 0.85)
+schema gate: all PrometheusRule fields exist in the CRD
+NOTE: DRILL THRESHOLDS in effect: backup age 93600s (default 93600 = 26 h), disk ratio 0.40 (default 0.85)
+prometheusrule.monitoring.coreos.com/dbl-postgres-alerts configured
+NOTICE:  table "dbl_junk" does not exist, skipping
+FILL STARTED 2026-12-05T05:21:24Z
+  t=0s junk_rows=100000 db=119MB wal=656MB prom_ratio=0.3387570665217936 alerts: none | host free 20 GB
+  t=14s junk_rows=200000 db=160MB wal=688MB prom_ratio=0.3588834092952311 alerts: none | host free 20 GB
+  t=28s junk_rows=300000 db=201MB wal=736MB prom_ratio=0.3588834092952311 alerts: none | host free 20 GB
+  t=42s junk_rows=400000 db=242MB wal=768MB prom_ratio=0.3979459092952311 alerts: none | host free 20 GB
+  t=56s junk_rows=500000 db=283MB wal=832MB prom_ratio=0.3979459092952311 alerts: none | host free 19 GB
+  t=70s junk_rows=600000 db=324MB wal=992MB prom_ratio=0.5798650071956217 alerts: none | host free 19 GB
+  t=85s junk_rows=700000 db=365MB wal=1040MB prom_ratio=0.5798650071956217 alerts: none | host free 19 GB
+  t=98s junk_rows=800000 db=407MB wal=1072MB prom_ratio=0.6267400071956217 alerts: none | host free 18 GB
+fill stopped: ratio cap 0.60; alerts in order of appearance: none
+[0 active alert(s)]
+--- sizes on every instance at the peak ---
+  dblcluster-1: 407|1072 (db_MB|wal_MB)
+  dblcluster-2: 406|1024 (db_MB|wal_MB)
+  dblcluster-3: 406|1024 (db_MB|wal_MB)
+CLEANUP 2026-12-05T05:23:10Z: drop the junk table
+proxy ratio back under 0.40 after 26 s (now 0.3622670457698405)
+REACHED DblPostgresDiskUsageHigh gone
+alert gone: exit 0, 28 s after the drop
+schema gate: all PrometheusRule fields exist in the CRD
+prometheusrule.monitoring.coreos.com/dbl-postgres-alerts configured
+thresholds annotation now: backup_age_s=93600,disk_ratio=0.85
+stopped: acked=2182 errors=0 next_seq=2183
+acked=2182 table_rows=2182 LOST_ACKED=0 gaps>1.0s=0 max_gap=0.18s errors={}
+HOST STAYED AWAKE (suspended counter moved -0.0 s)
+host free now: 20 GB (lowest during the drill: 18 GB, start: 21 GB)
+GATE PASS: primary=dblcluster-1 ready=3/3 streaming=2
+---- SCORECARD vs scenarios/GD5.md and scenarios/GD5-addendum.md (both written before the fault) ----
+online volume expansion is not possible: storage class allowVolumeExpansion='unset', patch rc=1, claim still 2Gi: HIT
+kubelet disk metric missing so a proxy is used: HIT (F20, F61)
+starting proxy ratio 0.12 to 0.20, got 0.3392148301936686: MISS
+DiskUsageHigh visible 360 to 660 s after the fill starts, got never: MISS
+it is the first alert to fire, first was 'none': MISS
+WAL archiving alert as a side effect (no prediction either way): no
+ledger 0 lost and no gap above 3 s, got lost=0 max_gap=0.18: HIT
+ratio under 0.40 within 180 s of the drop, got 26: HIT
+alert gone within 420 s of the drop, got 28: HIT
+host disk use under 5 GB, got 3 GB: HIT
+what Postgres does when a volume is really full: NOT TESTED (documented limit)
+GD5 RESULT: INVALID (suspend_guard=0 alert=none gone=0 ledger_exit=0 below=26 thresholds='backup_age_s=93600,disk_ratio=0.85')

@@ -1,0 +1,3 @@
+  dblcluster-1: 407|1072 (db_MB|wal_MB)
+  dblcluster-2: 406|1024 (db_MB|wal_MB)
+  dblcluster-3: 406|1024 (db_MB|wal_MB)
