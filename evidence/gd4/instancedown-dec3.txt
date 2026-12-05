@@ -1,0 +1,7 @@
+ALERTS{DblPostgresInstanceDown} between 16:50Z and 17:20Z on Dec 3: 
+   alertstate=pending samples=2 first=17:05:00Z last=17:05:15Z
+healthy scraped targets over the same window (value runs):
+   from 16:50:00Z value 0
+   from 17:05:30Z value 3
+   from 17:11:00Z value 2
+   from 17:11:30Z value 0

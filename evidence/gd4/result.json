@@ -20,5 +20,6 @@
     "lost_acked_count": 0,
     "gap_count": 0,
     "max_gap_seconds": 0.176
-  }
+  },
+  "note_pg_wal_growth": "pg_wal_mb_per_minute is total directory growth and is not a rate of backlog growth; see F94"
 }
