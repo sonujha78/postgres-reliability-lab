@@ -1,0 +1,57 @@
+OK: GD6 prediction committed 9eadfbe at 2026-12-02T05:26:47Z
+GATE PASS: primary=dblcluster-1 ready=3/3 streaming=2
+OK: GD6-addendum prediction committed f0038f1 at 2026-12-05T11:13:31Z
+pgbench: pgbench (PostgreSQL) 18.6 (Ubuntu 18.6-0ubuntu0.26.04.1)
+               total        used        free      shared  buff/cache   available
+Mem:           15199        8158        1871        1533        7062        7040
+Swap:           4095        1211        2884
+primary dblcluster-1, max_connections 100, pooler mode transaction, client backends at rest: 1, postgres restarts so far: 3
+== A: calm baseline, 20 clients direct, 20 s ==
+clients=20 connected=20 connect_failed=0 errors={} qps=98.1 latency_ms={'p50': 1.8, 'p95': 2.72, 'p99': 3.68, 'max': 36.35}
+== B: ConnectionsNearLimit: hold 85 idle connections (threshold 0.8, default, not a drill value) ==
+OPENED 85 of 85
+  t=0s primary backends/max=0.23 alerts: none
+  t=17s primary backends/max=0.23 alerts: none
+  t=34s primary backends/max=0.23 alerts: none
+  t=51s primary backends/max=0.88 alerts: none
+  t=68s primary backends/max=0.88 alerts: none
+  t=85s primary backends/max=0.88 alerts: none
+  t=102s primary backends/max=0.88 alerts: none
+  t=120s primary backends/max=0.88 alerts: none
+  t=137s primary backends/max=0.88 alerts: none
+  t=154s primary backends/max=0.88 alerts: none
+  t=171s primary backends/max=0.88 alerts: DblPostgresConnectionsNearLimit 
+ALERT DblPostgresConnectionsNearLimit visible after 171 s
+  t=189s primary backends/max=0.88 alerts: DblPostgresConnectionsNearLimit 
+  t=207s primary backends/max=0.88 alerts: DblPostgresConnectionsNearLimit 
+REACHED DblPostgresConnectionsNearLimit gone
+alert gone: exit 0, 19 s after the connections were released
+== C: 400 clients DIRECT (port 25010) ==
+pgbench direct: exit=1; lines:
+      2 pgbench: error: connection to server at "127.0.0.1", port 25010 failed: could not calculate client proof: OpenSSL failure
+      1 pgbench: error: could not create connection for client 324
+      1 pgbench: error: could not create connection for client 24
+      1 pgbench: error: could not create connection for client 223
+clients=400 connected=95 connect_failed=305 errors={'connect:other: connection failed: connection to server at "127.0.0.1", port 25010 failed: FATAL': 117, 'connect:too_many_clients': 6, 'connect:timeout': 182} qps=415.8 latency_ms={'p50': 1.85, 'p95': 94.09, 'p99': 187.16, 'max': 503.26}
+fresh-connection canary on the DIRECT endpoint during the direct storm: 4 succeeded, 40 failed
+== D: 400 clients through the POOLER (port 25012) ==
+pgbench pooled: exit=0; lines:
+      1 tps = 2080.093635 (without initial connection time)
+      1 number of failed transactions: 0 (0.000%)
+clients=400 connected=400 connect_failed=0 errors={} qps=1758.3 latency_ms={'p50': 2.16, 'p95': 27.68, 'p99': 82.47, 'max': 603.85}
+fresh-connection canary on the DIRECT endpoint during the pooled storm: 74 succeeded, 0 failed
+HOST STAYED AWAKE (suspended counter moved -0.0 s)
+postgres restarts: before 3, after 3; primary container memory peak in the last 25 min: 443 MiB of 512
+GATE PASS: primary=dblcluster-1 ready=3/3 streaming=2
+---- SCORECARD vs scenarios/GD6.md and scenarios/GD6-addendum.md (written before the fault) ----
+pgbench direct aborts at startup (exit 1, no tps line): got exit 1, tps lines 0: HIT
+pgbench pooled runs (exit 0, a tps line): got exit 0, tps lines 1: HIT
+storm direct: 85 to 97 clients connect, got 95: HIT
+storm direct: at least 300 of 400 fail, got 305: HIT
+storm direct: most failures are 'too many clients', got 6 of 305: MISS
+storm pooled: 400 of 400 connect and 0 errors (measurement-sheet target), got 400 connected, 0 errors: HIT
+pooled p95 (27.68 ms) higher than the calm direct p95 (2.72 ms), direct storm p95 94.09 ms: HIT
+canary success on the direct endpoint: during the direct storm at most 20 percent, got 9: HIT; during the pooled storm at least 95 percent, got 100: HIT
+postgres restart counters unchanged (3 -> 3): HIT
+ConnectionsNearLimit visible 150 to 300 s after 85 idle connections were open, got 171: HIT; routed to dbl-ticket, got dbl-ticket: HIT; gone within 300 s of release, got 19: HIT
+GD6 RESULT: VALID RUN

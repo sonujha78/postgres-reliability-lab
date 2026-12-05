@@ -1,0 +1,87 @@
+{
+  "gd": "GD6",
+  "valid": true,
+  "hold": {
+    "idle_connections_opened": 85,
+    "alert_visible_after_seconds": "171",
+    "routed_to": "dbl-ticket",
+    "gone_seconds_after_release": 19
+  },
+  "pgbench_exit_direct": "1",
+  "pgbench_exit_pooled": "0",
+  "canary_direct_storm_ok_fail": "4 40",
+  "canary_pooled_storm_ok_fail": "74 0",
+  "postgres_restarts_before": 3,
+  "postgres_restarts_after": 3,
+  "primary_memory_peak_mib": "443",
+  "calm_direct": {
+    "clients": 20,
+    "seconds": 20.0,
+    "think_seconds": 0.2,
+    "connected": 20,
+    "connect_failed": 0,
+    "errors": {},
+    "error_total": 0,
+    "queries_ok": 1980,
+    "qps": 98.1,
+    "latency_ms": {
+      "p50": 1.8,
+      "p95": 2.72,
+      "p99": 3.68,
+      "max": 36.35
+    },
+    "connect_ms": {
+      "p50": 137.11,
+      "p95": 151.01,
+      "max": 154.58
+    }
+  },
+  "storm_direct": {
+    "clients": 400,
+    "seconds": 30.0,
+    "think_seconds": 0.2,
+    "connected": 95,
+    "connect_failed": 305,
+    "errors": {
+      "connect:other: connection failed: connection to server at \"127.0.0.1\", port 25010 failed: FATAL": 117,
+      "connect:too_many_clients": 6,
+      "connect:timeout": 182
+    },
+    "error_total": 305,
+    "queries_ok": 12560,
+    "qps": 415.8,
+    "latency_ms": {
+      "p50": 1.85,
+      "p95": 94.09,
+      "p99": 187.16,
+      "max": 503.26
+    },
+    "connect_ms": {
+      "p50": 1999.14,
+      "p95": 2582.35,
+      "max": 3826.88
+    }
+  },
+  "storm_pooled": {
+    "clients": 400,
+    "seconds": 30.0,
+    "think_seconds": 0.2,
+    "connected": 400,
+    "connect_failed": 0,
+    "errors": {},
+    "error_total": 0,
+    "queries_ok": 53283,
+    "qps": 1758.3,
+    "latency_ms": {
+      "p50": 2.16,
+      "p95": 27.68,
+      "p99": 82.47,
+      "max": 603.85
+    },
+    "connect_ms": {
+      "p50": 2352.94,
+      "p95": 2753.46,
+      "max": 2816.81
+    }
+  }
+}

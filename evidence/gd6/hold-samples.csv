@@ -1,0 +1,14 @@
+elapsed_s,primary_backends_over_max,alerts
+0,0.23,
+17,0.23,
+34,0.23,
+51,0.88,
+68,0.88,
+85,0.88,
+102,0.88,
+120,0.88,
+137,0.88,
+154,0.88,
+171,0.88,DblPostgresConnectionsNearLimit 
+189,0.88,DblPostgresConnectionsNearLimit 
+207,0.88,DblPostgresConnectionsNearLimit 

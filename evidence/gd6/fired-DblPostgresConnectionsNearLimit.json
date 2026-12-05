@@ -1,0 +1,30 @@
+[
+  {
+    "annotations": {
+      "runbook": "docs/runbooks/GD6.md",
+      "summary": "dblcluster-1 uses more than 80 percent of max_connections"
+    },
+    "endsAt": "2026-12-05T11:42:29.000Z",
+    "fingerprint": "34ede757365506b5",
+    "receivers": [
+      {
+        "name": "dbl-ticket"
+      }
+    ],
+    "startsAt": "2026-12-05T11:38:29.000Z",
+    "status": {
+      "inhibitedBy": [],
+      "mutedBy": [],
+      "silencedBy": [],
+      "state": "active"
+    },
+    "updatedAt": "2026-12-05T11:38:29.004Z",
+    "generatorURL": "http://dbl-monitoring-kube-promet-prometheus.dbl-monitoring:9090/graph?g0.expr=sum+by+%28pod%29+%28cnpg_backends_total%7Bnamespace%3D%22dbl-data%22%7D%29+%2F+on+%28pod%29+max+by+%28pod%29+%28cnpg_pg_settings_setting%7Bname%3D%22max_connections%22%2Cnamespace%3D%22dbl-data%22%7D%29+%3E+0.8&g0.tab=1",
+    "labels": {
+      "alertname": "DblPostgresConnectionsNearLimit",
+      "pod": "dblcluster-1",
+      "prometheus": "dbl-monitoring/dbl-monitoring-kube-promet-prometheus",
+      "severity": "ticket"
+    }
+  }
+]

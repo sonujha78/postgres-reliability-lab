@@ -1,0 +1,14 @@
+pgbench (18.6 (Ubuntu 18.6-0ubuntu0.26.04.1), server 18.7 (Debian 18.7-1.pgdg13+5))
+transaction type: <builtin: select only>
+scaling factor: 2
+query mode: simple
+number of clients: 400
+number of threads: 4
+maximum number of tries: 1
+duration: 20 s
+number of transactions actually processed: 35775
+number of failed transactions: 0 (0.000%)
+latency average = 192.299 ms
+initial connection time = 3005.779 ms
+tps = 2080.093635 (without initial connection time)
+exit=0

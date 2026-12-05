@@ -1,0 +1,26 @@
+{
+  "clients": 400,
+  "seconds": 30.0,
+  "think_seconds": 0.2,
+  "connected": 95,
+  "connect_failed": 305,
+  "errors": {
+    "connect:other: connection failed: connection to server at \"127.0.0.1\", port 25010 failed: FATAL": 117,
+    "connect:too_many_clients": 6,
+    "connect:timeout": 182
+  },
+  "error_total": 305,
+  "queries_ok": 12560,
+  "qps": 415.8,
+  "latency_ms": {
+    "p50": 1.85,
+    "p95": 94.09,
+    "p99": 187.16,
+    "max": 503.26
+  },
+  "connect_ms": {
+    "p50": 1999.14,
+    "p95": 2582.35,
+    "max": 3826.88
+  }
+}

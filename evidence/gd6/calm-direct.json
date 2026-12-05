@@ -1,0 +1,22 @@
+{
+  "clients": 20,
+  "seconds": 20.0,
+  "think_seconds": 0.2,
+  "connected": 20,
+  "connect_failed": 0,
+  "errors": {},
+  "error_total": 0,
+  "queries_ok": 1980,
+  "qps": 98.1,
+  "latency_ms": {
+    "p50": 1.8,
+    "p95": 2.72,
+    "p99": 3.68,
+    "max": 36.35
+  },
+  "connect_ms": {
+    "p50": 137.11,
+    "p95": 151.01,
+    "max": 154.58
+  }
+}
