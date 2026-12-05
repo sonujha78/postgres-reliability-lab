@@ -1,0 +1,74 @@
+OK: GD5 prediction committed 9eadfbe at 2026-12-02T05:26:47Z
+GATE PASS: primary=dblcluster-1 ready=3/3 streaming=2
+OK: GD5-addendum2 prediction committed f0038f1 at 2026-12-05T11:13:31Z
+== facts: storage ==
+storage class 'standard', allowVolumeExpansion='<unset>'
+NAME           REQUEST   CAPACITY
+dblcluster-1   2Gi       2Gi
+dblcluster-2   2Gi       2Gi
+dblcluster-3   2Gi       2Gi
+filesystem seen inside the primary pod for its data volume:
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/nvme0n1p6  185G  159G   17G  91% /var/lib/postgresql/data
+host root filesystem: /dev/nvme0n1p6  185G  159G   17G  91% /
+RESIZE ATTEMPT to 3Gi: rc=1: Error from server (Forbidden): persistentvolumeclaims "dblcluster-1" is forbidden: only dynamically provisioned pvc can be resized and the storageclass that provisions the pvc must support resize
+claim request after the attempt: 2Gi
+ledger 'gd5' started, pid 564918, out /home/sonu/postgres-reliability-lab/.dbl-state/ledger-gd5
+starting proxy ratio (Prometheus): 0.3622708604671061
+APPLYING DRILL THRESHOLD: disk ratio 0.40 (default 0.85)
+schema gate: all PrometheusRule fields exist in the CRD
+NOTE: DRILL THRESHOLDS in effect: backup age 93600s (default 93600 = 26 h), disk ratio 0.40 (default 0.85)
+prometheusrule.monitoring.coreos.com/dbl-postgres-alerts configured
+NOTICE:  table "dbl_junk" does not exist, skipping
+FILL STARTED 2026-12-05T11:15:02Z
+  t=0s junk_rows=100000 db=119MB wal=672MB prom_ratio=0.36220219591632485 alerts: none | host free 17 GB
+  t=14s junk_rows=200000 db=160MB wal=672MB prom_ratio=0.36220219591632485 alerts: none | host free 16 GB
+  t=29s junk_rows=300000 db=201MB wal=672MB prom_ratio=0.4024167344905436 alerts: none | host free 16 GB
+  t=43s junk_rows=400000 db=242MB wal=704MB prom_ratio=0.4024167344905436 alerts: none | host free 16 GB
+  t=58s junk_rows=500000 db=283MB wal=752MB prom_ratio=0.4180417344905436 alerts: none | host free 16 GB
+  t=73s junk_rows=600000 db=324MB wal=832MB prom_ratio=0.4180417344905436 alerts: none | host free 16 GB
+  t=93s junk_rows=700000 db=365MB wal=1008MB prom_ratio=0.6233945176936686 alerts: none | host free 16 GB
+FILL PAUSED (ratio cap 0.60); no more junk, watching for up to 480 s
+  t=108s junk_rows=700000 db=365MB wal=1008MB prom_ratio=0.6233945176936686 alerts: none | host free 16 GB
+  t=121s junk_rows=700000 db=365MB wal=1008MB prom_ratio=0.6468320176936686 alerts: DblPostgresDiskUsageHigh  | host free 16 GB
+ALERT DblPostgresDiskUsageHigh visible after 121 s
+  t=133s junk_rows=700000 db=365MB wal=1008MB prom_ratio=0.6468320176936686 alerts: DblPostgresDiskUsageHigh  | host free 16 GB
+  t=146s junk_rows=700000 db=365MB wal=1008MB prom_ratio=0.6669469163753092 alerts: DblPostgresDiskUsageHigh DblPostgresWalArchivingFailing  | host free 16 GB
+ALERT DblPostgresWalArchivingFailing visible after 146 s
+  t=159s junk_rows=700000 db=365MB wal=1008MB prom_ratio=0.6669469163753092 alerts: DblPostgresDiskUsageHigh DblPostgresWalArchivingFailing  | host free 16 GB
+  t=172s junk_rows=700000 db=366MB wal=1008MB prom_ratio=0.6669469163753092 alerts: DblPostgresDiskUsageHigh DblPostgresWalArchivingFailing  | host free 16 GB
+  t=185s junk_rows=700000 db=366MB wal=1008MB prom_ratio=0.6669469163753092 alerts: DblPostgresDiskUsageHigh  | host free 16 GB
+fill stopped: alert fired; alerts in order of appearance: DblPostgresDiskUsageHigh DblPostgresWalArchivingFailing
+[3 active alert(s)]
+   DblPostgresDiskUsageHigh severity=page pod=dblcluster-2 receivers=['dbl-page'] startsAt=2026-12-05T11:16:59.000Z
+   DblPostgresDiskUsageHigh severity=page pod=dblcluster-1 receivers=['dbl-page'] startsAt=2026-12-05T11:17:29.000Z
+   DblPostgresDiskUsageHigh severity=page pod=dblcluster-3 receivers=['dbl-page'] startsAt=2026-12-05T11:16:59.000Z
+--- sizes on every instance at the peak ---
+  dblcluster-1: 366|1008 (db_MB|wal_MB)
+  dblcluster-2: 365|1056 (db_MB|wal_MB)
+  dblcluster-3: 365|1056 (db_MB|wal_MB)
+CLEANUP 2026-12-05T11:18:13Z: drop the junk table
+proxy ratio back under 0.40 after never s (now 0.4874081895686686)
+TIMEOUT DblPostgresDiskUsageHigh never reached state gone
+alert gone: exit 2, 954 s after the drop
+schema gate: all PrometheusRule fields exist in the CRD
+prometheusrule.monitoring.coreos.com/dbl-postgres-alerts configured
+thresholds annotation now: backup_age_s=93600,disk_ratio=0.85
+stopped: acked=12273 errors=0 next_seq=12274
+acked=12273 table_rows=12273 LOST_ACKED=0 gaps>1.0s=0 max_gap=0.31s errors={}
+HOST STAYED AWAKE (suspended counter moved -0.0 s)
+host free now: 16 GB (lowest during the drill: 16 GB, start: 17 GB)
+GATE PASS: primary=dblcluster-1 ready=3/3 streaming=2
+---- SCORECARD vs scenarios/GD5.md and scenarios/GD5-addendum2.md (written before the fault; run 2 uses what run 1 showed) ----
+online volume expansion is not possible: storage class allowVolumeExpansion='unset', patch rc=1, claim still 2Gi: HIT
+kubelet volume stats for the lab volumes, series count 0 (0 means a proxy is needed): HIT
+starting proxy ratio 0.30 to 0.38, got 0.3622708604671061: HIT
+DiskUsageHigh visible 180 to 330 s after the fill starts, got 121: MISS
+it is the first alert to fire, first was 'DblPostgresDiskUsageHigh': HIT
+WAL archiving alert as a side effect (no prediction either way): YES, visible after 146 s
+ledger 0 lost and no gap above 3 s, got lost=0 max_gap=0.31: HIT
+ratio under 0.40 within 180 s of the drop, got never: MISS
+alert gone within 420 s of the drop, got 954: MISS
+host disk use under 5 GB, got 1 GB: HIT
+what Postgres does when a volume is really full: NOT TESTED (documented limit)
+GD5 RESULT: INVALID (suspend_guard=0 alert=121 gone=2 ledger_exit=0 below=none thresholds='backup_age_s=93600,disk_ratio=0.85')

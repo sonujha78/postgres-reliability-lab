@@ -1,0 +1,2 @@
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/nvme0n1p6  185G  159G   17G  91% /var/lib/postgresql/data

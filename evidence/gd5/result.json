@@ -1,0 +1,28 @@
+{
+  "gd": "GD5",
+  "valid": false,
+  "fill_started_utc": "2026-12-05T11:15:02Z",
+  "drill_threshold_ratio": 0.40,
+  "storage_class_allow_expansion": "unset",
+  "resize_rc": 1,
+  "resize_message": "Error from server (Forbidden): persistentvolumeclaims \"dblcluster-1\" is forbidden: only dynamically provisioned pvc can be resized and the storageclass that provisions the pvc must support resize",
+  "claim_after": "2Gi",
+  "starting_ratio": "0.3622708604671061",
+  "disk_alert_visible_after_seconds": "121",
+  "first_alert": "DblPostgresDiskUsageHigh",
+  "alerts_in_order": " DblPostgresDiskUsageHigh DblPostgresWalArchivingFailing",
+  "stop_reason": "alert fired",
+  "junk_rows": 700000,
+  "ratio_back_under_threshold_seconds": "",
+  "alert_gone_seconds_after_drop": 954,
+  "host_free_gb_start": 17,
+  "host_free_gb_lowest": 16,
+  "host_disk_used_gb": 1,
+  "thresholds_after": "backup_age_s=93600,disk_ratio=0.85",
+  "ledger": {
+    "acked_count": 12273,
+    "lost_acked_count": 0,
+    "gap_count": 0,
+    "max_gap_seconds": 0.31
+  }
+}
