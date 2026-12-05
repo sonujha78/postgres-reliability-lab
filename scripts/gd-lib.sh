@@ -8,7 +8,7 @@ gd_gate_tools() {
   if ! command -v "$PGB" >/dev/null 2>&1; then echo "REFUSING: $PGB not found" >&2; return 1; fi
   echo "pgbench: $("$PGB" --version)"
   h="$("$PGB" --help 2>&1)"
-  for f in -i -s -T -c -j -n -q; do
+  for f in -i -s -T -c -j -n -q -R; do
     if ! grep -qE "^ +${f}," <<<"$h"; then echo "REFUSING: pgbench --help does not list $f" >&2; bad=1; fi
   done
   return "$bad"
@@ -22,14 +22,16 @@ gd_fresh_ledger() {
   "$DBL_ROOT/scripts/ledger-start.sh" "$1"
 }
 
-gd_pgbench_start() {  # logfile stopfile
+gd_pgbench_start() {  # logfile stopfile; extra pgbench arguments in GD_PGB_ARGS
+  local pgargs
+  read -r -a pgargs <<<"${GD_PGB_ARGS:--c 4 -j 2 -T 10}"
   rm -f "$2"
   (
     dbl_pg_env rw
     while [ ! -f "$2" ]; do
       {
         echo "--- run start $(date -u +%H:%M:%S)"
-        "$PGB" -n -c 4 -j 2 -T 10 2>&1 | grep -E 'tps|failed|aborted|error|FATAL|latency average'
+        "$PGB" -n "${pgargs[@]}" 2>&1 | grep -E 'tps|failed|aborted|error|FATAL|latency average'
         echo "--- run end $(date -u +%H:%M:%S)"
       } >> "$1"
       sleep 1
