@@ -1,0 +1,13 @@
+OK: GD8 prediction committed 9eadfbe at 2026-12-02T05:26:47Z
+GATE PASS: primary=dblcluster-1 ready=3/3 streaming=2
+OK: GD8-addendum prediction committed 6fedab5 at 2026-12-05T19:32:22Z
+preflight ok: 4 completed backups, bucket dblcluster/: 8 base objects, 131 WAL objects
+               total        used        free      shared  buff/cache   available
+Mem:           15199        7405        1639         908        7399        7793
+Swap:           4095           0        4095
+role settings before: lock_timeout=3s,idle_in_transaction_session_timeout=10s
+ledger 'gd8' started, pid 20440, out /home/sonu/postgres-reliability-lab/.dbl-state/ledger-gd8
+forcing a WAL switch and waiting until it is archived (only to make the run measurable)
+archived; switch marker 2026-12-06T04:26:53.373153000Z
+FAULT 2026-12-06T04:26:56.368951671Z: kubectl delete namespace dbl-data
+FAIL: the namespace still exists after 300.3 s
