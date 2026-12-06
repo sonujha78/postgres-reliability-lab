@@ -31,6 +31,13 @@ print(yaml.safe_dump(c, sort_keys=False))
 PYEOF
 kd apply -f /tmp/dbl-rebuild.yaml || exit 1
 kd apply -f k8s/pooler.yaml >/dev/null
-"$DBL_ROOT/scripts/expose-db.sh" >/dev/null 2>&1 || true
+svc_ok=""
+for _ in $(seq 1 90); do
+  if kd -n "$DBL_NAMESPACE" get svc "${DBL_PG_CLUSTER}-rw" "${DBL_PG_CLUSTER}-ro" dblcluster-pooler-rw >/dev/null 2>&1; then svc_ok=1; break; fi
+  sleep 2
+done
+if [ -z "$svc_ok" ]; then echo "FAIL: the operator did not create the services within 180 s" >&2; exit 1; fi
+"$DBL_ROOT/scripts/expose-db.sh" >/dev/null || { echo "FAIL: expose-db.sh failed" >&2; exit 1; }
+kd -n "$DBL_NAMESPACE" get svc dblcluster-pooler-rw -o json | jq '{apiVersion:"v1",kind:"Service",metadata:{name:"dbl-pg-pool-np",namespace:"dbl-data"},spec:{type:"NodePort",selector:.spec.selector,ports:[{name:"pgbouncer",port:5432,targetPort:5432,nodePort:30912}]}}' | kd apply -f - >/dev/null || { echo "FAIL: pooler NodePort" >&2; exit 1; }
 kd apply -f k8s/podmonitor.yaml >/dev/null
 echo "rebuild applied at $(dbl_now_utc): recovery from server '$SRC', archiving under '$NEW'"
