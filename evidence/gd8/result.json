@@ -1,0 +1,28 @@
+{
+  "gd": "GD8 part 2",
+  "valid": true,
+  "fault_utc": "2026-12-06T04:26:56.368951671Z",
+  "forced_wal_switch_marker_utc": "2026-12-06T04:26:53.373153000Z",
+  "clock_starts": "start of the rebuild script",
+  "rebuild_script_seconds": "5.4",
+  "first_ack_seconds": "76.1",
+  "healthy_3_of_3_seconds": "138.4",
+  "first_new_backup_seconds": "179.7",
+  "lost_acknowledged": "0",
+  "lost_row_check": "LOST=0 TAIL=n/a ALL_AFTER_SWITCH=n/a FIRST_LOST=n/a ACKED=3280",
+  "write_outage_between_acks_seconds": "1243",
+  "seconds_from_delete_command_to_first_new_ack_NOT_AN_RTO": "1429",
+  "role_settings_before": "lock_timeout=3s,idle_in_transaction_session_timeout=10s",
+  "role_settings_after": "lock_timeout=3s,idle_in_transaction_session_timeout=10s",
+  "alerts_now": "",
+  "old_archive_base": [
+    8,
+    8
+  ],
+  "old_archive_wal": [
+    134,
+    134
+  ],
+  "new_archive_base": 2,
+  "new_archive_wal": 9
+}

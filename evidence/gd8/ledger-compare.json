@@ -1,0 +1,26 @@
+{
+  "generated_utc": "2026-12-06T04:52:34.242966Z",
+  "acked_count": 3280,
+  "table_rows": 3280,
+  "lost_acked_count": 0,
+  "lost_acked_ranges_first20": [],
+  "committed_but_unacked_rows": 0,
+  "first_ack_utc": "2026-12-06T04:26:23.275523Z",
+  "last_ack_utc": "2026-12-06T04:52:33.594077Z",
+  "gap_threshold_seconds": 1.0,
+  "gap_count": 1,
+  "max_gap_seconds": 1242.546,
+  "gaps": [
+    {
+      "after_seq": 2188,
+      "before_seq": 2190,
+      "from_utc": "2026-12-06T04:30:01.967413Z",
+      "to_utc": "2026-12-06T04:50:44.513216Z",
+      "gap_seconds": 1242.546
+    }
+  ],
+  "error_stages": {
+    "insert": 1,
+    "connect": 214
+  }
+}

@@ -1,0 +1,39 @@
+OK: GD8-recovery prediction committed a7fd8dd at 2026-12-06T04:49:24Z
+part 1 facts: fault 2026-12-06T04:26:56.368951671Z, switch marker 2026-12-06T04:26:53.373153000Z, role settings before 'lock_timeout=3s,idle_in_transaction_session_timeout=10s'; old archive 8 base / 134 WAL objects; ledger acks so far 2188
+ledger 'gd8' started, pid 64347, out /home/sonu/postgres-reliability-lab/.dbl-state/ledger-gd8
+REBUILD STARTED 2026-12-06T04:49:28Z
+cluster.postgresql.cnpg.io/dblcluster created
+rebuild applied at 2026-12-06T04:49:34Z: recovery from server 'dblcluster', archiving under 'dblcluster2'
+rebuild script exit 0 after 5.4 s
+FIRST ACKNOWLEDGED WRITE 76.1 s after the start of the rebuild
+cluster healthy with 3 of 3 instances and 2 streaming: 138.4 s after the start of the rebuild
+first base backup of the new archive: completed=1 at 179.7 s
+stopped: acked=1092 errors=99 next_seq=3282
+acked=3280 table_rows=3280 LOST_ACKED=0 gaps>1.0s=1 max_gap=1242.546s errors={'insert': 1, 'connect': 214}
+lost-row check: LOST=0 TAIL=n/a ALL_AFTER_SWITCH=n/a FIRST_LOST=n/a ACKED=3280
+write outage between the last acknowledgement of part 1 (2026-12-06T04:30:01.967413Z) and the first of part 2 (2026-12-06T04:50:44.513216Z): 1243 s; from the delete command to the first new acknowledgement: 1429 s (includes my waiting and investigating, NOT an RTO)
+HOST STAYED AWAKE (suspended counter moved -0.0 s)
+role settings after: lock_timeout=3s,idle_in_transaction_session_timeout=10s
+archive dblcluster (old): base 8->8, wal 134->134; archive dblcluster2 (new): base 2, wal 9
+   dblcluster-1 2/2 Running
+   dblcluster-2 2/2 Running
+   dblcluster-3 2/2 Running
+   dblcluster-pooler-rw-846f8c7fcd-5ltmc 1/1 Running
+   dblcluster-pooler-rw-846f8c7fcd-xx76w 1/1 Running
+INVENTORY PASS: every container in every dbl- namespace has a memory limit
+alerts active right now: none
+GATE PASS: primary=dblcluster-1 ready=3/3 streaming=2
+---- SCORECARD vs scenarios/GD8-recovery.md (written before part 2); the pre-registered total from the delete command is NOT MEASURED ----
+the rebuild script exits 0 with no manual step: HIT
+first acknowledged write 300 to 540 s after the start of the rebuild, got 76.1: MISS
+healthy 3 of 3 in 420 to 780 s, got 138.4: MISS
+first base backup within 300 s after healthy, got 41 s: HIT
+lost acknowledged writes 0 to 50, got 0: HIT
+every lost row is a contiguous tail later than the forced switch: LOST=0 TAIL=n/a ALL_AFTER_SWITCH=n/a FIRST_LOST=n/a ACKED=3280: HIT (nothing lost)
+role settings came back: before 'lock_timeout=3s,idle_in_transaction_session_timeout=10s', after 'lock_timeout=3s,idle_in_transaction_session_timeout=10s': HIT
+the old archive is untouched (base 8->8, wal 134->134): HIT
+every container has a memory limit after the rebuild: HIT
+the new namespace was created after the fault (2026-12-06T04:49:29Z): HIT
+InstanceDown after the rebuild: no (it should have resolved once the PodMonitor and cluster were back)
+pre-registered total from the delete command (360 to 720 s, target 900 s): NOT MEASURED; 1429 s elapsed up to the first new write, of which most was waiting
+GD8 PART 2 RESULT: VALID RUN

@@ -1,0 +1,2 @@
+cluster.postgresql.cnpg.io/dblcluster created
+rebuild applied at 2026-12-06T04:49:34Z: recovery from server 'dblcluster', archiving under 'dblcluster2'
