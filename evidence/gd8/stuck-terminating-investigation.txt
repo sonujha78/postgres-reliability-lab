@@ -1,0 +1,44 @@
+now UTC: 2026-12-06T04:41:39Z
+=== namespace dbl-data: deletion time and conditions ===
+Error from server (NotFound): namespaces "dbl-data" not found
+Error from server (NotFound): namespaces "dbl-data" not found
+=== every namespaced object still in dbl-data (kind: name status) ===
+=== finalizers and deletion timestamps of the interesting ones ===
+=== operator log, last 15 matching lines (error / dbl-data / terminating) ===
+{"level":"info","ts":"2026-12-06T04:32:52.280786262Z","msg":"Cluster \"dblcluster\" not found","controller":"pooler","controllerGroup":"postgresql.cnpg.io","controllerKind":"Pooler","Pooler":{"name":"dblcluster-pooler-rw","namespace":"dbl-data"},"namespace":"dbl-data","name":"dblcluster-pooler-rw","
+{"level":"info","ts":"2026-12-06T04:32:52.385241728Z","logger":"pooler-resource","msg":"Validation for Pooler upon creation","version":"v1","name":"dblcluster-pooler-rw","namespace":"dbl-data"}
+{"level":"info","ts":"2026-12-06T04:32:52.385289362Z","msg":"Cluster \"dblcluster\" not found","controller":"pooler","controllerGroup":"postgresql.cnpg.io","controllerKind":"Pooler","Pooler":{"name":"dblcluster-pooler-rw","namespace":"dbl-data"},"namespace":"dbl-data","name":"dblcluster-pooler-rw","
+{"level":"info","ts":"2026-12-06T04:32:52.508228941Z","logger":"pooler-resource","msg":"Validation for Pooler upon creation","version":"v1","name":"dblcluster-pooler-rw","namespace":"dbl-data"}
+{"level":"info","ts":"2026-12-06T04:32:52.508265453Z","msg":"Cluster \"dblcluster\" not found","controller":"pooler","controllerGroup":"postgresql.cnpg.io","controllerKind":"Pooler","Pooler":{"name":"dblcluster-pooler-rw","namespace":"dbl-data"},"namespace":"dbl-data","name":"dblcluster-pooler-rw","
+{"level":"info","ts":"2026-12-06T04:32:52.522696503Z","logger":"pooler-resource","msg":"Validation for Pooler upon creation","version":"v1","name":"dblcluster-pooler-rw","namespace":"dbl-data"}
+{"level":"info","ts":"2026-12-06T04:32:52.522738659Z","msg":"Cluster \"dblcluster\" not found","controller":"pooler","controllerGroup":"postgresql.cnpg.io","controllerKind":"Pooler","Pooler":{"name":"dblcluster-pooler-rw","namespace":"dbl-data"},"namespace":"dbl-data","name":"dblcluster-pooler-rw","
+{"level":"error","ts":"2026-12-06T04:32:52.578802014Z","msg":"Reconciler error","controller":"backup","controllerGroup":"postgresql.cnpg.io","controllerKind":"Backup","Backup":{"name":"dbl-daily-20261202103143","namespace":"dbl-data"},"namespace":"dbl-data","name":"dbl-daily-20261202103143","reconci
+{"level":"error","ts":"2026-12-06T04:32:52.600514494Z","msg":"Reconciler error","controller":"backup","controllerGroup":"postgresql.cnpg.io","controllerKind":"Backup","Backup":{"name":"dbl-daily-20261205020000","namespace":"dbl-data"},"namespace":"dbl-data","name":"dbl-daily-20261205020000","reconci
+{"level":"error","ts":"2026-12-06T04:32:52.62588563Z","msg":"Reconciler error","controller":"backup","controllerGroup":"postgresql.cnpg.io","controllerKind":"Backup","Backup":{"name":"dbl-daily-20261203020000","namespace":"dbl-data"},"namespace":"dbl-data","name":"dbl-daily-20261203020000","reconcil
+{"level":"error","ts":"2026-12-06T04:32:52.650184874Z","msg":"Reconciler error","controller":"backup","controllerGroup":"postgresql.cnpg.io","controllerKind":"Backup","Backup":{"name":"dbl-daily-20261206020000","namespace":"dbl-data"},"namespace":"dbl-data","name":"dbl-daily-20261206020000","reconci
+{"level":"info","ts":"2026-12-06T04:32:52.794925748Z","logger":"pooler-resource","msg":"Validation for Pooler upon creation","version":"v1","name":"dblcluster-pooler-rw","namespace":"dbl-data"}
+{"level":"info","ts":"2026-12-06T04:32:52.794942654Z","msg":"Cluster \"dblcluster\" not found","controller":"pooler","controllerGroup":"postgresql.cnpg.io","controllerKind":"Pooler","Pooler":{"name":"dblcluster-pooler-rw","namespace":"dbl-data"},"namespace":"dbl-data","name":"dblcluster-pooler-rw","
+{"level":"error","ts":"2026-12-06T04:32:53.159314676Z","msg":"while getting cluster for pooler","pooler":{"namespace":"dbl-data","name":"dblcluster-pooler-rw"},"error":"Cluster.postgresql.cnpg.io \"dblcluster\" not found","stacktrace":"github.com/cloudnative-pg/machinery/pkg/log.(*logger).Error\n\tp
+{"level":"info","ts":"2026-12-06T04:32:53.159401614Z","msg":"Resource has been deleted","controller":"pooler","controllerGroup":"postgresql.cnpg.io","controllerKind":"Pooler","Pooler":{"name":"dblcluster-pooler-rw","namespace":"dbl-data"},"namespace":"dbl-data","name":"dblcluster-pooler-rw","reconci
+=== survivors: object store, monitoring, rules ===
+deployment.apps/dbl-objstore 1/1 1
+persistentvolumeclaim/dbl-objstore-data Bound pvc-fc5c7ff9-8b16-4a6a-b274-987e1b317ca6
+old archive dblcluster/: base objects 8, WAL objects 134 (before the drill: 8 and 131)
+RULES GATE PASS
+=== ledger and files ===
+ls: cannot access '.dbl-state/ledger-gd8.pid': No such file or directory
+acked rows in the gd8 ledger file: 2188, last ack: 2188,2026-12-06T04:30:01.967413Z
+alerts-during.txt
+free-before.txt
+gd8-run.txt
+primary-poll.txt
+stuck-terminating-investigation.txt
+e9a74d2 data: GD8 (total loss of the database namespace, rebuild from the object store) result with scorecard
+ evidence/gd8/alerts-during.txt |  61 +++++++++
+ evidence/gd8/free-before.txt   |   3 +
+ evidence/gd8/gd8-run.txt       |  13 ++
+ evidence/gd8/primary-poll.txt  | 285 +++++++++++++++++++++++++++++++++++++++++
+ 4 files changed, 362 insertions(+)
+               total        used        free      shared  buff/cache   available
+Mem:           15199        7189        2104         804        7046        8009
+Swap:           4095           0        4095

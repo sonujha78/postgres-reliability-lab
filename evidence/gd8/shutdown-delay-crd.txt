@@ -1,0 +1,27 @@
+GROUP:      postgresql.cnpg.io
+KIND:       Cluster
+VERSION:    v1
+
+FIELD: smartShutdownTimeout <integer>
+
+
+DESCRIPTION:
+    The time in seconds that controls the window of time reserved for the smart
+    shutdown of Postgres to complete.
+    Make sure you reserve enough time for the operator to request a fast
+    shutdown of Postgres
+    (that is: `stopDelay` - `smartShutdownTimeout`). Default is 180 seconds.
+    
+
+GROUP:      postgresql.cnpg.io
+KIND:       Cluster
+VERSION:    v1
+
+FIELD: stopDelay <integer>
+
+
+DESCRIPTION:
+    The time in seconds that is allowed for a PostgreSQL instance to
+    gracefully shutdown (default 1800)
+    
+

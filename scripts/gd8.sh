@@ -58,7 +58,7 @@ echo "archived; switch marker $mk_iso"
 t0="$(date +%s.%N)"; fault_utc="$(date -u +%Y-%m-%dT%H:%M:%S.%6NZ)"
 echo "FAULT $fault_utc: kubectl delete namespace dbl-data"
 kd delete namespace dbl-data --wait=false >/dev/null
-kd wait --for=delete namespace/dbl-data --timeout=300s >/dev/null 2>&1
+kd wait --for=delete namespace/dbl-data --timeout=900s >/dev/null 2>&1
 ns_gone_s="$(awk -v n="$(date +%s.%N)" -v t="$t0" 'BEGIN{printf "%.1f", n-t}')"
 if kd get ns dbl-data >/dev/null 2>&1; then echo "FAIL: the namespace still exists after ${ns_gone_s} s"; exit 1; fi
 echo "namespace gone after ${ns_gone_s} s (cluster, volumes and secrets deleted with it)"
